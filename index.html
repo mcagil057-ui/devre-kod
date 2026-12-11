@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Devre ve Kod</title>
+<meta name="claude:search" content="Elektrik-elektronik ve yazılımı sıfırdan öğreten, bölümlere ayrılmış bir öğrenme oyunu. Oyuncu direnç seçip LED yakar, anahtar ve mantık kapısı tabloları doldurur, ikili sayı kurar, robota komut dizisi yazar ve JavaScript fonksiyonlarını testlerle çalıştırır. Duolingo benzeri yıldız, XP ve günlük seri; telefona kurulup internetsiz çalışır.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Devre ve Kod">
+<meta name="theme-color" content="#3160e8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{--bg:#fff;--ink:#141821;--mut:#5b6475;--card:#f0f2f6;--line:#dde1e8;--e:#e2502f;--k:#3160e8;--ok:#14935a;--ok2:#dcf3e7;--no:#d23434;--no2:#fbe2e2;--gold:#f2b221;--sel:#e7ecfb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111318;--ink:#eef1f6;--mut:#9aa3b4;--card:#1c1f27;--line:#2d313c;--ok2:#12301f;--no2:#3a1616;--sel:#1d2645;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#111318;--ink:#eef1f6;--mut:#9aa3b4;--card:#1c1f27;--line:#2d313c;--ok2:#12301f;--no2:#3a1616;--sel:#1d2645;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+body.d-e{--dc:var(--e)}body.d-k{--dc:var(--k)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--dc);outline-offset:2px}
+a{color:var(--dc)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--card);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.w{max-width:760px;margin:0 auto;padding:0 16px}
+.ust{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;max-width:760px;margin:0 auto}
+.marka{display:flex;gap:8px;align-items:center;font-weight:800;font-size:19px}
+.marka svg{width:32px;height:32px;flex:none}
+.rozet{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.rozet span{background:var(--card);border-radius:99px;padding:4px 11px;font-size:14px;font-weight:700;white-space:nowrap}
+.rozet .s{color:#fff;background:var(--e)}
+.kah{background:var(--dc);color:#fff}
+.kah .w{display:grid;gap:6px;padding-top:6px;padding-bottom:22px}
+.kah svg{width:100%;height:auto;max-height:36vh;display:block}
+.kah h1{font-size:clamp(32px,8.5vw,48px);line-height:1.05;margin:0}
+.kah p{margin:0;font-size:17px;opacity:.95}
+.devam{margin-top:10px;min-height:52px;border:0;border-radius:16px;background:#fff;color:#141821;font-weight:800;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.22)}
+.sekme{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border-radius:16px;padding:5px;margin:18px 0 6px}
+.sekme button{min-height:46px;border:0;border-radius:12px;background:transparent;font-weight:800}
+.sekme button.on{background:var(--bg);color:var(--dc);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.ilr{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:15px;margin:10px 0}
+.ilr div{flex:1;height:10px;background:var(--card);border-radius:9px;overflow:hidden}
+.ilr i{display:block;height:100%;background:var(--dc)}
+.harita{display:grid;gap:10px;padding:4px 0 24px}
+.dg{display:flex;align-items:center;gap:14px;background:var(--card);border:0;border-radius:18px;padding:12px 14px;text-align:start;min-height:68px;width:calc(100% - var(--o)*1px);margin-inline-start:calc(var(--o)*1px)}
+.dg .no{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--dc);color:#fff;font-weight:800;flex:none;font-size:18px}
+.dg.kilit{opacity:.55}.dg.kilit .no{background:var(--line);color:var(--mut)}
+.dg.bitti .no{background:var(--ok)}
+.dg .ad{font-weight:700;display:block;line-height:1.25}.dg small{display:block;color:var(--mut);font-size:14px;line-height:1.3}
+.yz{margin-inline-start:auto;color:var(--gold);letter-spacing:1px;flex:none;font-size:18px}
+.yz .s0{color:var(--line)}
+.kart{background:var(--card);border-radius:18px;padding:16px;margin:12px 0}
+.kart h3{margin:0 0 6px;font-size:19px}
+.kart ul{margin:6px 0;padding-inline-start:20px}
+.kart li{margin:4px 0}
+.kur{background:var(--sel);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:16px}
+details summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.ikincil{min-height:48px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-weight:700;padding:0 16px}
+textarea.ham{width:100%;font:14px ui-monospace,Menlo,monospace;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink)}
+.dz{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+footer{color:var(--mut);font-size:14px;text-align:center;padding:10px 16px calc(24px + env(safe-area-inset-bottom))}
+/* bölüm ekranı */
+.oyun{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;max-width:760px;margin:0 auto}
+.obar{display:flex;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;position:sticky;top:0;background:var(--bg);z-index:5}
+.kapat{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);font-size:26px;line-height:1;flex:none}
+.ilerle{flex:1;height:14px;background:var(--card);border-radius:9px;overflow:hidden}
+.ilerle i{display:block;height:100%;background:var(--dc);border-radius:9px;transition:width .3s}
+.adim{flex:1;padding:6px 16px 24px}
+.adim h2{font-size:clamp(25px,6.5vw,32px);line-height:1.12;margin:8px 0 10px}
+.metin{font-size:17px}
+.metin ul{padding-inline-start:20px;margin:8px 0}.metin li{margin:5px 0}
+.formul{font:700 22px/1.3 ui-monospace,Menlo,monospace;text-align:center;background:var(--card);border-radius:12px;padding:12px;margin:10px 0;color:var(--dc)}
+.zincir{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.zincir span{background:var(--dc);color:#fff;border-radius:99px;padding:4px 12px;font-weight:700;font-size:15px}
+.zincir span+span::before{content:"→ ";opacity:.8}
+.alt{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:grid;gap:10px;z-index:5}
+.alt.ok{background:var(--ok2);border-color:transparent}.alt.no{background:var(--no2);border-color:transparent}
+.geri:empty{display:none}.geri{font-size:16px;max-height:34vh;overflow:auto}.geri .bas{display:block;font-size:20px;font-weight:800}
+.alt.ok .bas{color:var(--ok)}.alt.no .bas{color:var(--no)}
+.ab{min-height:54px;border:0;border-radius:16px;background:var(--dc);color:#fff;font-weight:800;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.2);width:100%}
+.alt.ok .ab{background:var(--ok)}.alt.no .ab{background:var(--no)}
+.ab:disabled{background:var(--line);color:var(--mut);box-shadow:none}
+.ab:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.sec{display:grid;gap:10px;margin-top:12px}
+.sec button{min-height:54px;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 14px;text-align:start;font-size:17px}
+.sec button.s{border-color:var(--dc);background:var(--sel)}
+.sec button.dogru{border-color:var(--ok);background:var(--ok2)}.sec button.yanlis{border-color:var(--no);background:var(--no2)}
+.sec button:disabled{opacity:.4}
+pre.kod{background:#161a23;color:#e6e9ef;border-radius:12px;padding:12px 14px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:10px 0;white-space:pre}
+.kw{color:#ff8f6b}.st{color:#9fe08a}.yr{color:#8a93a6;font-style:italic}.tg{color:#7cc4ff}
+.cizim{background:var(--card);border-radius:16px;padding:10px;margin:8px 0;color:var(--ink)}
+.cizim svg{display:block;width:100%;height:auto;max-height:260px}
+.tel{fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.akim{fill:none;stroke:#ffc21a;stroke-width:6;stroke-linecap:round;stroke-dasharray:.1 16;animation:ak var(--hiz,2s) linear infinite}
+.akim.ince{stroke-width:4;stroke-dasharray:.1 22}
+@keyframes ak{to{stroke-dashoffset:-32.2}}
+.ort{fill:var(--card)}
+.hk{animation:ak 1.6s linear infinite}
+.sy{fill:currentColor;font:600 13px -apple-system,Segoe UI,sans-serif}
+.sy.b{font-size:15px;font-weight:800}
+.uc{fill:currentColor}
+.kol{stroke:currentColor;stroke-width:4;stroke-linecap:round}
+.lmp{fill:var(--card);stroke:currentColor;stroke-width:3}
+.lmp.on{fill:#ffd23f;filter:drop-shadow(0 0 10px #ffc21a)}
+.ledisik{transition:opacity .2s}
+.yanik .ledg{fill:#333}.yanik .ledisik{opacity:0!important}
+.olc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.olc div{background:var(--card);border-radius:12px;padding:8px;text-align:center}
+.olc small{color:var(--mut);display:block;font-size:13px}.olc b{font-size:20px;display:block;white-space:nowrap}
+.kay{display:block;margin:8px 0}.kay span{font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--dc)}
+.hedef{background:var(--sel);border-radius:12px;padding:10px 12px;font-weight:600}
+.tepsi{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:10px 0}
+.dr{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 4px;display:grid;justify-items:center;gap:2px;min-height:76px}
+.dr svg{width:70px;height:22px}
+.dr.s{border-color:var(--dc);background:var(--sel)}
+.dr:disabled{opacity:.4}
+.hesap{font:700 18px/1.4 ui-monospace,Menlo,monospace;text-align:center;background:var(--card);border-radius:12px;padding:12px;min-height:50px}
+.dene{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;background:var(--card);border-radius:16px;padding:12px}
+.dene .cizim{flex-basis:100%;margin:0;padding:0;background:transparent}
+.an{width:72px;height:72px;border-radius:16px;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;line-height:1.1}
+.an span{font-size:14px;color:var(--mut)}.an b{font-size:24px}
+.an.on{background:var(--dc);border-color:var(--dc);color:#fff}.an.on span{color:#fff}
+.lamba{text-align:center;font-size:14px;font-weight:700}
+.lamba i{display:block;width:46px;height:46px;border-radius:50%;background:var(--line);margin:0 auto 4px;transition:.2s}
+.lamba.on i{background:#ffd23f;box-shadow:0 0 22px #ffc21a}
+.not{color:var(--mut);font-size:15px;margin:8px 0}
+table.dt{width:100%;border-collapse:collapse;margin-top:10px;text-align:center;font-size:18px}
+.dt th{color:var(--mut);font-size:15px;padding:6px}
+.dt td{border-top:1px solid var(--line);padding:5px;font-weight:700}
+.hc{width:60px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:19px}
+.hc.v1{background:#ffd23f;color:#222;border-color:#ffd23f}.hc.v0{background:var(--card)}
+.hc.yanlis{border-color:var(--no);box-shadow:0 0 0 2px var(--no)}
+.bitler{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;max-width:480px;margin:14px auto}
+.bit{height:76px;border-radius:14px;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;padding:4px 0;line-height:1.1}
+.bit small{color:var(--mut);font-size:13px}.bit b{font-size:26px}
+.bit.on{background:#ffd23f;border-color:#ffd23f;color:#222}.bit.on small{color:#5a4500}
+.ond{text-align:center;font-size:22px}.ond b{font-size:36px;color:var(--dc)}.ond span{display:block;color:var(--mut);font-size:16px}
+.izg{position:relative;display:grid;gap:3px;max-width:min(100%,calc(var(--w)*68px));margin:10px auto;background:var(--line);padding:3px;border-radius:12px}
+.kare{aspect-ratio:1;background:var(--bg);border-radius:6px}
+.kare.duvar{background:#5b6475;background-image:repeating-linear-gradient(45deg,transparent 0 6px,rgba(255,255,255,.12) 6px 9px)}
+.kare.hdf{background:var(--ok)}
+.rob{position:absolute;left:0;top:0;transition:transform .3s ease;pointer-events:none;display:grid;place-items:center}
+.rob svg{width:82%;height:82%}
+.rob.carp{animation:carp .4s}
+@keyframes carp{25%{margin-left:-5px}75%{margin-left:5px}}
+.prg{min-height:56px;background:var(--card);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.prg:empty::before{content:"Program boş. Aşağıdan komut ekle.";color:var(--mut);font-size:15px;padding:0 6px}
+.blk{background:var(--dc);color:#fff;border-radius:8px;padding:5px 10px;font-weight:700;font-size:15px}
+.blk.cal{outline:3px solid #ffd23f}
+.dk{border:2px dashed var(--dc);border-radius:10px;padding:5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dk.acik{border-style:solid;background:var(--sel)}
+.dk .bas{display:flex;align-items:center;gap:4px;font-weight:800;font-size:15px;color:var(--dc)}
+.dk .bas button{width:34px;height:34px;border-radius:8px;border:0;background:var(--bg);font-weight:800}
+.kmt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kmt button{min-height:52px;border:2px solid var(--dc);border-radius:14px;background:var(--bg);color:var(--dc);font-weight:800}
+.kmt button:disabled{opacity:.4}
+.kmt .gn{grid-column:span 3;border-style:dashed}
+.say{text-align:center;color:var(--mut);font-size:15px;margin:6px 0}.say.asim{color:var(--no);font-weight:700}
+textarea.ed{width:100%;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#161a23;color:#e6e9ef;caret-color:#ffd23f;border:2px solid transparent;border-radius:12px;padding:12px;tab-size:2;white-space:pre;overflow-x:auto;resize:vertical}
+textarea.ed:focus{border-color:var(--dc);outline:none}
+.smb{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.smb button{min-width:44px;min-height:42px;border:0;border-radius:10px;background:var(--card);font:600 16px ui-monospace,Menlo,monospace;padding:0 10px}
+.ipc{background:var(--sel);border-radius:12px;padding:10px 12px;margin:8px 0}
+.tst{display:grid;gap:6px;margin:10px 0}
+.tst div{border-radius:10px;padding:8px 10px;font:14px/1.4 ui-monospace,Menlo,monospace;background:var(--card);overflow-wrap:anywhere;white-space:pre-wrap}
+.tst .ok{background:var(--ok2)}.tst .no{background:var(--no2)}
+.cbk{display:flex;align-items:flex-end;gap:2px;height:200px;margin:14px 0;background:var(--card);border-radius:14px;padding:10px 6px}
+.cbk .c{flex:1;background:var(--dc);border-radius:8px 8px 3px 3px;display:flex;align-items:flex-start;justify-content:center;color:#fff;font-weight:800;padding-top:4px;transition:height .25s}
+.cbk .c.tm{background:var(--ok)}
+.tk{flex:none;width:36px;height:44px;align-self:center;border:0;border-radius:10px;background:var(--bg);font-size:18px;font-weight:800;color:var(--dc)}
+.arl{margin:14px 0}
+.arl .bar{height:22px;background:var(--card);border-radius:11px;position:relative;overflow:hidden}
+.arl .bar i{position:absolute;top:0;bottom:0;background:var(--dc);border-radius:11px;transition:.3s}
+.arl .yaz{display:flex;justify-content:space-between;font-weight:700;margin-top:4px}
+.gir{display:flex;gap:8px}
+.gir input{flex:1;min-height:54px;font-size:22px;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:var(--bg);color:var(--ink);text-align:center}
+.gcm{list-style:none;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px}
+.gcm li{background:var(--card);border-radius:10px;padding:4px 10px;font-size:15px}
+iframe.onz{width:100%;height:200px;border:2px solid var(--line);border-radius:12px;background:#fff;margin:8px 0}
+.son{text-align:center;padding:calc(30px + env(safe-area-inset-top)) 16px 30px;max-width:520px;margin:0 auto;display:grid;gap:12px}
+.son svg.m{width:130px;height:130px;margin:0 auto}
+.son h2{font-size:34px;line-height:1.1;margin:0}
+.yldz{font-size:54px;letter-spacing:6px;color:var(--line)}.yldz .on{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="d-e">
+<div id="app"><p style="padding:20px">Yükleniyor…</p></div>
+<script>
+{
+const app = document.getElementById('app');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const karistir = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const virgul = (x, d = 1) => x.toFixed(d).replace('.', ',');
+const ohmYaz = r => r >= 1000 ? String(r / 1000).replace('.', ',') + ' kΩ' : r + ' Ω';
+const tarih = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+
+function renkle(k) {
+  let o = '', son = 0, m;
+  const re = /(\/\/[^\n]*)|("[^"\n]*")|\b(let|const|function|return|if|else|for|while|true|false)\b|(<\/?[a-zA-Z0-9]+)/g;
+  while ((m = re.exec(k))) {
+    o += esc(k.slice(son, m.index));
+    o += '<span class="' + (m[1] ? 'yr' : m[2] ? 'st' : m[3] ? 'kw' : 'tg') + '">' + esc(m[0]) + '</span>';
+    son = re.lastIndex;
+  }
+  return o + esc(k.slice(son));
+}
+const kodBlok = k => '<pre class="kod"><code>' + renkle(k) + '</code></pre>';
+
+/* ---------- kayıt ---------- */
+const ANAHTAR = 'devrekod1';
+let P = { xp: 0, yildiz: {}, seri: 0, son: '', dunya: 'e', ses: true };
+try { Object.assign(P, JSON.parse(localStorage.getItem(ANAHTAR) || '{}')); } catch (e) {}
+const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(P)); } catch (e) {} };
+function seriGoster() {
+  const bugun = tarih(new Date()), dun = tarih(new Date(Date.now() - 864e5));
+  return (P.son === bugun || P.son === dun) ? P.seri : 0;
+}
+function seriGuncelle() {
+  const bugun = tarih(new Date()), dun = tarih(new Date(Date.now() - 864e5));
+  if (P.son === bugun) return;
+  P.seri = P.son === dun ? P.seri + 1 : 1;
+  P.son = bugun;
+}
+
+/* ---------- ses ---------- */
+let ac = null;
+function ses(tur) {
+  if (!P.ses) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const notalar = tur === 'ok' ? [660, 880] : tur === 'bitti' ? [523, 659, 784, 1047] : [220, 180];
+    notalar.forEach((f, i) => {
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * 0.09;
+      o.type = tur === 'no' ? 'sawtooth' : 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 0.22);
+    });
+  } catch (e) {}
+}
+
+/* ---------- çizimler ---------- */
+const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="10" fill="#3160e8"/><path d="M2 12a10 10 0 0 1 10-10h14L2 30z" fill="#e2502f"/><path d="M17 8l-6 13h6l-3 11 10-15h-6l4-9z" fill="#ffd23f"/><path d="M26 22l-3 3 3 3M32 22l3 3-3 3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const MASKOT = '<svg class="m" viewBox="0 0 120 120" aria-hidden="true"><line x1="60" y1="8" x2="60" y2="24" stroke="#141821" stroke-width="4"/><circle cx="60" cy="9" r="7" fill="#ffd23f" stroke="#141821" stroke-width="3"/><rect x="22" y="24" width="76" height="56" rx="18" fill="#fff" stroke="#141821" stroke-width="4"/><rect x="32" y="36" width="56" height="30" rx="12" fill="#141821"/><circle cx="48" cy="51" r="6" fill="#6ee7ff"/><circle cx="72" cy="51" r="6" fill="#6ee7ff"/><path d="M50 72q10 6 20 0" stroke="#141821" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="38" y="82" width="44" height="28" rx="10" fill="#e2502f" stroke="#141821" stroke-width="4"/><path d="M58 86l-5 10h6l-3 9 9-12h-6l3-7z" fill="#ffd23f"/></svg>';
+const ROBOT = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="27" height="28" rx="8" fill="#ffd23f" stroke="#141821" stroke-width="2.5"/><circle cx="22" cy="15" r="3.2" fill="#141821"/><circle cx="22" cy="25" r="3.2" fill="#141821"/><path d="M31 13l7 7-7 7z" fill="#141821"/></svg>';
+const DIR = '<svg viewBox="0 0 70 22" aria-hidden="true"><line x1="0" y1="11" x2="70" y2="11" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="42" height="16" rx="7" fill="#e8c99a" stroke="#8a6a3a"/><rect x="22" y="3" width="4" height="16" fill="#8a4b20"/><rect x="31" y="3" width="4" height="16" fill="#141821"/><rect x="40" y="3" width="4" height="16" fill="#d23434"/><rect x="48" y="3" width="3" height="16" fill="#c9a227"/></svg>';
+
+const HERO = {
+  e: '<svg viewBox="0 0 360 170" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"><path d="M10 40H90V20H150M10 130H70V150H160M290 30H340V90M300 150H350"/><circle cx="150" cy="20" r="5" fill="rgba(255,255,255,.35)"/><circle cx="160" cy="150" r="5" fill="rgba(255,255,255,.35)"/></g><g stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"><path d="M60 70V45H300V125H60V100"/></g><line x1="42" y1="70" x2="78" y2="70" stroke="#fff" stroke-width="4"/><line x1="50" y1="100" x2="70" y2="100" stroke="#fff" stroke-width="8"/><text x="30" y="66" fill="#fff" font-size="16" font-weight="800">+</text><rect x="130" y="35" width="70" height="20" rx="8" fill="#f3d9b1" stroke="#fff" stroke-width="3"/><rect x="145" y="35" width="6" height="20" fill="#8a4b20"/><rect x="160" y="35" width="6" height="20" fill="#141821"/><rect x="175" y="35" width="6" height="20" fill="#d23434"/><circle cx="300" cy="85" r="30" fill="#ffd23f" opacity=".35"/><path d="M286 72h28l-14 24z" fill="#ffd23f" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><line x1="286" y1="98" x2="314" y2="98" stroke="#fff" stroke-width="4"/><path d="M60 58V45H300V125H60V112" fill="none" stroke="#ffd23f" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 18" class="hk"/><g transform="translate(150 70) scale(.62)"><line x1="60" y1="8" x2="60" y2="24" stroke="#141821" stroke-width="4"/><circle cx="60" cy="9" r="7" fill="#ffd23f" stroke="#141821" stroke-width="3"/><rect x="22" y="24" width="76" height="56" rx="18" fill="#fff" stroke="#141821" stroke-width="4"/><rect x="32" y="36" width="56" height="30" rx="12" fill="#141821"/><circle cx="48" cy="51" r="6" fill="#6ee7ff"/><circle cx="72" cy="51" r="6" fill="#6ee7ff"/><rect x="38" y="82" width="44" height="28" rx="10" fill="#141821"/></g></svg>',
+  k: '<svg viewBox="0 0 360 170" aria-hidden="true"><rect x="150" y="14" width="200" height="140" rx="14" fill="#161a23"/><circle cx="168" cy="30" r="5" fill="#ff6b5a"/><circle cx="184" cy="30" r="5" fill="#ffd23f"/><circle cx="200" cy="30" r="5" fill="#5ad17a"/><g font-family="Menlo,Consolas,monospace" font-size="13"><text x="166" y="58" fill="#ff8f6b">for<tspan fill="#e6e9ef"> (let i = 0; i &lt; 4;</tspan></text><text x="166" y="78" fill="#e6e9ef">  robot.<tspan fill="#7cc4ff">ileri</tspan>();</text><text x="166" y="98" fill="#e6e9ef">  robot.<tspan fill="#7cc4ff">sagaDon</tspan>();</text><text x="166" y="118" fill="#e6e9ef">}</text><text x="166" y="140" fill="#8a93a6">// kare çizildi</text></g><g opacity=".9"><rect x="14" y="30" width="120" height="120" rx="10" fill="rgba(255,255,255,.16)"/><path d="M44 120V60H104V120Z" fill="none" stroke="#ffd23f" stroke-width="5" stroke-dasharray="10 8" stroke-linejoin="round"/></g><g transform="translate(86 46) scale(.8)"><rect x="4" y="6" width="27" height="28" rx="8" fill="#ffd23f" stroke="#141821" stroke-width="2.5"/><circle cx="22" cy="15" r="3.2" fill="#141821"/><circle cx="22" cy="25" r="3.2" fill="#141821"/><path d="M31 13l7 7-7 7z" fill="#141821"/></g></svg>'
+};
+
+const CIZ = {
+  devre: '<svg viewBox="0 0 320 170"><path class="tel" d="M50 74V30H140M176 30H270V140H50V96"/><line x1="32" y1="74" x2="68" y2="74" stroke="currentColor" stroke-width="3"/><line x1="40" y1="96" x2="60" y2="96" stroke="currentColor" stroke-width="7"/><text class="sy" x="18" y="80">+</text><text class="sy b" x="76" y="92">Pil</text><circle class="uc" cx="140" cy="30" r="4"/><circle class="uc" cx="176" cy="30" r="4"/><line class="kol" x1="140" y1="30" x2="176" y2="30"/><text class="sy b" x="158" y="56" text-anchor="middle">Anahtar</text><circle class="lmp on" cx="270" cy="85" r="16"/><path d="M259 74l22 22M281 74l-22 22" stroke="currentColor" stroke-width="2"/><text class="sy b" x="226" y="90" text-anchor="end">Lamba</text><path class="akim" style="--hiz:2.5s" d="M50 74V30H270V140H50V96"/><text class="sy" x="160" y="160" text-anchor="middle">Akım kapalı döngüde dolaşır</text></svg>',
+  su: '<svg viewBox="0 0 340 160"><rect x="12" y="20" width="64" height="96" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><rect x="15" y="44" width="58" height="69" fill="#3aa0ff" opacity=".55"/><text class="sy b" x="44" y="14" text-anchor="middle">Depo</text><path d="M76 98H150M206 98H330" stroke="#3aa0ff" stroke-width="20" opacity=".55"/><path d="M150 98H206" stroke="#3aa0ff" stroke-width="7" opacity=".8"/><path d="M76 88H150V94H206V88H330M76 108H150V102H206V108H330" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M100 98h20l-6-5m6 5-6 5M250 98h20l-6-5m6 5-6 5" stroke="currentColor" stroke-width="2.5" fill="none"/><text class="sy" x="44" y="136" text-anchor="middle">Su yüksekliği = basınç</text><text class="sy" x="44" y="152" text-anchor="middle">= GERİLİM (V)</text><text class="sy" x="178" y="72" text-anchor="middle">Dar boru = DİRENÇ (Ω)</text><text class="sy" x="270" y="136" text-anchor="middle">Akan su miktarı</text><text class="sy" x="270" y="152" text-anchor="middle">= AKIM (A)</text></svg>',
+  seri: '<svg viewBox="0 0 320 110"><path class="tel" d="M20 50H80M150 50H170M240 50H300"/><polyline class="tel" points="80,50 88,36 102,64 116,36 130,64 144,36 150,50"/><polyline class="tel" points="170,50 178,36 192,64 206,36 220,64 234,36 240,50"/><text class="sy b" x="115" y="24" text-anchor="middle">R1</text><text class="sy b" x="205" y="24" text-anchor="middle">R2</text><path class="akim" style="--hiz:2s" d="M20 50H300"/><text class="sy" x="160" y="96" text-anchor="middle">Akımın tek yolu var: önce R1, sonra R2</text></svg>',
+  paralel: '<svg viewBox="0 0 320 140"><path class="tel" d="M20 62H90V30H125M195 30H230V62M90 62V94H125M195 94H230V62H300"/><polyline class="tel" points="125,30 133,16 147,44 161,16 175,44 189,16 195,30"/><polyline class="tel" points="125,94 133,80 147,108 161,80 175,108 189,80 195,94"/><text class="sy b" x="160" y="10" text-anchor="middle">R1</text><text class="sy b" x="160" y="126" text-anchor="middle">R2</text><path class="akim" style="--hiz:2.4s" d="M20 62H90V30H230V62H300"/><path class="akim" style="--hiz:2.4s" d="M90 62V94H230V62"/><text class="sy" x="258" y="128" text-anchor="middle">İki yol</text></svg>',
+  led: '<svg viewBox="0 0 320 170"><circle class="ledisik" cx="160" cy="62" r="40" fill="#ff5a3c" opacity=".25"/><path d="M138 46h44l-22 34z" fill="#ff5a3c" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><line x1="138" y1="82" x2="182" y2="82" stroke="currentColor" stroke-width="4"/><line x1="160" y1="10" x2="160" y2="46" stroke="currentColor" stroke-width="3"/><line x1="160" y1="82" x2="160" y2="110" stroke="currentColor" stroke-width="3"/><path d="M196 40l20-14m-8 0h8v8M200 58l22-12m-8-1h8v8" stroke="currentColor" stroke-width="2.5" fill="none"/><text class="sy b" x="172" y="22">+ uzun bacak (anot)</text><text class="sy b" x="172" y="108">− kısa bacak (katot)</text><text class="sy" x="160" y="140" text-anchor="middle">Akım yalnızca + taraftan − tarafa geçer</text><text class="sy" x="160" y="158" text-anchor="middle">Kırmızı LED: yaklaşık 2 V, en fazla 20 mA</text></svg>',
+  kapilar: '<svg viewBox="0 0 330 120"><path d="M20 30h22a24 24 0 0 1 0 48H20z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 42h12M8 66h12M66 54h12" stroke="currentColor" stroke-width="3"/><text class="sy b" x="40" y="104" text-anchor="middle">VE</text><path d="M128 30q34 0 48 24q-14 24-48 24q12-24 0-48z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M116 42h16M116 66h16M176 54h12" stroke="currentColor" stroke-width="3"/><text class="sy b" x="150" y="104" text-anchor="middle">VEYA</text><path d="M240 32l36 22-36 22z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="281" cy="54" r="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M226 54h14M286 54h14" stroke="currentColor" stroke-width="3"/><text class="sy b" x="262" y="104" text-anchor="middle">DEĞİL</text></svg>'
+};
+
+function devreSVG(led) {
+  const yuk = led
+    ? '<rect class="ort" x="254" y="58" width="52" height="56"/><circle class="ledisik" cx="280" cy="84" r="30" fill="#ff5a3c" opacity="0"/><path class="ledg" d="M266 70h28l-14 24z" fill="#ff5a3c" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><line x1="266" y1="96" x2="294" y2="96" stroke="currentColor" stroke-width="4"/><path class="tel" d="M280 58V70M280 96V114"/><text class="sy b" x="250" y="90" text-anchor="end">LED</text>'
+    : '<circle cx="280" cy="85" r="18" class="lmp" style="fill:var(--card)"/><text class="sy b" x="280" y="91" text-anchor="middle">A</text><text class="sy" x="254" y="90" text-anchor="end">Akım ölçer</text>';
+  return '<svg viewBox="0 0 320 170"><path class="tel" d="M40 72V30H280V140H40V96"/><path class="akim" d="M40 72V30H280V140H40V96"/><line x1="22" y1="72" x2="58" y2="72" stroke="currentColor" stroke-width="3"/><line x1="30" y1="96" x2="50" y2="96" stroke="currentColor" stroke-width="8"/><text class="sy b" x="10" y="78">+</text><text class="sy b" x="66" y="90" id="svV">Pil</text><rect class="ort" x="116" y="14" width="88" height="32"/><polyline class="tel" points="116,30 124,18 138,42 152,18 166,42 180,18 194,42 204,30"/><text class="sy b" x="160" y="62" text-anchor="middle">R</text>' + yuk + '</svg>';
+}
+
+function anahtarSVG(tip, g, on) {
+  const sw = (x, y, k, ad) => '<circle class="uc" cx="' + x + '" cy="' + y + '" r="4"/><circle class="uc" cx="' + (x + 36) + '" cy="' + y + '" r="4"/><line class="kol" x1="' + x + '" y1="' + y + '" x2="' + (x + (k ? 36 : 30)) + '" y2="' + (y - (k ? 0 : 18)) + '"/><text class="sy b" x="' + (x + 18) + '" y="' + (y + 19) + '" text-anchor="middle">' + ad + '</text>';
+  const pil = '<line x1="22" y1="74" x2="58" y2="74" stroke="currentColor" stroke-width="3"/><line x1="30" y1="88" x2="50" y2="88" stroke="currentColor" stroke-width="7"/>';
+  const lamba = '<circle class="lmp' + (on ? ' on' : '') + '" cx="280" cy="96" r="15"/><path d="M270 86l20 20M290 86l-20 20" stroke="currentColor" stroke-width="2"/>';
+  let tel, yol = '';
+  if (tip === 'seri') {
+    tel = 'M40 74V30H110M146 30H200M236 30H280V81M280 111V140H40V88';
+    if (on) yol = 'M40 74V30H280V140H40V88';
+    return '<svg viewBox="0 -10 320 160"><path class="tel" d="' + tel + '"/>' + pil + sw(110, 30, g[0], 'A') + sw(200, 30, g[1], 'B') + lamba + (yol ? '<path class="akim" style="--hiz:2s" d="' + yol + '"/>' : '') + '</svg>';
+  }
+  tel = 'M40 74V40H100M100 40V16H140M176 16H220V40M100 40V64H140M176 64H220V40M220 40H280V81M280 111V140H40V88';
+  if (on) yol = g[0] ? 'M40 74V40H100V16H220V40H280V140H40V88' : 'M40 74V40H100V64H220V40H280V140H40V88';
+  return '<svg viewBox="0 -14 320 164"><path class="tel" d="' + tel + '"/>' + pil + sw(140, 16, g[0], 'A') + sw(140, 64, g[1], 'B') + lamba + (yol ? '<path class="akim" style="--hiz:2s" d="' + yol + '"/>' : '') + '</svg>';
+}
+
+function tranSVG(on) {
+  return '<svg viewBox="0 0 320 200"><text class="sy b" x="232" y="12" text-anchor="middle">+9 V</text><path class="tel" d="M232 18V42M232 70V98"/><circle class="lmp' + (on ? ' on' : '') + '" cx="232" cy="56" r="14"/><path d="M222 46l20 20M242 46l-20 20" stroke="currentColor" stroke-width="2"/><text class="sy b" x="256" y="61">Lamba</text><circle cx="222" cy="120" r="30" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="208" y1="102" x2="208" y2="138" stroke="currentColor" stroke-width="4"/><path class="tel" d="M208 112L232 98M208 128L232 142V176"/><path d="M226 134l7 9-11 1z" fill="currentColor"/><path d="M216 176h32M221 182h22M227 188h10" stroke="currentColor" stroke-width="3"/><path class="tel" d="M30 120H90M150 120H208"/><polyline class="tel" points="90,120 97,108 109,132 121,108 133,132 145,108 150,120"/><text class="sy b" x="196" y="100" text-anchor="end">B</text><text class="sy b" x="246" y="96">C</text><text class="sy b" x="246" y="160">E</text><text class="sy" x="30" y="108">Taban akımı</text><circle class="uc" cx="30" cy="120" r="5"/>' + (on ? '<path class="akim" style="--hiz:1s" d="M232 18V176"/><path class="akim ince" style="--hiz:4s" d="M30 120H208"/>' : '') + '</svg>';
+}
+
+/* ---------- bölümler ---------- */
+const ELEK = [
+{ id: 'e1', ad: 'Elektrik nedir?', oz: 'Elektron, akım, kapalı devre', adim: [
+  { t: 'bilgi', g: 'devre', b: 'Her şey elektronla başlar', m: `Her madde atomlardan oluşur. Atomların çevresinde <b>elektron</b> denen minik parçacıklar vardır. Bakır gibi metallerde bazı elektronlar serbestçe gezebilir. Bu elektronlar bir yöne doğru akınca <b>elektrik akımı</b> oluşur.<br><br>Bir devrenin çalışması için yolun <b>kapalı bir döngü</b> olması gerekir: akım pilden çıkar, lambadan geçer ve pile geri döner.` },
+  { t: 'secim', s: `Pil, kablo ve lambadan oluşan bir devrede kablolardan biri kopuk. Ne olur?`, c: [`Lamba yanar ama sönük yanar`, `Lamba yanmaz, çünkü döngü kapalı değil`, `Pil patlar`, `Lamba daha parlak yanar`], d: 1, a: `Akım ancak kapalı bir döngüde akar. Döngü açıksa akım durur.` },
+  { t: 'bilgi', g: 'su', b: 'Elektriği suyla düşün', m: `<ul><li><b>Gerilim (volt, V):</b> suyu iten basınçtır. Pil bu basıncı sağlar.</li><li><b>Akım (amper, A):</b> borudan bir saniyede geçen su miktarıdır.</li><li><b>Direnç (ohm, Ω):</b> borunun darlığıdır. Dar boru akışı zorlaştırır.</li></ul>` },
+  { t: 'secim', s: `Pilin sağladığı “itme gücüne” ne denir?`, c: [`Akım`, `Direnç`, `Gerilim (voltaj)`, `Güç`], d: 2, a: `Gerilim, yükleri iten basınçtır. Birimi volttur (V).` },
+  { t: 'secim', s: `Borunun darlığı elektrikte neye benzer?`, c: [`Dirence`, `Gerilime`, `Pile`, `Akıma`], d: 0, a: `Direnç akışı zorlaştırır. Birimi ohmdur (Ω).` },
+  { t: 'secim', s: `Hangisi elektriği iyi iletir?`, c: [`Plastik`, `Bakır`, `Cam`, `Kuru tahta`], d: 1, a: `Metaller, özellikle bakır, iyi iletkendir. Kablonun içi bakır, dışı yalıtkan plastiktir.` }
+]},
+{ id: 'e2', ad: 'Ohm yasası', oz: 'V = I × R ile akımı ayarla', adim: [
+  { t: 'bilgi', b: 'Üçü tek formülde', m: `Gerilim, akım ve direnç tek bir formülle bağlıdır:<div class="formul">V = I × R</div>Akımı bulmak için: <b>I = V ÷ R</b>.<br><br>Örnek: 9 V pile 1000 Ω direnç bağlarsan akım 9 ÷ 1000 = 0,009 A olur. Bu da <b>9 mA</b> (miliamper) demektir. 1 A = 1000 mA.` },
+  { t: 'secim', s: `Gerilim aynı kalırken direnç büyürse akım ne olur?`, c: [`Artar`, `Azalır`, `Değişmez`], d: 1, a: `I = V ÷ R. Bölen büyüdükçe sonuç küçülür.` },
+  { t: 'ohm', b: 'Akımı ayarla', m: `Direnci kaydırarak değiştir. Akım tam 9 mA olsun.`, V: 9, min: 8.5, max: 9.5, bas: 4 },
+  { t: 'secim', s: `12 V pile 6 Ω direnç bağlandı. Akım kaç amper?`, c: [`2 A`, `72 A`, `0,5 A`, `6 A`], d: 0, a: `I = 12 ÷ 6 = 2 A.` },
+  { t: 'secim', s: `Bir dirençten 0,5 A geçiyor ve direnç 10 Ω. Uçlarındaki gerilim kaç volt?`, c: [`5 V`, `20 V`, `0,05 V`, `10,5 V`], d: 0, a: `V = I × R = 0,5 × 10 = 5 V.` },
+  { t: 'ohm', b: 'Şimdi 5 V ile', m: `Pil 5 V. Akım 4 ile 6 mA arasında olsun. Önce kafandan hesapla, sonra dene.`, V: 5, min: 4, max: 6, bas: 15 }
+]},
+{ id: 'e3', ad: 'LED yak, yakma', oz: 'Ön direnç hesabı', adim: [
+  { t: 'bilgi', g: 'led', b: 'LED nedir?', m: `LED, akım tek yönde geçince ışık veren bir parçadır. İki kuralı vardır:<ul><li>Üzerinde yaklaşık <b>2 V</b> “harcar” (kırmızı LED için).</li><li>Akımı <b>20 mA</b> civarında olmalıdır. Fazlası LED'i yakar.</li></ul>Bu yüzden LED'in önüne her zaman bir direnç konur.` },
+  { t: 'bilgi', b: 'Direnci hesapla', m: `Formül kolay:<div class="formul">R = (V<sub>pil</sub> − V<sub>LED</sub>) ÷ I</div>5 V pil, 2 V LED ve 20 mA hedef için: (5 − 2) ÷ 0,02 = <b>150 Ω</b>.` },
+  { t: 'ohm', b: 'LED’i güvenle yak', m: `Pil 5 V, LED 2 V harcıyor. Akım 10 ile 20 mA arasında olsun. 30 mA üstü LED'i yakar!`, V: 5, led: true, vf: 2, min: 10, max: 20, yan: 30, bas: 3 },
+  { t: 'secim', s: `LED'i dirençsiz olarak doğrudan 9 V pile bağlarsan ne olur?`, c: [`Daha parlak ve uzun ömürlü olur`, `Çok akım çeker ve bozulur`, `Hiç yanmaz`, `Pil şarj olur`], d: 1, a: `Direnç olmadan akımı sınırlayan bir şey kalmaz. LED birkaç saniyede bozulur.` },
+  { t: 'ohm', b: '9 V ile tekrar', m: `Bu kez pil 9 V. LED yine 2 V harcıyor. Akım 15 ile 25 mA arasında olsun.`, V: 9, led: true, vf: 2, min: 15, max: 25, yan: 30, bas: 13 },
+  { t: 'secim', s: `LED ters bağlanırsa ne olur?`, c: [`Yanmaz, çünkü akım tek yönde geçer`, `İki kat parlak yanar`, `Rengi değişir`], d: 0, a: `LED bir diyottur. Diyotlar akımı yalnızca tek yönde geçirir.` }
+]},
+{ id: 'e4', ad: 'Seri ve paralel', oz: 'Dirençleri birleştir', adim: [
+  { t: 'bilgi', g: 'seri', b: 'Seri bağlantı', m: `Seri bağlantıda dirençler arka arkaya dizilir. Akım hepsinden sırayla geçer. Toplam direnç <b>toplanır</b>:<div class="formul">R = R1 + R2</div>` },
+  { t: 'direnc', tur: 'seri', b: '320 Ω yap', m: `İki direnç seç. Seri bağlanınca toplam 320 Ω olsun.`, hedef: 320, tepsi: [100, 47, 220, 150, 330], n: 2 },
+  { t: 'bilgi', g: 'paralel', b: 'Paralel bağlantı', m: `Paralel bağlantıda dirençler yan yanadır ve akıma iki ayrı yol açar. Yol çoğaldığı için toplam direnç <b>küçülür</b>:<div class="formul">R = (R1 × R2) ÷ (R1 + R2)</div>İki eşit direnç paralel bağlanırsa sonuç tam yarısıdır: 100 Ω ile 100 Ω paralel = 50 Ω.` },
+  { t: 'direnc', tur: 'paralel', b: '50 Ω yap', m: `İki direnç seç. Paralel bağlanınca toplam 50 Ω olsun.`, hedef: 50, tepsi: [220, 100, 47, 100, 330], n: 2 },
+  { t: 'secim', s: `Evdeki prizler birbirine nasıl bağlıdır?`, c: [`Seri`, `Paralel`], d: 1, a: `Paralel. Böylece birine bağlı cihaz kapansa da diğerleri çalışır ve hepsine aynı 220 V gelir.` },
+  { t: 'direnc', tur: 'seri', b: '1000 Ω yap', m: `Üç direnç seç. Seri bağlanınca toplam 1000 Ω (1 kΩ) olsun.`, hedef: 1000, tepsi: [470, 680, 220, 100, 330], n: 3 },
+  { t: 'secim', s: `Eski tip yılbaşı ışıklarında tek ampul bozulunca hepsi söner. Neden?`, c: [`Paralel bağlı oldukları için`, `Seri bağlı oldukları için`, `Gerilim çok yüksek olduğu için`], d: 1, a: `Seri devrede tek yol vardır. Bir ampul koparsa yol açılır ve akım durur.` }
+]},
+{ id: 'e5', ad: 'Güç: watt', oz: 'P = V × I ve sigorta', adim: [
+  { t: 'bilgi', b: 'Güç ne demek?', m: `<b>Güç</b>, bir parçanın bir saniyede ne kadar enerji kullandığıdır. Birimi watttır (W).<div class="formul">P = V × I</div>Örnek: 220 V'ta 0,5 A çeken bir lamba 220 × 0,5 = <b>110 W</b> güç harcar.` },
+  { t: 'secim', s: `12 V ile çalışan ve 2 A çeken motorun gücü kaç watt?`, c: [`24 W`, `6 W`, `14 W`, `10 W`], d: 0, a: `P = 12 × 2 = 24 W.` },
+  { t: 'secim', s: `Şarj aleti 5 V ve 2 A veriyor. Gücü kaç watt?`, c: [`10 W`, `2,5 W`, `7 W`, `3 W`], d: 0, a: `P = 5 × 2 = 10 W. Hızlı şarj aletleri gerilimi yükselterek daha çok güç verir.` },
+  { t: 'bilgi', b: 'Dirençler ısınır', m: `Direnç, harcadığı enerjiyi ısıya çevirir. Bir direncin gücü şöyle hesaplanır:<div class="formul">P = I² × R</div>Bu yüzden dirençlerin bir güç sınırı vardır. Hobi devrelerindeki dirençlerin çoğu <b>¼ W</b> dayanır.` },
+  { t: 'secim', s: `100 Ω dirençten 0,1 A geçiyor. Harcanan güç kaç watt?`, c: [`1 W`, `10 W`, `0,01 W`, `100 W`], d: 0, a: `0,1² × 100 = 0,01 × 100 = 1 W. Bu, ¼ W'lık direnç için fazladır ve direnç yanar!` },
+  { t: 'secim', s: `Sigorta ne işe yarar?`, c: [`Akım çok artınca devreyi keserek yangını önler`, `Gerilimi artırır`, `Elektriği depolar`], d: 0, a: `Sigorta, aşırı akımda kendini feda eder ya da atar. Böylece kablolar ısınıp yangın çıkarmaz.` }
+]},
+{ id: 'e6', ad: 'Anahtar ve mantık', oz: 'Seri = VE, paralel = VEYA', adim: [
+  { t: 'bilgi', b: 'Açık 0, kapalı 1', m: `Anahtar, devreyi açıp kapatan bir parçadır. Kapalı anahtardan akım geçer, buna <b>1</b> diyelim. Açık anahtardan geçmez, buna da <b>0</b> diyelim.<br><br>İki anahtarı nasıl bağladığın, lambanın ne zaman yanacağını belirler. Bilgisayarların “düşünme” şeklinin temeli budur.` },
+  { t: 'tablo', b: 'Seri anahtarlar', m: `A ve B anahtarları arka arkaya bağlı. Lamba ne zaman yanar?`, devre: 'seri', f: (a, b) => a & b },
+  { t: 'secim', s: `Seri anahtarlarda lamba ne zaman yanar?`, c: [`A ve B kapalıyken`, `A ya da B kapalıyken`, `Hiçbir zaman`], d: 0, a: `Buna <b>VE (AND)</b> mantığı denir. İki şart da doğru olmalıdır.` },
+  { t: 'tablo', b: 'Paralel anahtarlar', m: `Şimdi A ve B yan yana, iki ayrı yol gibi bağlı.`, devre: 'paralel', f: (a, b) => a | b },
+  { t: 'secim', s: `Paralel anahtarlar hangi mantığı oluşturur?`, c: [`VE (AND)`, `VEYA (OR)`, `DEĞİL (NOT)`], d: 1, a: `Yollardan biri kapalıysa akım geçer. Buna <b>VEYA (OR)</b> denir.` }
+]},
+{ id: 'e7', ad: 'Mantık kapıları', oz: 'DEĞİL, XOR, NAND', adim: [
+  { t: 'bilgi', g: 'kapilar', b: 'Minik karar vericiler', m: `Bilgisayarın içinde anahtar yerine minik <b>mantık kapıları</b> vardır. Her kapı 0 ve 1 ile çalışır:<ul><li><b>VE (AND):</b> iki giriş de 1 ise çıkış 1 olur.</li><li><b>VEYA (OR):</b> en az biri 1 ise çıkış 1 olur.</li><li><b>DEĞİL (NOT):</b> girişi tersine çevirir.</li></ul>` },
+  { t: 'tablo', b: 'DEĞİL kapısı', m: `Tek girişi vardır. Çıkış, girişin tersidir.`, n: 1, f: a => a ? 0 : 1 },
+  { t: 'tablo', b: 'ÖZEL VEYA (XOR)', m: `XOR, girişler <b>farklıysa</b> 1 verir. Önce dene, sonra tabloyu doldur.`, f: (a, b) => a ^ b },
+  { t: 'tablo', b: 'VE DEĞİL (NAND)', m: `NAND, VE kapısının tersidir. İlginç bir bilgi: bütün bir bilgisayar yalnızca NAND kapılarıyla kurulabilir!`, f: (a, b) => (a & b) ? 0 : 1 },
+  { t: 'secim', s: `A = 1 ve B = 0 iken (A VE B) VEYA (DEĞİL B) kaç olur?`, c: [`1`, `0`], d: 0, a: `A VE B = 0. DEĞİL B = 1. 0 VEYA 1 = 1.` }
+]},
+{ id: 'e8', ad: 'İkili sayılar', oz: '0 ve 1 ile saymak', adim: [
+  { t: 'bilgi', b: 'Bilgisayar nasıl sayar?', m: `Biz 10 rakamla sayarız (0–9). Bilgisayar ise yalnızca <b>0 ve 1</b> ile sayar, çünkü bir kabloda ya akım vardır ya yoktur. Buna <b>ikili (binary)</b> sistem denir.<br><br>Her basamak bir öncekinin iki katıdır: <b>8 4 2 1</b>.<br>Örnek: <code>1011</code> = 8 + 0 + 2 + 1 = <b>11</b>.<br><br>Bir basamağa <b>bit</b>, 8 bite <b>bayt</b> denir.` },
+  { t: 'ikili', b: '5 sayısını yap', m: `Bitlere dokunarak aç ve kapat.`, hedef: 5, n: 4 },
+  { t: 'ikili', b: '13 sayısını yap', m: `Hangi basamakları toplarsan 13 eder?`, hedef: 13, n: 4 },
+  { t: 'secim', s: `<code>1111</code> sayısı kaçtır?`, c: [`15`, `4`, `16`, `1111`], d: 0, a: `8 + 4 + 2 + 1 = 15.` },
+  { t: 'ikili', b: 'Bir bayt: 200', m: `Şimdi 8 bit var. 200 sayısını yap.`, hedef: 200, n: 8 },
+  { t: 'secim', s: `8 bit ile yazılabilecek en büyük sayı hangisidir?`, c: [`255`, `256`, `128`, `99`], d: 0, a: `11111111 = 128+64+32+16+8+4+2+1 = 255. Sıfırla birlikte 256 farklı değer eder.` }
+]},
+{ id: 'e9', ad: 'Transistör', oz: 'Elektrikle açılan anahtar', adim: [
+  { t: 'bilgi', b: 'Elektronik anahtar', m: `Anahtarı elle açıp kapatmak yavaştır. <b>Transistör</b>, elektrikle açılıp kapanan bir anahtardır.<br><br>Üç bacağı vardır: <b>taban (B)</b>, <b>toplayıcı (C)</b> ve <b>yayıcı (E)</b>. Tabana küçük bir akım verince C ile E arasından büyük bir akım geçer. Telefonunun işlemcisinde <b>milyarlarca</b> transistör var.` },
+  { t: 'tran', b: 'Transistörü dene', m: `Tabana küçük bir akım ver ve lambaya bak.` },
+  { t: 'secim', s: `Transistörün tabanına akım verilmezse ne olur?`, c: [`Lamba yanmaz`, `Lamba yanar`, `Transistör bozulur`], d: 0, a: `Taban akımı yoksa “anahtar” açıktır ve C ile E arasından akım geçmez.` },
+  { t: 'bilgi', b: 'Kondansatör', m: `<b>Kondansatör</b> ise elektriği kısa süre depolayan bir parçadır. Onu minik, hızlı dolan bir kova gibi düşün. Fotoğraf makinesinin flaşı enerjiyi kondansatörde biriktirir ve birden boşaltır. Birimi <b>farad (F)</b>dır.` },
+  { t: 'secim', s: `Elektriği kısa süre depolayan parça hangisidir?`, c: [`Kondansatör`, `Direnç`, `LED`, `Anahtar`], d: 0, a: `Kondansatör, iki iletken plaka arasında yük biriktirir.` },
+  { t: 'secim', s: `Mantık kapıları neyle yapılır?`, c: [`Transistörlerle`, `Pillerle`, `Kondansatörlerle`, `Mıknatıslarla`], d: 0, a: `Birkaç transistör bir araya gelince VE, VEYA ve DEĞİL kapıları oluşur.` }
+]},
+{ id: 'e10', ad: 'Toplama yapan devre', oz: 'Yarım toplayıcı', adim: [
+  { t: 'bilgi', b: 'Devre toplama yapabilir', m: `Şimdi öğrendiklerini birleştirelim! İki biti toplayan devreye <b>yarım toplayıcı</b> denir.<br><br>1 + 1 = 2 eder. İkili sistemde 2, <code>10</code> diye yazılır. Yani sonuç 0 olur ve bir üst basamağa <b>elde 1</b> gider.<ul><li><b>Toplam</b> = A XOR B</li><li><b>Elde</b> = A VE B</li></ul>` },
+  { t: 'tablo', b: 'Yarım toplayıcı', m: `İki çıkışı var: Toplam ve Elde. Dene, sonra tabloyu doldur.`, f: (a, b) => [a ^ b, a & b], cik: ['Toplam', 'Elde'] },
+  { t: 'secim', s: `Yarım toplayıcıda A = 1 ve B = 1. Çıkış ne olur?`, c: [`Toplam 0, Elde 1`, `Toplam 1, Elde 1`, `Toplam 1, Elde 0`], d: 0, a: `1 + 1 = 10 (ikili). Toplam basamağı 0, elde 1.` },
+  { t: 'bilgi', b: 'Büyük resim', m: `Tebrikler! Şu yolu yürüdün:<div class="zincir"><span>Elektron</span><span>Akım</span><span>Anahtar</span><span>Transistör</span><span>Mantık kapısı</span><span>Toplayıcı</span><span>İşlemci</span></div>Bir işlemci bu toplayıcılardan ve kapılardan milyarlarcasını bir araya getirir. Yazılım da bu donanıma ne yapacağını söyler. Şimdi Kod Dünyası'na geç!` }
+]}
+];
+
+const KOD = [
+{ id: 'k1', ad: 'Algoritma nedir?', oz: 'Robota adım adım komut', adim: [
+  { t: 'bilgi', b: 'Adım adım talimat', m: `<b>Algoritma</b>, bir işi yapmak için adım adım yazılmış talimatlardır. Çay demlemek bile bir algoritmadır.<br><br>Bilgisayar çok hızlıdır ama kendi aklı yoktur. Ona <b>her adımı tam ve sırayla</b> söylemen gerekir. Bunu bir robotla deneyelim.` },
+  { t: 'robot', b: 'İlk program', m: `Robotu yeşil kareye götür. Komutları ekle, sonra Çalıştır'a bas.`, h: ['S...G'] },
+  { t: 'robot', b: 'Dönmeyi öğren', m: `“Sağa dön” ve “Sola dön”, robotun baktığı yöne göredir. Burnu baktığı yönü gösterir.`, h: ['S.#', '#..', '##G'] },
+  { t: 'secim', s: `Bir algoritmada adımların sırası değişirse ne olur?`, c: [`Sonuç değişebilir`, `Hiçbir şey olmaz`, `Bilgisayar sırayı kendisi düzeltir`], d: 0, a: `Önce çayı koyup sonra suyu kaynatmak aynı sonucu vermez. Sıra önemlidir.` },
+  { t: 'robot', b: 'Labirent', m: `Biraz daha uzun bir yol. Kafanda planla, sonra yaz.`, h: ['S..#G', '##.#.', '.....'] }
+]},
+{ id: 'k2', ad: 'Döngüler', oz: 'Tekrarla bloğu', adim: [
+  { t: 'bilgi', b: 'Tekrar tekrar yazma', m: `Aynı şeyi defalarca yazmak yorucudur. <b>Döngü</b>, bir grup komutu istediğin kadar tekrarlar.<br><br>“İleri, İleri, İleri, İleri, İleri, İleri” yerine <b>Tekrarla 6 kez [İleri]</b> yazarsın. Daha kısa ve hata yapması daha zordur.` },
+  { t: 'robot', b: 'Uzun koridor', m: `En fazla 2 blok kullanabilirsin. Tekrarla bloğunu kullan. Döngünün içine komut eklemek için önce Tekrarla'ya bas.`, h: ['S......G'], dongu: true, max: 2 },
+  { t: 'robot', b: 'Merdiven', m: `En fazla 5 blok. Tekrar eden deseni bul.`, h: ['S.###', '#..##', '##..#', '###..', '####G'], dongu: true, max: 5 },
+  { t: 'secim', s: `“Tekrarla 3 kez [İleri, Sağa dön]” toplam kaç komut çalıştırır?`, c: [`6`, `3`, `5`, `2`], d: 0, a: `İçeride 2 komut var. 3 kez tekrarlanınca 2 × 3 = 6 komut çalışır.` },
+  { t: 'robot', b: 'Kare tur', m: `En fazla 6 blok. Döngüden sonra da komut ekleyebilirsin: önce “Döngüyü kapat”a bas.`, h: ['S...', '###.', 'G##.', '....'], dongu: true, max: 6 }
+]},
+{ id: 'k3', ad: 'Değişkenler', oz: 'İlk JavaScript satırların', adim: [
+  { t: 'bilgi', b: 'Gerçek koda geçiyoruz', m: `Dilimiz <b>JavaScript</b>. Web sitelerinin ve uygulamaların dilidir. Bu oyun da JavaScript ile yazıldı.<br><br><b>Değişken</b>, içine değer koyduğun etiketli bir kutudur:`, k: `let yas = 14;\nlet ad = "Can";\nconsole.log(ad);   // ekrana Can yazar`, m2: `<code>console.log</code> ekrana bir şey yazdırır. <code>//</code> ile başlayan yazılar nottur, çalışmaz.` },
+  { t: 'secim', s: `Ekrana ne yazılır?`, k: `let a = 3;\na = a + 2;\nconsole.log(a);`, c: [`5`, `3`, `a + 2`, `32`], d: 0, a: `a önce 3, sonra 3 + 2 = 5 olur. Buradaki = işareti “eşittir” değil, “kutuya koy” demektir.` },
+  { t: 'secim', s: `Ekrana ne yazılır?`, k: `let ad = "Ece";\nconsole.log("Merhaba " + ad);`, c: [`Merhaba Ece`, `Merhaba ad`, `"Merhaba " + ad`, `MerhabaEce`], d: 0, a: `Tırnak içindeki yazılara metin (string) denir. + ile metinler birleşir.` },
+  { t: 'secim', s: `Ekrana ne yazılır?`, k: `let x = 10;\nlet y = x;\nx = 4;\nconsole.log(y);`, c: [`10`, `4`, `14`, `x`], d: 0, a: `y, x'in o anki değerini (10) aldı. Sonra x değişse de y değişmez.` },
+  { t: 'secim', s: `Ekrana ne yazılır?`, k: `console.log("5" + 3);`, c: [`53`, `8`, `Hata`, `"5"3`], d: 0, a: `Tırnak içindeki 5 bir metindir. Metin + sayı yan yana yazılır. Bu, JavaScript'te sık görülen bir tuzaktır!` },
+  { t: 'kod', b: 'İlk fonksiyonun', m: `Aşağıdaki kutu bir <b>fonksiyon</b>: x diye bir sayı alıyor. <code>return</code> ile x'in iki katını geri ver.<br>Örnek: <code>ikiKati(3)</code> → 6`, bas: `function ikiKati(x) {\n  return \n}`, fn: 'ikiKati', test: [[[3], 6], [[10], 20], [[-4], -8], [[0], 0]], ip: `return kelimesinden sonra x * 2 yaz. * işareti çarpmadır.`, coz: `function ikiKati(x) {\n  return x * 2;\n}` }
+]},
+{ id: 'k4', ad: 'Koşullar: if', oz: 'Programa karar verdir', adim: [
+  { t: 'bilgi', b: 'Eğer… değilse…', m: `Program karar verebilir. <code>if</code> (eğer) bir şart doğruysa içindeki kodu çalıştırır. Değilse <code>else</code> (değilse) kısmı çalışır.`, k: `let not = 75;\nif (not >= 50) {\n  console.log("Geçti");\n} else {\n  console.log("Kaldı");\n}`, m2: `Karşılaştırmalar: <code>&gt;</code> büyük, <code>&lt;</code> küçük, <code>&gt;=</code> büyük ya da eşit, <code>===</code> eşit mi, <code>!==</code> eşit değil mi.` },
+  { t: 'secim', s: `Ekrana ne yazılır?`, k: `let sicaklik = 30;\nif (sicaklik > 25) {\n  console.log("Sıcak");\n} else {\n  console.log("Serin");\n}`, c: [`Sıcak`, `Serin`, `İkisi de`, `Hiçbiri`], d: 0, a: `30 > 25 doğrudur. Bu yüzden ilk kısım çalışır.` },
+  { t: 'secim', s: `Hangisi “x, 10'a eşit mi?” diye sorar?`, c: [`x === 10`, `x = 10`, `x => 10`, `x == = 10`], d: 0, a: `Tek = değer koyar, === karşılaştırır. Bu ikisini karıştırmak çok yaygın bir hatadır.` },
+  { t: 'bilgi', b: 'Kalan işareti: %', m: `<code>%</code> işareti bölümden <b>kalanı</b> verir. <code>7 % 2</code> = 1 ve <code>8 % 2</code> = 0 olur.<br><br>Bir sayı 2'ye bölününce kalan 0 ise o sayı <b>çifttir</b>.` },
+  { t: 'kod', b: 'Çift mi?', m: `<code>ciftMi(n)</code>, n çiftse <code>true</code> (doğru), tekse <code>false</code> (yanlış) döndürsün. Boşlukları doldur.`, bas: `function ciftMi(n) {\n  if (n % 2 === 0) {\n    return \n  } else {\n    return \n  }\n}`, fn: 'ciftMi', test: [[[4], true], [[7], false], [[0], true], [[13], false]], ip: `İlk return'den sonra true, ikincisinden sonra false yaz.`, coz: `function ciftMi(n) {\n  if (n % 2 === 0) {\n    return true;\n  } else {\n    return false;\n  }\n}` },
+  { t: 'kod', b: 'Harf notu', m: `<code>harf(puan)</code>: puan 85 ve üstüyse "A", 50 ve üstüyse "B", değilse "C" döndürsün. Parantezin içini doldur.`, bas: `function harf(puan) {\n  if (puan >= 85) {\n    return "A";\n  } else if ( ) {\n    return "B";\n  } else {\n    return "C";\n  }\n}`, fn: 'harf', test: [[[90], 'A'], [[85], 'A'], [[60], 'B'], [[50], 'B'], [[49], 'C']], ip: `Boş parantezin içine puan >= 50 yaz.`, coz: `function harf(puan) {\n  if (puan >= 85) {\n    return "A";\n  } else if (puan >= 50) {\n    return "B";\n  } else {\n    return "C";\n  }\n}` }
+]},
+{ id: 'k5', ad: 'Kodda döngü: for', oz: 'Tekrarla’nın kod hali', adim: [
+  { t: 'bilgi', b: 'for döngüsü', m: `Robotla yaptığın “Tekrarla”nın koddaki karşılığı <code>for</code> döngüsüdür:`, k: `for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}\n// 1, 2, 3 yazar`, m2: `Üç parçası vardır: <b>başla</b> (<code>let i = 1</code>), <b>şart</b> (<code>i &lt;= 3</code> doğru oldukça devam et), <b>adım</b> (<code>i++</code>, yani i'yi 1 artır).` },
+  { t: 'secim', s: `Ekrana ne yazılır?`, k: `for (let i = 0; i < 3; i++) {\n  console.log(i);\n}`, c: [`0 1 2`, `1 2 3`, `0 1 2 3`, `3`], d: 0, a: `i 0'dan başlar. i 3 olunca i < 3 yanlış olur ve döngü biter.` },
+  { t: 'secim', s: `Ekrana ne yazılır?`, k: `let t = 0;\nfor (let i = 1; i <= 4; i++) {\n  t = t + i;\n}\nconsole.log(t);`, c: [`10`, `4`, `24`, `5`], d: 0, a: `1 + 2 + 3 + 4 = 10.` },
+  { t: 'kod', b: '1’den n’e topla', m: `<code>toplam(n)</code>, 1 + 2 + … + n sonucunu döndürsün. Örnek: toplam(4) → 10`, bas: `function toplam(n) {\n  let t = 0;\n  for (let i = 1; i <= n; i++) {\n    \n  }\n  return t;\n}`, fn: 'toplam', test: [[[4], 10], [[1], 1], [[10], 55], [[100], 5050]], ip: `Döngünün içine t = t + i; yaz.`, coz: `function toplam(n) {\n  let t = 0;\n  for (let i = 1; i <= n; i++) {\n    t = t + i;\n  }\n  return t;\n}` },
+  { t: 'kod', b: 'Faktöriyel', m: `<code>faktoriyel(n)</code> = 1 × 2 × … × n. Örnek: faktoriyel(4) → 24. Döngüyü bu kez kendin yaz.`, bas: `function faktoriyel(n) {\n  let s = 1;\n  \n  return s;\n}`, fn: 'faktoriyel', test: [[[4], 24], [[1], 1], [[5], 120], [[0], 1]], ip: `Bir önceki görevin döngüsünü kullan, ama toplamak yerine s = s * i; ile çarp.`, coz: `function faktoriyel(n) {\n  let s = 1;\n  for (let i = 1; i <= n; i++) {\n    s = s * i;\n  }\n  return s;\n}` }
+]},
+{ id: 'k6', ad: 'Fonksiyonlar', oz: 'Girdi al, çıktı ver', adim: [
+  { t: 'bilgi', b: 'Kendi makineni yap', m: `<b>Fonksiyon</b>, bir işe isim verip tekrar tekrar kullanmaktır. Onu bir makine gibi düşün: içine <b>girdi</b> koyarsın, <b>çıktı</b> alırsın.`, k: `function selamla(isim) {\n  return "Selam " + isim;\n}\n\nselamla("Ada");   // "Selam Ada"\nselamla("Mert");  // "Selam Mert"`, m2: `<code>isim</code> burada bir <b>parametredir</b>. <code>return</code> sonucu geri verir ve fonksiyonu bitirir.` },
+  { t: 'secim', s: `Ekrana ne yazılır?`, k: `function kare(x) {\n  return x * x;\n}\nconsole.log(kare(3) + 1);`, c: [`10`, `9`, `16`, `7`], d: 0, a: `kare(3) = 9 olur. 9 + 1 = 10.` },
+  { t: 'kod', b: 'Dikdörtgenin alanı', m: `<code>alan(en, boy)</code> dikdörtgenin alanını döndürsün.`, bas: `function alan(en, boy) {\n  \n}`, fn: 'alan', test: [[[3, 4], 12], [[5, 5], 25], [[10, 2], 20]], ip: `return en * boy;`, coz: `function alan(en, boy) {\n  return en * boy;\n}` },
+  { t: 'kod', b: 'Büyük olan', m: `<code>buyuk(a, b)</code> iki sayıdan büyük olanı döndürsün.`, bas: `function buyuk(a, b) {\n  \n}`, fn: 'buyuk', test: [[[3, 8], 8], [[9, 2], 9], [[-1, -5], -1], [[4, 4], 4]], ip: `if (a > b) ise a döndür, değilse b döndür.`, coz: `function buyuk(a, b) {\n  if (a > b) {\n    return a;\n  } else {\n    return b;\n  }\n}` },
+  { t: 'kod', b: 'Selam ver', m: `<code>selam(isim)</code>, "Merhaba, " ile ismi birleştirsin ve sonuna ! koysun.<br>selam("Ada") → "Merhaba, Ada!"`, bas: `function selam(isim) {\n  \n}`, fn: 'selam', test: [[['Ada'], 'Merhaba, Ada!'], [['Can'], 'Merhaba, Can!']], ip: `return "Merhaba, " + isim + "!";`, coz: `function selam(isim) {\n  return "Merhaba, " + isim + "!";\n}` }
+]},
+{ id: 'k7', ad: 'Diziler', oz: 'Listelerle çalış', adim: [
+  { t: 'bilgi', b: 'Dizi: sıralı liste', m: `<b>Dizi</b>, birden çok değeri sırayla tutan bir listedir. Dikkat: sayma <b>0'dan</b> başlar!`, k: `let meyve = ["elma", "armut", "kiraz"];\nmeyve[0]        // "elma"\nmeyve[2]        // "kiraz"\nmeyve.length    // 3 (eleman sayısı)` },
+  { t: 'bilgi', b: 'Diziyi gez', m: `Diziyi baştan sona gezmek için for döngüsü kullanılır. i, 0'dan son elemana kadar gider:`, k: `let notlar = [70, 85, 90];\nfor (let i = 0; i < notlar.length; i++) {\n  console.log(notlar[i]);\n}` },
+  { t: 'secim', s: `Ekrana ne yazılır?`, k: `let d = [4, 7, 1, 9];\nconsole.log(d[1]);`, c: [`7`, `4`, `1`, `9`], d: 0, a: `Sayma 0'dan başlar: d[0] = 4, d[1] = 7.` },
+  { t: 'secim', s: `Ekrana ne yazılır?`, k: `let d = [4, 7, 1, 9];\nconsole.log(d.length);`, c: [`4`, `3`, `9`, `5`], d: 0, a: `Dizide 4 eleman var. Son elemanın sırası ise 3'tür.` },
+  { t: 'kod', b: 'Dizinin toplamı', m: `<code>diziTopla(d)</code> dizideki sayıların toplamını döndürsün.`, bas: `function diziTopla(d) {\n  let t = 0;\n  for (let i = 0; i < d.length; i++) {\n    \n  }\n  return t;\n}`, fn: 'diziTopla', test: [[[[1, 2, 3]], 6], [[[10, -5]], 5], [[[]], 0], [[[7]], 7]], ip: `Döngünün içine t = t + d[i]; yaz.`, coz: `function diziTopla(d) {\n  let t = 0;\n  for (let i = 0; i < d.length; i++) {\n    t = t + d[i];\n  }\n  return t;\n}` },
+  { t: 'kod', b: 'En büyük sayı', m: `<code>enBuyuk(d)</code> dizideki en büyük sayıyı döndürsün. Fikir: ilk elemanı “şimdilik en büyük” say, sonra diğerleriyle karşılaştır.`, bas: `function enBuyuk(d) {\n  let eb = d[0];\n  for (let i = 1; i < d.length; i++) {\n    \n  }\n  return eb;\n}`, fn: 'enBuyuk', test: [[[[3, 9, 2]], 9], [[[-4, -1, -7]], -1], [[[5]], 5], [[[1, 2, 3, 10]], 10]], ip: `Döngünün içine: if (d[i] > eb) { eb = d[i]; }`, coz: `function enBuyuk(d) {\n  let eb = d[0];\n  for (let i = 1; i < d.length; i++) {\n    if (d[i] > eb) {\n      eb = d[i];\n    }\n  }\n  return eb;\n}` }
+]},
+{ id: 'k8', ad: 'Sıralama', oz: 'Kabarcık sıralama', adim: [
+  { t: 'bilgi', b: 'Neden sıralıyoruz?', m: `Bilgisayarlar sürekli sıralama yapar: arama sonuçları, en yüksek puanlar, kişi listesi…<br><br>En basit yöntem <b>kabarcık sıralama</b>dır: yan yana iki elemana bak. Yanlış sıradaysa yerlerini değiştir. Dizi sıralanana kadar bunu tekrarla.` },
+  { t: 'sirala', b: 'Diziyi sırala', m: `İki çubuğun arasındaki ⇄ düğmesine basarak yerlerini değiştir. Küçükten büyüğe sırala. Gereksiz değiştirme yapma!`, dizi: [4, 2, 5, 1, 3] },
+  { t: 'secim', s: `Kabarcık sıralamanın en çok uğraştığı durum hangisidir?`, c: [`Dizi tam ters sıradaysa`, `Dizi zaten sıralıysa`, `Dizide tek eleman varsa`], d: 0, a: `Ters sıralı dizide her çift yanlış yerdedir. Bu yüzden en çok değiştirme gerekir.` },
+  { t: 'sirala', b: 'Biraz daha uzun', m: `Altı elemanlı bir dizi. En az değiştirmeyle sıralamaya çalış.`, dizi: [5, 1, 4, 2, 6, 3] },
+  { t: 'secim', s: `Sıralamayı neden önemsiyoruz?`, c: [`Sıralı listede arama çok daha hızlıdır`, `Sıralı diziler daha az yer kaplar`, `Bilgisayar sırasız diziyi okuyamaz`], d: 0, a: `Bir sonraki bölümde nedenini göreceksin!` }
+]},
+{ id: 'k9', ad: 'İkili arama', oz: 'Yarıya bölerek bul', adim: [
+  { t: 'bilgi', b: 'Akıllı tahmin', m: `1 ile 100 arasında bir sayı tuttum. Her tahminde sana “daha büyük” ya da “daha küçük” diyeceğim.<br><br>Akıllı yol: hep <b>ortadan</b> tahmin et. Her seferinde ihtimallerin yarısı elenir: 100 → 50 → 25 → 13 → 7 → 4 → 2 → 1. En fazla <b>7 tahminde</b> bulursun! Bu yönteme <b>ikili arama</b> denir.` },
+  { t: 'bul', b: 'Sayıyı bul', m: `1 ile 100 arasında. 7 hakkın var.`, ust: 100, hak: 7 },
+  { t: 'secim', s: `1000 sayı arasında ikili aramayla en fazla kaç tahmin gerekir?`, c: [`10`, `100`, `500`, `1000`], d: 0, a: `2¹⁰ = 1024. Her tahmin ihtimalleri yarıya indirdiği için 10 tahmin yeter.` },
+  { t: 'secim', s: `İkili arama hangi listede çalışır?`, c: [`Sıralı listede`, `Her listede`, `Yalnızca sayı listelerinde`], d: 0, a: `“Daha büyük” ya da “daha küçük” diyebilmek için listenin sıralı olması gerekir. Sözlükte kelime ararken de bunu yaparsın.` },
+  { t: 'bul', b: 'Zor mod', m: `1 ile 1000 arasında. 10 hakkın var.`, ust: 1000, hak: 10 }
+]},
+{ id: 'k10', ad: 'Hata ayıklama', oz: 'Debug ustası ol', adim: [
+  { t: 'bilgi', b: 'Herkes hata yapar', m: `Usta yazılımcılar da hata yapar. Hata bulmaya <b>debug</b> (hata ayıklama) denir. Yöntem şudur:<ul><li>Hata mesajını dikkatle oku.</li><li>Küçük bir örnekle dene.</li><li>Değişkenleri <code>console.log</code> ile yazdırıp bak.</li></ul>` },
+  { t: 'secim', s: `Bu fonksiyon 3 ile 5'in ortalamasını 4 yerine 5,5 veriyor. Hata nerede?`, k: `function ortalama(a, b) {\n  return a + b / 2;\n}`, c: [`Önce bölme yapılıyor, parantez gerekli`, `return yanlış yazılmış`, `a ile b yer değiştirmeli`], d: 0, a: `Matematikte olduğu gibi önce bölme yapılır: 3 + 5 / 2 = 5,5. Doğrusu (a + b) / 2.` },
+  { t: 'kod', b: 'Hatayı düzelt', m: `Ortalama fonksiyonunu düzelt.`, bas: `function ortalama(a, b) {\n  return a + b / 2;\n}`, fn: 'ortalama', test: [[[3, 5], 4], [[10, 20], 15], [[0, 0], 0]], ip: `a + b kısmını parantez içine al.`, coz: `function ortalama(a, b) {\n  return (a + b) / 2;\n}` },
+  { t: 'secim', s: `Bu döngü neden hiç bitmez?`, k: `let i = 0;\nwhile (i < 5) {\n  console.log(i);\n}`, c: [`i hiç artmıyor`, `5 çok büyük bir sayı`, `console.log döngüyü durduruyor`], d: 0, a: `i hep 0 kalır, şart hep doğru olur. Buna <b>sonsuz döngü</b> denir. İçine i++ eklemek gerekir.` },
+  { t: 'kod', b: 'Pozitifleri say', m: `<code>pozitifSay(d)</code> dizide kaç tane pozitif (0'dan büyük) sayı olduğunu döndürmeli. Ama yanlış çalışıyor. Bul ve düzelt.`, bas: `function pozitifSay(d) {\n  let sayac = 0;\n  for (let i = 0; i < d.length; i++) {\n    if (d[i] > 0) {\n      sayac = 1;\n    }\n  }\n  return sayac;\n}`, fn: 'pozitifSay', test: [[[[1, -2, 3]], 2], [[[5, 6, 7, 8]], 4], [[[-1]], 0], [[[]], 0]], ip: `sayac her seferinde 1'e eşitleniyor. Onu 1 artırmalısın: sayac = sayac + 1; ya da sayac++;`, coz: `function pozitifSay(d) {\n  let sayac = 0;\n  for (let i = 0; i < d.length; i++) {\n    if (d[i] > 0) {\n      sayac++;\n    }\n  }\n  return sayac;\n}` }
+]},
+{ id: 'k11', ad: 'İlk web sayfan', oz: 'HTML ile site yap', adim: [
+  { t: 'bilgi', b: 'Sitenin üç dili', m: `Web sayfaları üç dilden oluşur:<ul><li><b>HTML</b>: içerik ve yapı (başlık, yazı, düğme)</li><li><b>CSS</b>: görünüm (renk, boyut)</li><li><b>JavaScript</b>: davranış (tıklayınca ne olacağı)</li></ul>HTML etiketlerle yazılır. Her etiket açılır ve kapanır:`, k: `<h1>Benim sitem</h1>\n<p>Merhaba dünya!</p>\n<button>Tıkla</button>` },
+  { t: 'html', b: 'Sayfanı yap', m: `İçinde yazı olan bir <code>&lt;h1&gt;</code> başlığı ve bir <code>&lt;button&gt;</code> düğmesi olan bir sayfa yap. Önizleme sen yazdıkça değişir.`, bas: `<h1>Benim sitem</h1>\n<p>Buraya bir şey yaz.</p>\n` },
+  { t: 'bilgi', b: 'Renk ve davranış', m: `<code>style</code> ile renk verirsin. <code>onclick</code> ile tıklayınca bir fonksiyon çalıştırırsın:`, k: `<h1 id="baslik" style="color: tomato">Merhaba</h1>\n<button onclick="degistir()">Bas</button>\n\n<script>\nfunction degistir() {\n  document.getElementById("baslik").textContent = "Bastın!";\n}\n<\/script>` },
+  { t: 'html', b: 'Düğme çalışsın', m: `Düğmeye basınca başlığın yazısı değişsin. <code>degistir</code> fonksiyonunun içini doldur. Önizlemedeki düğmeye basıp deneyebilirsin.`, bas: `<h1 id="baslik">Merhaba</h1>\n<button onclick="degistir()">Bas</button>\n\n<script>\nfunction degistir() {\n  \n}\n<\/script>`, tikla: true, ip: `Fonksiyonun içine: document.getElementById("baslik").textContent = "Bastın!";` },
+  { t: 'bilgi', b: 'Artık bir geliştiricisin', m: `Robot komutlarından başladın ve kendi web sayfana kadar geldin:<div class="zincir"><span>Algoritma</span><span>Döngü</span><span>Değişken</span><span>Koşul</span><span>Fonksiyon</span><span>Dizi</span><span>Web sayfası</span></div>Bundan sonra gerçek projeler yapma zamanı. Ana sayfanın altındaki “Sonra ne öğrenmeli?” kısmına bak.` }
+]}
+];
+
+const DUNYA = {
+  e: { ad: 'Devre Dünyası', kisa: 'Devre', ac: 'Elektrondan işlemciye: akım, direnç, LED ve mantık kapıları.', lv: ELEK },
+  k: { ad: 'Kod Dünyası', kisa: 'Kod', ac: 'Robot komutlarından ilk web sayfana: döngü, koşul, fonksiyon.', lv: KOD }
+};
+ELEK.forEach(l => l.d = 'e'); KOD.forEach(l => l.d = 'k');
+const acikMi = (lv, i) => i === 0 || !!P.yildiz[lv[i - 1].id];
+
+/* ---------- ana sayfa ---------- */
+let swHazir = false;
+function ana() {
+  const D = DUNYA[P.dunya], lv = D.lv;
+  document.body.className = 'd-' + P.dunya;
+  const biten = lv.filter(l => P.yildiz[l.id]).length;
+  const sira = lv.findIndex((l, i) => acikMi(lv, i) && !P.yildiz[l.id]);
+  const ofs = [0, 22, 44, 22];
+  const kurulu = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  app.innerHTML =
+    '<header class="ust"><div class="marka">' + LOGO + '<span>Devre ve Kod</span></div><div class="rozet"><span class="s">' + seriGoster() + ' gün seri</span><span>' + P.xp + ' XP</span></div></header>' +
+    '<section class="kah"><div class="w">' + HERO[P.dunya] + '<h1>' + D.ad + '</h1><p>' + D.ac + '</p>' +
+    (sira >= 0 ? '<button class="devam" id="devam">' + (biten ? 'Devam et: ' : 'Başla: ') + esc(lv[sira].ad) + '</button>' : '<button class="devam" id="devam">Hepsi bitti! Tekrar oyna</button>') + '</div></section>' +
+    '<div class="w"><div class="sekme" role="tablist">' + Object.keys(DUNYA).map(k => '<button role="tab" data-d="' + k + '" class="' + (k === P.dunya ? 'on' : '') + '" aria-selected="' + (k === P.dunya) + '">' + DUNYA[k].kisa + ' (' + DUNYA[k].lv.filter(l => P.yildiz[l.id]).length + '/' + DUNYA[k].lv.length + ')</button>').join('') + '</div>' +
+    '<div class="ilr"><div><i style="width:' + (biten / lv.length * 100) + '%"></i></div><span>' + biten + ' / ' + lv.length + ' bölüm</span></div>' +
+    '<div class="harita">' + lv.map((l, i) => {
+      const ac = acikMi(lv, i), y = P.yildiz[l.id] || 0;
+      return '<button class="dg ' + (!ac ? 'kilit' : y ? 'bitti' : '') + '" style="--o:' + ofs[i % 4] + '" data-i="' + i + '"' + (ac ? '' : ' aria-disabled="true"') + '><span class="no">' + (ac ? i + 1 : '–') + '</span><span><span class="ad">' + esc(l.ad) + '</span><small>' + (ac ? esc(l.oz) : 'Önceki bölümü bitir') + '</small></span>' + (y ? '<span class="yz">' + [1, 2, 3].map(k => '<span class="' + (k <= y ? '' : 's0') + '">★</span>').join('') + '</span>' : '') + '</button>';
+    }).join('') + '</div>' +
+    (swHazir && !kurulu ? '<div class="kur"><b>Telefona kur, internetsiz oyna:</b> Safari’de alttaki <b>Paylaş</b> düğmesine bas, sonra <b>Ana Ekrana Ekle</b>’yi seç. Simgeden açınca internet olmadan da çalışır.</div>' : '') +
+    '<div class="kart"><h3>Sonra ne öğrenmeli?</h3><b>Elektrik-elektronik</b><ul><li><a href="https://www.tinkercad.com/circuits">Tinkercad Circuits</a>: tarayıcıda ücretsiz devre ve Arduino simülatörü.</li><li><a href="https://www.falstad.com/circuit/">Falstad devre simülatörü</a>: akımı canlı izle.</li><li>Bir Arduino başlangıç seti al: LED, direnç, buton ve sensörlerle gerçek devre kur.</li></ul><b>Yazılım</b><ul><li><a href="https://www.btkakademi.gov.tr">BTK Akademi</a>: Türkçe ve ücretsiz programlama dersleri.</li><li><a href="https://www.freecodecamp.org">freeCodeCamp</a>: HTML, CSS ve JavaScript ile adım adım site yapımı.</li><li><a href="https://cs50.harvard.edu/x/">Harvard CS50</a>: bilgisayar biliminin en sevilen giriş dersi.</li></ul></div>' +
+    '<details class="kart"><summary>Ayarlar ve yedek</summary><p class="not">İlerlemen yalnızca bu cihazda, bu tarayıcıda saklanır. Başka yere taşımak için yedek kodunu kopyala, öbür tarafta yapıştır.</p><div class="dz"><button class="ikincil" id="yKop">Yedek kodunu al</button><button class="ikincil" id="sesB">Ses: ' + (P.ses ? 'açık' : 'kapalı') + '</button></div><textarea class="ham" id="yAlan" rows="3" placeholder="Yedek kodu buraya yapıştır" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><div class="dz"><button class="ikincil" id="yYuk">Yedeği yükle</button><button class="ikincil" id="sifir">İlerlemeyi sıfırla</button></div><p class="not" id="yNot"></p></details></div>' +
+    '<footer>Devre ve Kod · internetsiz çalışır, ilerleme cihazında kalır</footer>';
+
+  $$('.sekme button').forEach(b => b.onclick = () => { P.dunya = b.dataset.d; kaydet(); ana(); scrollTo(0, 0); });
+  $$('.dg').forEach(b => b.onclick = () => { const i = +b.dataset.i; if (acikMi(lv, i)) bolumAc(lv[i]); });
+  $('#devam').onclick = () => bolumAc(lv[sira >= 0 ? sira : 0]);
+  const not = t => $('#yNot').textContent = t;
+  $('#yKop').onclick = async () => {
+    const kod = btoa(unescape(encodeURIComponent(JSON.stringify(P))));
+    $('#yAlan').value = kod;
+    try { await navigator.clipboard.writeText(kod); not('Yedek kodu kopyalandı.'); } catch (e) { not('Kod kutuya yazıldı. Seçip kopyalayabilirsin.'); }
+  };
+  $('#yYuk').onclick = () => {
+    try {
+      const v = JSON.parse(decodeURIComponent(escape(atob($('#yAlan').value.trim()))));
+      if (typeof v !== 'object' || !v || typeof v.yildiz !== 'object') throw 0;
+      P = Object.assign({ xp: 0, yildiz: {}, seri: 0, son: '', dunya: 'e', ses: true }, v); kaydet(); ana();
+    } catch (e) { not('Bu kod okunamadı. Tamamını yapıştırdığından emin ol.'); }
+  };
+  $('#sesB').onclick = () => { P.ses = !P.ses; kaydet(); $('#sesB').textContent = 'Ses: ' + (P.ses ? 'açık' : 'kapalı'); };
+  let sifirOnay = false;
+  $('#sifir').onclick = () => {
+    if (!sifirOnay) { sifirOnay = true; $('#sifir').textContent = 'Emin misin? Tekrar bas'; return; }
+    P = { xp: 0, yildiz: {}, seri: 0, son: '', dunya: P.dunya, ses: P.ses }; kaydet(); ana();
+  };
+}
+
+/* ---------- bölüm oynatıcı ---------- */
+let L, ix, hata, govde, alt, geri, ab;
+function bolumAc(l) {
+  L = l; ix = 0; hata = 0;
+  document.body.className = 'd-' + l.d;
+  app.innerHTML = '<div class="oyun"><div class="obar"><button class="kapat" aria-label="Bölümden çık">×</button><div class="ilerle"><i></i></div></div><main class="adim"></main><div class="alt"><div class="geri" aria-live="polite"></div><button class="ab"></button></div></div>';
+  govde = $('.adim'); alt = $('.alt'); geri = $('.geri'); ab = $('.ab');
+  $('.kapat').onclick = () => { ana(); scrollTo(0, 0); };
+  goster();
+}
+function goster() {
+  const s = L.adim[ix];
+  $('.ilerle i').style.width = (ix / L.adim.length * 100) + '%';
+  govde.innerHTML = ''; fbGizle(); scrollTo(0, 0);
+  T[s.t](govde, s);
+}
+function fbGizle() { alt.classList.remove('ok', 'no'); geri.innerHTML = ''; }
+function ileri() { ix++; if (ix >= L.adim.length) bitir(); else goster(); }
+const api = {
+  btn(etiket, acik, fn) { ab.textContent = etiket; ab.disabled = !acik; ab.onclick = fn || null; },
+  hataEkle() { hata++; },
+  sonuc(ok, msg, tekrar) {
+    alt.classList.add(ok ? 'ok' : 'no');
+    geri.innerHTML = '<span class="bas">' + (ok ? 'Doğru!' : 'Olmadı') + '</span>' + (msg || '');
+    ses(ok ? 'ok' : 'no');
+    if (ok) api.btn('Devam', true, ileri);
+    else { hata++; api.btn('Tekrar dene', true, () => { fbGizle(); tekrar && tekrar(); }); }
+  }
+};
+function bitir() {
+  const y = hata === 0 ? 3 : hata <= 2 ? 2 : 1, once = P.yildiz[L.id] || 0;
+  const kazan = once ? Math.max(0, y - once) * 10 + 5 : L.adim.length * 10 + y * 10;
+  P.yildiz[L.id] = Math.max(once, y); P.xp += kazan; seriGuncelle(); kaydet();
+  ses('bitti');
+  const lv = DUNYA[L.d].lv, sonraki = lv[lv.indexOf(L) + 1];
+  app.innerHTML = '<div class="son">' + MASKOT + '<h2>Bölüm bitti!</h2><div class="yldz" aria-label="' + y + ' yıldız">' + [1, 2, 3].map(k => '<span class="' + (k <= y ? 'on' : '') + '">★</span>').join('') + '</div><p>+' + kazan + ' XP · ' + (hata ? hata + ' hata' : 'hatasız') + ' · ' + seriGoster() + ' gün seri</p>' + (y < 3 ? '<p class="not">Hatasız bitirirsen 3 yıldız alırsın.</p>' : '') + (sonraki ? '<button class="ab" id="snr">Sonraki: ' + esc(sonraki.ad) + '</button>' : '<p><b>Bu dünyanın tüm bölümlerini bitirdin!</b></p>') + '<button class="ikincil" id="hrt">Haritaya dön</button></div>';
+  if (sonraki) $('#snr').onclick = () => bolumAc(sonraki);
+  $('#hrt').onclick = () => { ana(); scrollTo(0, 0); };
+}
+
+/* ---------- adım türleri ---------- */
+const T = {};
+
+T.bilgi = (el, s) => {
+  el.innerHTML = (s.g ? '<div class="cizim">' + CIZ[s.g] + '</div>' : '') + '<h2>' + s.b + '</h2><div class="metin">' + s.m + '</div>' + (s.k ? kodBlok(s.k) : '') + (s.m2 ? '<div class="metin">' + s.m2 + '</div>' : '');
+  api.btn('Devam', true, ileri);
+};
+
+T.secim = (el, s) => {
+  const sira = karistir(s.c.map((x, i) => i));
+  el.innerHTML = '<h2>' + s.s + '</h2>' + (s.k ? kodBlok(s.k) : '') + '<div class="sec">' + sira.map(i => '<button data-i="' + i + '">' + esc(s.c[i]) + '</button>').join('') + '</div>';
+  let sec = null, kilit = false;
+  const bs = $$('.sec button', el);
+  const hazir = () => api.btn('Kontrol et', sec !== null, kontrol);
+  bs.forEach(b => b.onclick = () => { if (kilit) return; sec = +b.dataset.i; bs.forEach(x => x.classList.toggle('s', x === b)); hazir(); });
+  function kontrol() {
+    kilit = true;
+    const b = bs.find(x => +x.dataset.i === sec);
+    if (sec === s.d) { b.classList.add('dogru'); api.sonuc(true, s.a); }
+    else {
+      b.classList.add('yanlis');
+      api.sonuc(false, 'Bir daha düşün. Yanlış seçeneği kapattım.', () => { kilit = false; b.classList.remove('yanlis', 's'); b.disabled = true; sec = null; hazir(); });
+    }
+  }
+  hazir();
+};
+
+const DEG = [10, 15, 22, 33, 47, 68, 100, 150, 220, 330, 470, 680, 1000, 1500, 2200, 3300, 4700, 6800, 10000];
+T.ohm = (el, s) => {
+  el.innerHTML = '<h2>' + s.b + '</h2><p class="metin">' + s.m + '</p><div class="cizim">' + devreSVG(!!s.led) + '</div>' +
+    '<div class="olc"><div><small>Pil</small><b>' + s.V + ' V</b></div><div><small>Direnç</small><b id="oR"></b></div><div><small>Akım</small><b id="oI"></b></div></div>' +
+    '<label class="kay"><span>Direnci seç</span><input type="range" min="0" max="' + (DEG.length - 1) + '" step="1" value="' + (s.bas ?? 6) + '" id="oS"></label>' +
+    '<p class="hedef">Hedef akım: ' + virgul(s.min) + ' – ' + virgul(s.max) + ' mA' + (s.led ? ' · LED ' + s.vf + ' V harcar' : '') + '</p>';
+  const svg = $('svg', el), sl = $('#oS', el);
+  $('#svV', el).textContent = s.V + ' V';
+  const akim = () => (s.V - (s.led ? s.vf : 0)) / DEG[+sl.value] * 1000;
+  const up = () => {
+    const I = akim();
+    $('#oR', el).textContent = ohmYaz(DEG[+sl.value]);
+    $('#oI', el).textContent = virgul(I) + ' mA';
+    svg.style.setProperty('--hiz', Math.max(0.25, Math.min(10, 30 / I)) + 's');
+    const isik = $('.ledisik', svg); if (isik) isik.style.opacity = Math.min(0.9, I / 25);
+    svg.classList.remove('yanik');
+  };
+  sl.oninput = up; up();
+  const kontrol = () => {
+    const I = akim();
+    if (s.yan && I > s.yan) {
+      svg.classList.add('yanik');
+      api.sonuc(false, 'Akım ' + virgul(I) + ' mA oldu ve LED yandı! Akımı azaltmak için direnci <b>büyüt</b>.', () => { up(); api.btn('Kontrol et', true, kontrol); });
+    } else if (I >= s.min - 1e-9 && I <= s.max + 1e-9) {
+      api.sonuc(true, ohmYaz(DEG[+sl.value]) + ' ile akım ' + virgul(I) + ' mA. Hesap: ' + (s.led ? '(' + s.V + ' − ' + s.vf + ')' : s.V) + ' ÷ ' + DEG[+sl.value] + ' Ω.');
+    } else {
+      api.sonuc(false, 'Akım ' + virgul(I) + ' mA. ' + (I > s.max ? 'Fazla: direnci <b>büyüt</b>.' : 'Az: direnci <b>küçült</b>.'), () => api.btn('Kontrol et', true, kontrol));
+    }
+  };
+  api.btn('Kontrol et', true, kontrol);
+};
+
+T.direnc = (el, s) => {
+  let sec = [];
+  el.innerHTML = '<h2>' + s.b + '</h2><p class="metin">' + s.m + '</p><div class="tepsi">' + s.tepsi.map((r, i) => '<button class="dr" data-i="' + i + '" aria-pressed="false">' + DIR + '<b>' + ohmYaz(r) + '</b></button>').join('') + '</div><div class="hesap" id="dH"></div>';
+  const deger = () => {
+    const r = sec.map(i => s.tepsi[i]);
+    if (!r.length) return null;
+    return s.tur === 'seri' ? r.reduce((a, b) => a + b, 0) : 1 / r.reduce((a, b) => a + 1 / b, 0);
+  };
+  const up = () => {
+    $$('.dr', el).forEach(b => { const on = sec.includes(+b.dataset.i); b.classList.toggle('s', on); b.setAttribute('aria-pressed', on); });
+    const r = sec.map(i => s.tepsi[i]), v = deger();
+    $('#dH', el).textContent = !r.length ? (s.tur === 'seri' ? 'Seri' : 'Paralel') + ': ' + s.n + ' direnç seç' :
+      s.tur === 'seri' ? r.join(' + ') + ' = ' + v + ' Ω' : r.join(' ∥ ') + ' = ' + virgul(v) + ' Ω';
+    api.btn('Kontrol et', sec.length === s.n, kontrol);
+  };
+  $$('.dr', el).forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    if (sec.includes(i)) sec = sec.filter(x => x !== i); else if (sec.length < s.n) sec.push(i);
+    up();
+  });
+  function kontrol() {
+    const v = deger();
+    if (Math.abs(v - s.hedef) < 0.5) api.sonuc(true, 'Toplam tam ' + s.hedef + ' Ω.');
+    else api.sonuc(false, 'Sonuç ' + virgul(v) + ' Ω, hedef ' + s.hedef + ' Ω. ' + (s.tur === 'paralel' ? 'İpucu: iki eşit direnç paralel bağlanınca yarıya iner.' : ''), () => { sec = []; up(); });
+  }
+  up();
+};
+
+T.tablo = (el, s) => {
+  const n = s.n || 2, ad = n === 1 ? ['A'] : ['A', 'B'];
+  const satir = [...Array(2 ** n)].map((_, r) => ad.map((_, j) => (r >> (n - 1 - j)) & 1));
+  const cik = s.cik || ['Çıkış'];
+  const f = g => { const v = s.f(...g); return (Array.isArray(v) ? v : [v]).map(Number); };
+  let gir = ad.map(() => 0);
+  let cev = satir.map(() => cik.map(() => null));
+  el.innerHTML = '<h2>' + s.b + '</h2><p class="metin">' + s.m + '</p>' +
+    '<div class="dene">' + (s.devre ? '<div class="cizim" id="tD"></div>' : '') + ad.map((a, j) => '<button class="an" data-j="' + j + '" aria-label="' + a + ' anahtarı"><span>' + a + '</span><b>0</b></button>').join('') + '<span aria-hidden="true" style="font-size:24px;color:var(--mut)">→</span>' + cik.map((c, q) => '<div class="lamba" data-q="' + q + '"><i></i>' + c + '</div>').join('') + '</div>' +
+    '<p class="not">Önce ' + (n === 1 ? 'anahtara' : 'anahtarlara') + ' dokunup dene. Sonra tablodaki her ? kutusuna dokunarak 0 ya da 1 yap.</p>' +
+    '<table class="dt"><thead><tr>' + ad.map(a => '<th>' + a + '</th>').join('') + cik.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>' +
+    satir.map((g, r) => '<tr>' + g.map(x => '<td>' + x + '</td>').join('') + cik.map((c, q) => '<td><button class="hc" data-r="' + r + '" data-q="' + q + '">?</button></td>').join('') + '</tr>').join('') + '</tbody></table>';
+  const ciz = () => {
+    const o = f(gir);
+    $$('.an', el).forEach((b, j) => { b.classList.toggle('on', !!gir[j]); $('b', b).textContent = gir[j]; });
+    $$('.lamba', el).forEach((l, q) => l.classList.toggle('on', !!o[q]));
+    if (s.devre) $('#tD', el).innerHTML = anahtarSVG(s.devre, gir, !!o[0]);
+  };
+  $$('.an', el).forEach(b => b.onclick = () => { const j = +b.dataset.j; gir[j] = gir[j] ? 0 : 1; ciz(); });
+  const hc = $$('.hc', el);
+  const hazir = () => api.btn('Kontrol et', cev.every(r => r.every(v => v !== null)), kontrol);
+  hc.forEach(b => b.onclick = () => {
+    const r = +b.dataset.r, q = +b.dataset.q;
+    cev[r][q] = cev[r][q] === 1 ? 0 : 1;
+    b.textContent = cev[r][q]; b.className = 'hc v' + cev[r][q];
+    hazir();
+  });
+  function kontrol() {
+    let yanlis = 0;
+    hc.forEach(b => { const r = +b.dataset.r, q = +b.dataset.q; const ok = cev[r][q] === f(satir[r])[q]; b.classList.toggle('yanlis', !ok); if (!ok) yanlis++; });
+    if (!yanlis) api.sonuc(true, 'Tablonun hepsi doğru. Buna <b>doğruluk tablosu</b> denir.');
+    else api.sonuc(false, yanlis + ' kutu yanlış, kırmızıyla işaretledim. Anahtarlarla o satırı dene.', () => { hc.forEach(b => b.classList.remove('yanlis')); hazir(); });
+  }
+  ciz(); hazir();
+};
+
+T.ikili = (el, s) => {
+  const n = s.n || 4; let b = Array(n).fill(0);
+  el.innerHTML = '<h2>' + s.b + '</h2><p class="metin">' + s.m + '</p><div class="bitler" style="--n:' + n + '">' + b.map((_, i) => '<button class="bit" data-i="' + i + '" aria-label="' + 2 ** (n - 1 - i) + ' basamağı"><small>' + 2 ** (n - 1 - i) + '</small><b>0</b></button>').join('') + '</div><p class="ond">= <b id="bD">0</b><span>hedef: ' + s.hedef + '</span></p>';
+  const deger = () => b.reduce((t, x, i) => t + x * 2 ** (n - 1 - i), 0);
+  $$('.bit', el).forEach(x => x.onclick = () => {
+    const i = +x.dataset.i; b[i] ^= 1; x.classList.toggle('on', !!b[i]); $('b', x).textContent = b[i]; $('#bD', el).textContent = deger();
+  });
+  const kontrol = () => {
+    const v = deger();
+    if (v === s.hedef) api.sonuc(true, b.join('') + ' = ' + b.map((x, i) => x ? 2 ** (n - 1 - i) : 0).filter(Boolean).join(' + ') + ' = ' + v);
+    else api.sonuc(false, 'Şu an ' + v + ' yapıyor. ' + (v > s.hedef ? 'Fazla, bir biti kapat.' : 'Az, bir bit daha aç.') + ' En büyük basamaktan başla.', () => api.btn('Kontrol et', true, kontrol));
+  };
+  api.btn('Kontrol et', true, kontrol);
+};
+
+T.tran = (el, s) => {
+  let on = false, denedi = false;
+  el.innerHTML = '<h2>' + s.b + '</h2><p class="metin">' + s.m + '</p><div class="cizim" id="trD"></div><button class="ikincil" id="trB" style="width:100%">Tabana akım ver</button><p class="metin" id="trN"></p>';
+  const ciz = () => {
+    $('#trD', el).innerHTML = tranSVG(on);
+    $('#trB', el).textContent = on ? 'Taban akımını kes' : 'Tabana akım ver';
+    $('#trN', el).innerHTML = on ? 'Tabandaki <b>küçük</b> akım, lambadan geçen <b>büyük</b> akımı açtı. Transistör bir anahtar gibi kapandı.' : 'Taban akımı yok. Transistör açık bir anahtar gibi: lamba sönük.';
+  };
+  $('#trB', el).onclick = () => { on = !on; if (on) denedi = true; ciz(); api.btn('Devam', denedi, ileri); };
+  ciz(); api.btn('Devam', false, ileri);
+};
+
+T.robot = (el, s) => {
+  const G = s.h.map(r => [...r]), H = G.length, W = G[0].length;
+  let sx = 0, sy = 0; G.forEach((r, y) => r.forEach((c, x) => { if (c === 'S') { sx = x; sy = y; } }));
+  let prog = [], acik = null, calisiyor = false, x, y, yon, rot;
+  const AD = { F: 'İleri', L: 'Sola dön', R: 'Sağa dön' };
+  el.innerHTML = '<h2>' + s.b + '</h2><p class="metin">' + s.m + '</p>' +
+    '<div class="izg" style="grid-template-columns:repeat(' + W + ',minmax(0,1fr));--w:' + W + '">' + G.flat().map(c => '<div class="kare' + (c === '#' ? ' duvar' : c === 'G' ? ' hdf' : '') + '"></div>').join('') + '<div class="rob" id="rob">' + ROBOT + '</div></div>' +
+    '<div class="prg" id="prg" aria-live="polite"></div><p class="say" id="say"></p>' +
+    '<div class="kmt"><button data-c="F">İleri</button><button data-c="L">Sola dön</button><button data-c="R">Sağa dön</button>' + (s.dongu ? '<button data-c="T" class="gn" id="tBtn">Tekrarla</button>' : '') + '<button data-c="SIL">Son bloğu sil</button><button data-c="TEMIZ">Temizle</button>' + '</div>';
+  const rob = $('#rob', el), kareler = $$('.kare', el);
+  const yerles = () => {
+    const k = kareler[y * W + x];
+    rob.style.width = k.offsetWidth + 'px'; rob.style.height = k.offsetHeight + 'px';
+    rob.style.transform = 'translate(' + k.offsetLeft + 'px,' + k.offsetTop + 'px) rotate(' + rot + 'deg)';
+  };
+  const basla = () => { x = sx; y = sy; yon = 0; rot = 0; yerles(); };
+  const say = () => prog.reduce((t, it) => t + (typeof it === 'string' ? 1 : 1 + it.ic.length), 0);
+  const ciz = () => {
+    $('#prg', el).innerHTML = prog.map(it => typeof it === 'string' ? '<span class="blk">' + AD[it] + '</span>' :
+      '<span class="dk' + (it === acik ? ' acik' : '') + '"><span class="bas">Tekrarla <button data-a="-" aria-label="Azalt">−</button>' + it.n + '<button data-a="+" aria-label="Artır">+</button> kez:</span>' + it.ic.map(c => '<span class="blk">' + AD[c] + '</span>').join('') + (it === acik && !it.ic.length ? '<span class="not" style="margin:0">içine komut ekle</span>' : '') + '</span>').join('');
+    const n = say();
+    const sy2 = $('#say', el);
+    sy2.textContent = 'Blok sayısı: ' + n + (s.max ? ' / en fazla ' + s.max : '');
+    sy2.classList.toggle('asim', !!s.max && n > s.max);
+    const tb = $('#tBtn', el);
+    if (tb) tb.textContent = acik ? 'Döngüyü kapat' : 'Tekrarla (döngü başlat)';
+    $$('.dk', el).forEach((d, i) => {
+      const loop = prog.filter(it => typeof it !== 'string')[i];
+      $$('button', d).forEach(b => b.onclick = () => { if (calisiyor) return; loop.n = Math.max(2, Math.min(12, loop.n + (b.dataset.a === '+' ? 1 : -1))); ciz(); });
+    });
+    api.btn('Çalıştır', !calisiyor && n > 0 && (!s.max || n <= s.max), calistir);
+  };
+  $$('.kmt button', el).forEach(b => b.onclick = () => {
+    if (calisiyor) return;
+    const c = b.dataset.c;
+    if (c === 'T') { if (acik) acik = null; else { acik = { n: 2, ic: [] }; prog.push(acik); } }
+    else if (c === 'SIL') {
+      if (acik && acik.ic.length) acik.ic.pop();
+      else if (acik) { prog.pop(); acik = null; }
+      else prog.pop();
+    } else if (c === 'TEMIZ') { prog = []; acik = null; }
+    else (acik ? acik.ic : prog).push(c);
+    basla(); ciz();
+  });
+  const bekle = ms => new Promise(r => setTimeout(r, ms));
+  async function calistir() {
+    if (acik) acik = null;
+    prog = prog.filter(it => typeof it === 'string' || it.ic.length);
+    calisiyor = true; ciz(); basla();
+    const liste = [];
+    prog.forEach(it => { if (typeof it === 'string') liste.push(it); else for (let k = 0; k < it.n; k++) liste.push(...it.ic); });
+    await bekle(250);
+    for (const c of liste) {
+      if (!el.isConnected) return;
+      if (c === 'L') { yon = (yon + 3) % 4; rot -= 90; }
+      else if (c === 'R') { yon = (yon + 1) % 4; rot += 90; }
+      else {
+        const nx = x + [1, 0, -1, 0][yon], ny = y + [0, 1, 0, -1][yon];
+        if (nx < 0 || ny < 0 || nx >= W || ny >= H || G[ny][nx] === '#') {
+          rob.classList.remove('carp'); void rob.offsetWidth; rob.classList.add('carp');
+          await bekle(450); calisiyor = false;
+          api.sonuc(false, 'Robot ' + (nx < 0 || ny < 0 || nx >= W || ny >= H ? 'haritanın dışına çıkmaya' : 'duvara') + ' çarptı. Programı düzelt ve tekrar çalıştır.', () => { basla(); ciz(); });
+          return;
+        }
+        x = nx; y = ny;
+      }
+      yerles(); await bekle(380);
+    }
+    calisiyor = false;
+    if (G[y][x] === 'G') api.sonuc(true, liste.length + ' komut çalıştı ve robot hedefe vardı.' + (s.dongu ? ' Sen yalnızca ' + say() + ' blok yazdın. Döngünün gücü bu!' : ''));
+    else api.sonuc(false, 'Program bitti ama robot yeşil karede değil. Eksik ya da fazla adım var.', () => { basla(); ciz(); });
+  }
+  const ro = new ResizeObserver(() => yerles()); ro.observe($('.izg', el));
+  basla(); ciz();
+};
+
+const ISCI = 'onmessage=function(e){var d=e.data,log=[];var cs={log:function(){log.push([].map.call(arguments,function(x){return typeof x==="string"?x:JSON.stringify(x)}).join(" "))}};' +
+  'var F;try{F=new Function("console",d.kod+"\\n;return typeof "+d.fn+"===\\"function\\"?"+d.fn+":undefined;")(cs);}catch(er){postMessage({hata:(er.name==="SyntaxError"?"Yazım hatası: ":"Hata: ")+er.message,log:log});return}' +
+  'if(!F){postMessage({hata:d.fn+" adlı fonksiyon bulunamadı. Adını değiştirmedin, değil mi?",log:log});return}' +
+  'var out=d.test.map(function(t){try{var g=F.apply(null,JSON.parse(JSON.stringify(t[0])));var gs=JSON.stringify(g);return{g:gs===undefined?"undefined":gs,ok:gs===JSON.stringify(t[1])}}catch(er){return{g:"Hata: "+er.message,ok:false}}});' +
+  'postMessage({out:out,log:log})}';
+let isciURL = null;
+function kodCalistir(kod, fn, test) {
+  return new Promise(res => {
+    let w;
+    try { isciURL = isciURL || URL.createObjectURL(new Blob([ISCI], { type: 'text/javascript' })); w = new Worker(isciURL); }
+    catch (e) { res({ hata: 'Bu tarayıcı kodu çalıştıramadı: ' + e.message }); return; }
+    const sure = setTimeout(() => { w.terminate(); res({ hata: 'Kod 2 saniyede bitmedi. Sonsuz döngü olabilir: döngü şartına ve i++ kısmına bak.' }); }, 2000);
+    w.onmessage = e => { clearTimeout(sure); w.terminate(); res(e.data); };
+    w.onerror = e => { clearTimeout(sure); w.terminate(); res({ hata: e.message || 'Bilinmeyen hata' }); e.preventDefault(); };
+    w.postMessage({ kod, fn, test });
+  });
+}
+const duzelt = k => k.replace(/[“”„«»]/g, '"').replace(/[‘’]/g, "'").replace(/ /g, ' ');
+
+function editorKur(el, bas, semboller) {
+  const ta = $('textarea.ed', el);
+  ta.value = bas;
+  ta.rows = Math.max(5, bas.split('\n').length + 1);
+  const smb = $('.smb', el);
+  smb.innerHTML = semboller.map((x, i) => '<button data-i="' + i + '" aria-label="' + esc(x[1]) + ' ekle">' + esc(x[0]) + '</button>').join('');
+  $$('button', smb).forEach(b => {
+    b.addEventListener('pointerdown', e => e.preventDefault());
+    b.addEventListener('mousedown', e => e.preventDefault());
+    b.onclick = () => {
+      const t = semboller[+b.dataset.i][1];
+      const a = ta.selectionStart, z = ta.selectionEnd;
+      ta.setRangeText(t, a, z, 'end'); ta.focus(); ta.dispatchEvent(new Event('input'));
+    };
+  });
+  ta.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); ta.setRangeText('  ', ta.selectionStart, ta.selectionEnd, 'end'); } });
+  return ta;
+}
+const JS_SMB = [['(', '('], [')', ')'], ['{', '{'], ['}', '}'], ['[', '['], [']', ']'], [';', ';'], ['=', ' = '], ['+', ' + '], ['*', ' * '], ['%', ' % '], ['>', ' > '], ['<', ' < '], ['===', ' === '], ['"', '"'], ['return', 'return '], ['if', 'if ('], ['for', 'for (let i = 0; i < ; i++) {\n    \n  }'], ['let', 'let '], ['i++', 'i++'], ['.length', '.length'], ['Girinti', '  ']];
+const HTML_SMB = [['<', '<'], ['>', '>'], ['/', '/'], ['=', '='], ['"', '"'], ['<h1>', '<h1></h1>'], ['<p>', '<p></p>'], ['<button>', '<button></button>'], ['(', '('], [')', ')'], ['{', '{'], ['}', '}'], [';', ';'], ['Girinti', '  ']];
+
+T.kod = (el, s) => {
+  let deneme = 0;
+  el.innerHTML = '<h2>' + s.b + '</h2><div class="metin">' + s.m + '</div><textarea class="ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Kod"></textarea><div class="smb"></div><div class="dz"><button class="ikincil" id="kIp">İpucu</button><button class="ikincil" id="kCoz" hidden>Çözümü göster</button><button class="ikincil" id="kSif">Baştan</button></div><div class="ipc" id="kIpM" hidden>' + esc(s.ip) + '</div><div class="tst" id="kT"></div>';
+  const ta = editorKur(el, s.bas, JS_SMB);
+  $('#kIp', el).onclick = () => { $('#kIpM', el).hidden = false; };
+  $('#kSif', el).onclick = () => { ta.value = s.bas; };
+  $('#kCoz', el).onclick = () => { ta.value = s.coz; $('#kIpM', el).hidden = false; $('#kIpM', el).textContent = 'Çözümü inceledin. Satır satır oku, sonra Çalıştır’a bas.'; };
+  async function calis() {
+    api.btn('Çalışıyor…', false);
+    const r = await kodCalistir(duzelt(ta.value), s.fn, s.test);
+    if (!el.isConnected) return;
+    const kutu = $('#kT', el);
+    if (r.hata) kutu.innerHTML = '<div class="no">' + esc(r.hata) + '</div>';
+    else kutu.innerHTML = r.out.map((o, i) => '<div class="' + (o.ok ? 'ok' : 'no') + '">' + (o.ok ? '✓ ' : '✗ ') + esc(s.fn + '(' + s.test[i][0].map(a => JSON.stringify(a)).join(', ') + ')') + ' → beklenen ' + esc(JSON.stringify(s.test[i][1])) + (o.ok ? '' : ', senin sonucun ' + esc(o.g)) + '</div>').join('');
+    if (r.log && r.log.length) kutu.innerHTML += '<div>console.log çıktısı:\n' + esc(r.log.slice(0, 20).join('\n')) + '</div>';
+    const ok = !r.hata && r.out.every(o => o.ok);
+    if (ok) api.sonuc(true, 'Tüm testler geçti. Kodun çalışıyor!');
+    else {
+      deneme++;
+      if (deneme >= 2) $('#kCoz', el).hidden = false;
+      api.sonuc(false, r.hata ? 'Kod çalışmadı. Aşağıdaki mesaja bak.' : r.out.filter(o => !o.ok).length + ' test geçmedi. Aşağıda hangisi olduğunu görebilirsin.' + (deneme >= 2 ? ' İstersen çözüme bakabilirsin.' : ''), () => api.btn('Çalıştır', true, calis));
+    }
+  }
+  api.btn('Çalıştır', true, calis);
+};
+
+T.sirala = (el, s) => {
+  let d = [...s.dizi], sw = 0, bitti = false;
+  let enAz = 0; for (let i = 0; i < d.length; i++) for (let j = i + 1; j < d.length; j++) if (d[i] > d[j]) enAz++;
+  const mx = Math.max(...d);
+  el.innerHTML = '<h2>' + s.b + '</h2><p class="metin">' + s.m + '</p><div class="cbk" id="sC"></div><p class="say">Değiştirme: <b id="sN">0</b> · En az gereken: <b>' + enAz + '</b></p><button class="ikincil" id="sB" style="width:100%">Baştan başla</button>';
+  const sirali = () => d.every((v, i) => i === 0 || d[i - 1] <= v);
+  const ciz = () => {
+    $('#sC', el).innerHTML = d.map((v, i) => '<div class="c' + (bitti ? ' tm' : '') + '" style="height:' + (22 + v / mx * 78) + '%">' + v + '</div>' + (i < d.length - 1 ? '<button class="tk" data-i="' + i + '" aria-label="' + d[i] + ' ile ' + d[i + 1] + ' yer değiştir"' + (bitti ? ' disabled' : '') + '>⇄</button>' : '')).join('');
+    $('#sN', el).textContent = sw;
+    $$('.tk', el).forEach(b => b.onclick = () => {
+      const i = +b.dataset.i; [d[i], d[i + 1]] = [d[i + 1], d[i]]; sw++;
+      if (sirali()) {
+        bitti = true; ciz();
+        if (sw > enAz) api.hataEkle();
+        api.sonuc(true, sw === enAz ? 'Mükemmel! En az değiştirmeyle (' + sw + ') sıraladın.' : sw + ' değiştirmeyle sıraladın. En az ' + enAz + ' yeterdi: yalnızca büyük sayı soldaysa değiştir.');
+      } else ciz();
+    });
+  };
+  $('#sB', el).onclick = () => { if (bitti) return; d = [...s.dizi]; sw = 0; ciz(); };
+  ciz(); api.btn('Diziyi sırala', false);
+};
+
+T.bul = (el, s) => {
+  let gz, alt0, ust0, n, gecmis;
+  el.innerHTML = '<h2>' + s.b + '</h2><p class="metin">' + s.m + '</p><div class="arl"><div class="bar"><i id="bA"></i></div><div class="yaz"><span id="bL"></span><span id="bK"></span><span id="bU"></span></div></div><div class="gir"><input id="bI" type="number" inputmode="numeric" min="1" max="' + s.ust + '" placeholder="Tahminin" aria-label="Tahminin"></div><ul class="gcm" id="bG"></ul>';
+  const inp = $('#bI', el);
+  const ciz = () => {
+    $('#bA', el).style.left = ((alt0 - 1) / s.ust * 100) + '%';
+    $('#bA', el).style.width = ((ust0 - alt0 + 1) / s.ust * 100) + '%';
+    $('#bL', el).textContent = alt0; $('#bU', el).textContent = ust0;
+    $('#bK', el).textContent = 'Kalan hak: ' + (s.hak - n);
+    $('#bG', el).innerHTML = gecmis.map(g => '<li>' + g + '</li>').join('');
+  };
+  const yeni = () => { gz = 1 + Math.floor(Math.random() * s.ust); alt0 = 1; ust0 = s.ust; n = 0; gecmis = []; inp.value = ''; ciz(); api.btn('Tahmin et', true, tahmin); };
+  function tahmin() {
+    const v = parseInt(inp.value, 10);
+    if (!(v >= 1 && v <= s.ust)) { inp.focus(); return; }
+    n++;
+    if (v === gz) { gecmis.push(v + ': buldun!'); ciz(); api.sonuc(true, n + ' tahminde buldun. ' + (n <= Math.ceil(Math.log2(s.ust + 1)) ? 'Tam bir ikili arama ustası!' : '')); return; }
+    if (v < gz) { alt0 = Math.max(alt0, v + 1); gecmis.push(v + ': daha büyük'); } else { ust0 = Math.min(ust0, v - 1); gecmis.push(v + ': daha küçük'); }
+    inp.value = ''; ciz();
+    if (n >= s.hak) api.sonuc(false, 'Hakkın bitti. Sayı ' + gz + ' idi. Her seferinde kalan aralığın tam ortasını söyle.', yeni);
+    else inp.focus();
+  }
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') tahmin(); });
+  yeni();
+};
+
+T.html = (el, s) => {
+  el.innerHTML = '<h2>' + s.b + '</h2><div class="metin">' + s.m + '</div><textarea class="ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="HTML kodu"></textarea><div class="smb"></div>' + (s.ip ? '<div class="dz"><button class="ikincil" id="hIp">İpucu</button></div><div class="ipc" id="hIpM" hidden>' + esc(s.ip) + '</div>' : '') + '<p class="not">Önizleme:</p><iframe class="onz" sandbox="allow-scripts allow-same-origin" title="Önizleme"></iframe>';
+  const ta = editorKur(el, s.bas, HTML_SMB), fr = $('iframe', el);
+  if (s.ip) $('#hIp', el).onclick = () => { $('#hIpM', el).hidden = false; };
+  let zm;
+  const yukle = () => new Promise(r => { fr.onload = () => r(); fr.srcdoc = duzelt(ta.value); });
+  ta.addEventListener('input', () => { clearTimeout(zm); zm = setTimeout(yukle, 350); });
+  yukle();
+  const bekle = ms => new Promise(r => setTimeout(r, ms));
+  async function kontrol() {
+    const kod = duzelt(ta.value);
+    const doc = new DOMParser().parseFromString(kod, 'text/html');
+    const h1 = doc.querySelector('h1'), bt = doc.querySelector('button');
+    const hata = m => api.sonuc(false, m, () => api.btn('Kontrol et', true, kontrol));
+    if (!h1 || !h1.textContent.trim()) return hata('İçinde yazı olan bir &lt;h1&gt; bulamadım. &lt;h1&gt;Başlık&lt;/h1&gt; gibi yaz.');
+    if (!bt) return hata('Sayfada &lt;button&gt; yok. &lt;button&gt;Bas&lt;/button&gt; gibi ekle.');
+    if (!s.tikla) return api.sonuc(true, 'İlk web sayfanı yaptın! Tarayıcı bu etiketleri okuyup önizlemedeki görüntüyü çiziyor.');
+    api.btn('Kontrol ediliyor…', false);
+    await yukle(); await bekle(80);
+    let d = null; try { d = fr.contentDocument; } catch (e) {}
+    if (!d) { return /textContent|innerText|innerHTML/.test(kod) ? api.sonuc(true, 'Kodun doğru görünüyor. Önizlemede düğmeye basıp dene.') : hata('Fonksiyonun içinde başlığın yazısını değiştiren bir satır yok.'); }
+    const once = (d.querySelector('h1') || {}).textContent;
+    try { d.querySelector('button').click(); } catch (e) {}
+    await bekle(80);
+    const sonra = (d.querySelector('h1') || {}).textContent;
+    if (sonra !== undefined && sonra !== once) api.sonuc(true, 'Düğmeye bastım ve başlık “' + esc(sonra) + '” oldu. HTML, CSS ve JavaScript’i birlikte kullandın!');
+    else hata('Düğmeye bastım ama başlık değişmedi. Fonksiyonun içini ve id’nin “baslik” olduğunu kontrol et.');
+  }
+  api.btn('Kontrol et', true, kontrol);
+};
+
+/* ---------- başlat ---------- */
+ana();
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').then(() => { if (!swHazir) { swHazir = true; if ($('.harita')) ana(); } }).catch(() => {});
+}
+}
+</script>
+</body>
+</html>
