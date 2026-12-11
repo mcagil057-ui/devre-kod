@@ -250,6 +250,32 @@ iframe.onz{width:100%;height:200px;border:2px solid var(--line);border-radius:12
 .tpl .cz{grid-column:1/-1;height:3px;background:var(--ink);border-radius:2px}
 .tpl button.s{border:2px solid var(--line);background:var(--bg)}
 .tpl button.s.v1{background:#ffd23f;border-color:#ffd23f;color:#222}
+.ipb{background:#fff3c4;color:#3a2e00;border-radius:12px;padding:10px 12px;font-size:16px;animation:gel .3s ease-out}
+.ipb b:first-child{display:block;font-size:15px;color:#8a5a00}
+.ipb code{background:rgba(0,0,0,.08);color:#3a2e00}
+.esl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.esl>div{display:grid;gap:8px;align-content:start}
+.es{min-height:58px;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:8px;font-size:16px;line-height:1.25;display:grid;place-items:center;text-align:center}
+.es svg{width:76px;height:38px;color:var(--ink)}
+.es code{font-size:16px}
+.es.s{border-color:var(--dc);background:var(--sel)}
+.es.dogru{border-color:var(--ok);background:var(--ok2);opacity:.75}
+.es.yanlis{border-color:var(--no);background:var(--no2)}
+.es.ipv{box-shadow:0 0 0 3px #ffd23f}
+.dzp{background:var(--card);border-radius:14px;padding:8px;min-height:62px}
+.sat{display:flex;gap:8px;align-items:center;width:100%;text-align:start;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 10px;margin:0 0 6px}
+.sat code{white-space:pre;background:none;padding:0;font-size:15px;overflow-x:auto}
+.sat .no{flex:none;color:var(--mut);font-size:13px;font-weight:700}
+.dzp .sat{border-color:var(--dc)}
+pre.bsl{line-height:2.3;white-space:pre-wrap}
+.bsk{display:inline-block;min-width:46px;min-height:34px;border:2px dashed #ffd23f;border-radius:8px;background:rgba(255,210,63,.12);color:#ffd23f;font:inherit;font-weight:700;padding:0 6px;vertical-align:middle;line-height:1.4}
+.bsk.akt{border-style:solid;box-shadow:0 0 0 2px #ffd23f}
+.bsk.dolu{border-style:solid;color:#fff}
+.jet{display:flex;flex-wrap:wrap;gap:8px}
+.jt{min-height:46px;min-width:52px;border:2px solid var(--dc);border-radius:12px;background:var(--bg);color:var(--dc);font:700 16px ui-monospace,Menlo,monospace;padding:0 12px}
+.parca{display:grid;gap:6px;margin:10px 0}
+.parca div{display:flex;gap:10px;align-items:baseline;background:var(--card);border-radius:10px;padding:8px 10px}
+.parca code{flex:none;font-weight:700}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.konfeti{display:none}}
 </style>
 </head>
@@ -357,6 +383,15 @@ function tranSVG(on) {
 }
 
 /* ---------- bölümler ---------- */
+const SEM = {
+  pil: '<svg viewBox="0 0 80 40"><path d="M4 20H35M45 20H76" stroke="currentColor" stroke-width="3"/><line x1="35" y1="6" x2="35" y2="34" stroke="currentColor" stroke-width="3"/><line x1="45" y1="13" x2="45" y2="27" stroke="currentColor" stroke-width="7"/><text x="24" y="12" fill="currentColor" font-size="12" font-weight="800">+</text></svg>',
+  direnc: '<svg viewBox="0 0 80 40"><polyline points="4,20 20,20 24,10 32,30 40,10 48,30 56,10 60,20 76,20" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>',
+  lamba: '<svg viewBox="0 0 80 40"><path d="M4 20H26M54 20H76" stroke="currentColor" stroke-width="3"/><circle cx="40" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M30 10l20 20M50 10L30 30" stroke="currentColor" stroke-width="2.5"/></svg>',
+  anahtar: '<svg viewBox="0 0 80 40"><path d="M4 26H24M56 26H76" stroke="currentColor" stroke-width="3"/><circle cx="26" cy="26" r="3.5" fill="currentColor"/><circle cx="54" cy="26" r="3.5" fill="currentColor"/><line x1="26" y1="26" x2="50" y2="8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>',
+  led: '<svg viewBox="0 0 80 40"><path d="M4 22H30M48 22H76" stroke="currentColor" stroke-width="3"/><path d="M30 10V34L48 22Z" fill="#ff5a3c" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><line x1="48" y1="10" x2="48" y2="34" stroke="currentColor" stroke-width="3"/><path d="M52 8l8-6m-4 0h4v4M58 14l8-6m-4 0h4v4" stroke="currentColor" stroke-width="2" fill="none"/></svg>',
+  toprak: '<svg viewBox="0 0 80 40"><path d="M40 2V18M24 18H56M30 26H50M36 34H44" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'
+};
+
 const ELEK = [
 { id: 'e1', ad: 'Elektrik nedir?', oz: 'Elektron, akım, kapalı devre', adim: [
   { t: 'bilgi', g: 'devre', b: 'Her şey elektronla başlar', m: `Her madde atomlardan oluşur. Atomların çevresinde <b>elektron</b> denen minik parçacıklar vardır. Bakır gibi metallerde bazı elektronlar serbestçe gezebilir. Bu elektronlar bir yöne doğru akınca <b>elektrik akımı</b> oluşur.<br><br>Bir devrenin çalışması için yolun <b>kapalı bir döngü</b> olması gerekir: akım pilden çıkar, lambadan geçer ve pile geri döner.` },
@@ -365,6 +400,24 @@ const ELEK = [
   { t: 'secim', s: `Pilin sağladığı “itme gücüne” ne denir?`, c: [`Akım`, `Direnç`, `Gerilim (voltaj)`, `Güç`], d: 2, a: `Gerilim, yükleri iten basınçtır. Birimi volttur (V).` },
   { t: 'secim', s: `Borunun darlığı elektrikte neye benzer?`, c: [`Dirence`, `Gerilime`, `Pile`, `Akıma`], d: 0, a: `Direnç akışı zorlaştırır. Birimi ohmdur (Ω).` },
   { t: 'secim', s: `Hangisi elektriği iyi iletir?`, c: [`Plastik`, `Bakır`, `Cam`, `Kuru tahta`], d: 1, a: `Metaller, özellikle bakır, iyi iletkendir. Kablonun içi bakır, dışı yalıtkan plastiktir.` }
+]},
+{ id: 'e1b', ad: 'Birimler', oz: 'Volt, amper, ohm; mili ve kilo', adim: [
+  { t: 'bilgi', b: 'Her ölçünün bir birimi var', m: `Uzunluğu <b>metre</b> ile, ağırlığı <b>kilogram</b> ile ölçeriz. Elektriğin de birimleri vardır:<div class="parca"><div><code>V</code><span><b>Volt</b>: gerilimi (itme gücünü) ölçer.</span></div><div><code>A</code><span><b>Amper</b>: akımı (ne kadar elektrik aktığını) ölçer.</span></div><div><code>Ω</code><span><b>Ohm</b>: direnci (akışın ne kadar zorlandığını) ölçer. Ω, “omega” harfidir.</span></div><div><code>W</code><span><b>Watt</b>: gücü (ne kadar enerji harcandığını) ölçer.</span></div></div>` },
+  { t: 'esle', b: 'Birimleri eşleştir', m: `Soldan bir ölçü seç, sonra sağdan birimine dokun.`, cift: [[`Gerilim`, `Volt (V)`], [`Akım`, `Amper (A)`], [`Direnç`, `Ohm (Ω)`], [`Güç`, `Watt (W)`]] },
+  { t: 'bilgi', b: 'Ön ekler: kilo, mili, mikro', m: `Sayılar çok büyük ya da çok küçük olunca birimin önüne harf eklenir. Bunu zaten biliyorsun: 1 <b>k</b>m = 1000 metre, 1 <b>m</b>m = metrenin binde biri.<div class="parca"><div><code>k</code><span><b>kilo</b> = 1000 kat. 1 kΩ = 1000 Ω</span></div><div><code>m</code><span><b>mili</b> = binde bir. 1 mA = 0,001 A</span></div><div><code>µ</code><span><b>mikro</b> = milyonda bir. 1 µF = 0,000001 F</span></div></div>` },
+  { t: 'secim', s: `2 kΩ kaç ohm eder?`, c: [`2000 Ω`, `200 Ω`, `2 Ω`, `0,002 Ω`], d: 0, a: `kilo = 1000 kat. 2 × 1000 = 2000 Ω.`, ip: `k harfi “kilo” demek, yani 1000 ile çarp.` },
+  { t: 'secim', s: `500 mA kaç amper eder?`, c: [`0,5 A`, `500 A`, `5 A`, `50 A`], d: 0, a: `mili = binde bir. 500 ÷ 1000 = 0,5 A.`, ip: `m harfi “mili” demek, yani 1000'e böl.` },
+  { t: 'esle', b: 'Ön ekleri eşleştir', m: `Her ön ekin ne anlama geldiğini bul.`, cift: [[`<b>k</b> (kilo)`, `× 1000`], [`<b>m</b> (mili)`, `÷ 1000`], [`<b>µ</b> (mikro)`, `÷ 1 000 000`]] },
+  { t: 'secim', s: `Türkiye'de evdeki prizin gerilimi kaç volttur?`, c: [`220 V`, `9 V`, `1,5 V`, `5 V`], d: 0, a: `220 V çok tehlikelidir ve öldürebilir! Deneylerini her zaman pille (1,5–9 V) yap.` }
+]},
+{ id: 'e1c', ad: 'Devre şeması', oz: 'Sembolleri okumayı öğren', adim: [
+  { t: 'bilgi', g: 'devre', b: 'Mühendislerin resim dili', m: `Mühendisler devreyi fotoğraf gibi çizmez. Her parçanın basit bir <b>sembolü</b> vardır. Sembollerle çizilmiş devreye <b>şema</b> denir. Dünyanın her yerinde aynı semboller kullanılır, böylece herkes okuyabilir.<br><br>Şemadaki düz çizgiler <b>tel</b>dir (kablo).` },
+  { t: 'esle', b: 'Sembolleri tanı', m: `Soldan bir sembol seç, sonra sağdan adına dokun.`, cift: [[SEM.pil, `Pil`], [SEM.direnc, `Direnç`], [SEM.lamba, `Lamba`], [SEM.anahtar, `Anahtar (açık)`], [SEM.led, `LED`]] },
+  { t: 'secim', s: `Pil sembolündeki <b>uzun</b> çizgi hangi ucu gösterir?`, c: [`Artı (+) ucu`, `Eksi (−) ucu`, `Hiçbir şey, süs`], d: 0, a: `Uzun ince çizgi artı (+), kısa kalın çizgi eksi (−) uçtur.` },
+  { t: 'secim', s: `Anahtar sembolünde çubuk yukarı kalkmışsa ne demektir?`, c: [`Anahtar açık, akım geçmez`, `Anahtar kapalı, akım geçer`, `Anahtar bozuk`], d: 0, a: `Çubuk havadaysa yol kopuktur. Çubuk inince yol tamamlanır ve akım geçer.` },
+  { t: 'secim', s: `LED sembolündeki küçük oklar neyi anlatır?`, c: [`LED'in ışık verdiğini`, `Akımın yönünü`, `LED'in sıcak olduğunu`], d: 0, a: `Dışarı doğru oklar ışık çıktığını gösterir. Üçgen ise akımın geçebildiği yönü gösterir.` },
+  { t: 'bilgi', b: 'Güvenlik kuralları', m: `Elektronik çok eğlencelidir ama kurallara uymak şarttır:<ul><li><b>Prize asla bir şey sokma.</b> 220 V hayati tehlikedir.</li><li>Deneylerini 1,5 V, 4,5 V ya da 9 V pillerle yap.</li><li>Pilin iki ucunu tel ile doğrudan birleştirme (kısa devre). Pil ısınır, şişebilir.</li><li>Telefon ve laptop pilleri (lityum) delinirse yanar. Onlarla deney yapma.</li></ul>` },
+  { t: 'secim', s: `Hangisi güvenli bir ilk deneydir?`, c: [`9 V pil, direnç ve LED ile devre kurmak`, `Prizden kablo çekip lamba bağlamak`, `Telefon pilini açıp incelemek`], d: 0, a: `Pil ile, direnç kullanarak çalışmak hem güvenli hem öğreticidir.` }
 ]},
 { id: 'e2', ad: 'Ohm yasası', oz: 'V = I × R ile akımı ayarla', adim: [
   { t: 'bilgi', b: 'Üçü tek formülde', m: `Gerilim, akım ve direnç tek bir formülle bağlıdır:<div class="formul">V = I × R</div>Akımı bulmak için: <b>I = V ÷ R</b>.<br><br>Örnek: 9 V pile 1000 Ω direnç bağlarsan akım 9 ÷ 1000 = 0,009 A olur. Bu da <b>9 mA</b> (miliamper) demektir. 1 A = 1000 mA.` },
@@ -481,30 +534,63 @@ const ELEK = [
 const KOD = [
 { id: 'k1', ad: 'Algoritma nedir?', oz: 'Robota adım adım komut', adim: [
   { t: 'bilgi', b: 'Adım adım talimat', m: `<b>Algoritma</b>, bir işi yapmak için adım adım yazılmış talimatlardır. Çay demlemek bile bir algoritmadır.<br><br>Bilgisayar çok hızlıdır ama kendi aklı yoktur. Ona <b>her adımı tam ve sırayla</b> söylemen gerekir. Bunu bir robotla deneyelim.` },
-  { t: 'robot', b: 'İlk program', m: `Robotu yeşil kareye götür. Komutları ekle, sonra Çalıştır'a bas.`, h: ['S...G'] },
-  { t: 'robot', b: 'Dönmeyi öğren', m: `“Sağa dön” ve “Sola dön”, robotun baktığı yöne göredir. Burnu baktığı yönü gösterir.`, h: ['S.#', '#..', '##G'] },
+  { t: 'robot', b: 'İlk program', m: `Robotu yeşil kareye götür. Komutları ekle, sonra Çalıştır'a bas.`, h: ['S...G'], ip: `Robot sağa bakıyor. Yeşil kare 4 kare ileride: 4 kez İleri ekle.` },
+  { t: 'robot', b: 'Dönmeyi öğren', m: `“Sağa dön” ve “Sola dön”, robotun baktığı yöne göredir. Burnu baktığı yönü gösterir.`, h: ['S.#', '#..', '##G'], ip: `İleri, Sağa dön, İleri, Sola dön, İleri, Sağa dön, İleri.` },
   { t: 'secim', s: `Bir algoritmada adımların sırası değişirse ne olur?`, c: [`Sonuç değişebilir`, `Hiçbir şey olmaz`, `Bilgisayar sırayı kendisi düzeltir`], d: 0, a: `Önce çayı koyup sonra suyu kaynatmak aynı sonucu vermez. Sıra önemlidir.` },
-  { t: 'robot', b: 'Labirent', m: `Biraz daha uzun bir yol. Kafanda planla, sonra yaz.`, h: ['S..#G', '##.#.', '.....'] }
+  { t: 'robot', b: 'Labirent', m: `Biraz daha uzun bir yol. Kafanda planla, sonra yaz.`, h: ['S..#G', '##.#.', '.....'], ip: `İleri, İleri, Sağa dön, İleri, İleri, Sola dön, İleri, İleri, Sola dön, İleri, İleri.` }
 ]},
 { id: 'k2', ad: 'Döngüler', oz: 'Tekrarla bloğu', adim: [
   { t: 'bilgi', b: 'Tekrar tekrar yazma', m: `Aynı şeyi defalarca yazmak yorucudur. <b>Döngü</b>, bir grup komutu istediğin kadar tekrarlar.<br><br>“İleri, İleri, İleri, İleri, İleri, İleri” yerine <b>Tekrarla 6 kez [İleri]</b> yazarsın. Daha kısa ve hata yapması daha zordur.` },
-  { t: 'robot', b: 'Uzun koridor', m: `En fazla 2 blok kullanabilirsin. Tekrarla bloğunu kullan. Döngünün içine komut eklemek için önce Tekrarla'ya bas.`, h: ['S......G'], dongu: true, max: 2 },
-  { t: 'robot', b: 'Merdiven', m: `En fazla 5 blok. Tekrar eden deseni bul.`, h: ['S.###', '#..##', '##..#', '###..', '####G'], dongu: true, max: 5 },
+  { t: 'robot', b: 'Uzun koridor', m: `En fazla 2 blok kullanabilirsin. Tekrarla bloğunu kullan. Döngünün içine komut eklemek için önce Tekrarla'ya bas.`, h: ['S......G'], dongu: true, max: 2, ip: `Tekrarla'ya bas, içine bir İleri ekle, sonra + ile sayıyı 7 yap.` },
+  { t: 'robot', b: 'Merdiven', m: `En fazla 5 blok. Tekrar eden deseni bul.`, h: ['S.###', '#..##', '##..#', '###..', '####G'], dongu: true, max: 5, ip: `Desen: İleri, Sağa dön, İleri, Sola dön. Bunu Tekrarla ile 4 kez yap.` },
   { t: 'secim', s: `“Tekrarla 3 kez [İleri, Sağa dön]” toplam kaç komut çalıştırır?`, c: [`6`, `3`, `5`, `2`], d: 0, a: `İçeride 2 komut var. 3 kez tekrarlanınca 2 × 3 = 6 komut çalışır.` },
-  { t: 'robot', b: 'Kare tur', m: `En fazla 6 blok. Döngüden sonra da komut ekleyebilirsin: önce “Döngüyü kapat”a bas.`, h: ['S...', '###.', 'G##.', '....'], dongu: true, max: 6 }
+  { t: 'robot', b: 'Kare tur', m: `En fazla 6 blok. Döngüden sonra da komut ekleyebilirsin: önce “Döngüyü kapat”a bas.`, h: ['S...', '###.', 'G##.', '....'], dongu: true, max: 6, ip: `Tekrarla 3 kez [İleri, İleri, İleri, Sağa dön], sonra Döngüyü kapat ve bir İleri ekle.` }
+]},
+{ id: 'k2a', ad: 'Kod nedir?', oz: 'Bilgisayara ilk yazılı komutun', adim: [
+  { t: 'bilgi', b: 'Komutları yazıyla vermek', m: `Robota düğmelerle komut verdin. Gerçek programlarda komutları <b>yazıyla</b> yazarız. Bilgisayara yazılan bu komutlara <b>kod</b> denir.<br><br>İki kural var:<ul><li>Bilgisayar kodu <b>yukarıdan aşağı, satır satır</b> okur ve uygular.</li><li>Bilgisayar çok titizdir: tek bir harf ya da işaret eksikse anlamaz.</li></ul>Bizim dilimiz <b>JavaScript</b>. Web siteleri, telefon uygulamaları ve oyunlar bu dille yazılır.` },
+  { t: 'bilgi', b: 'İlk komut: ekrana yaz', m: `Ekrana bir şey yazdırmanın komutu <code>console.log</code>'dur (okunuşu: konsol log). Şöyle yazılır:`, k: `console.log("Merhaba");`, m2: `Parça parça bakalım:<div class="parca"><div><code>console.log</code><span>Komutun adı: “ekrana yaz”.</span></div><div><code>( )</code><span>Parantezin içine yazdırılacak şey konur.</span></div><div><code>"Merhaba"</code><span>Tırnak içindeki şey bir <b>yazıdır</b>. Ekrana tırnaksız çıkar: Merhaba</span></div><div><code>;</code><span>Noktalı virgül, cümle sonundaki nokta gibi komutun bittiğini gösterir.</span></div></div>` },
+  { t: 'esle', b: 'Parçaları eşleştir', m: `Soldan bir parça seç, sağdan ne işe yaradığına dokun.`, cift: [[`<code>console.log</code>`, `Ekrana yazdırır`], [`<code>"Merhaba"</code>`, `Tırnak içinde yazı`], [`<code>( )</code>`, `Yazdırılacak şeyi içine alır`], [`<code>;</code>`, `Komutun bittiğini gösterir`]] },
+  { t: 'secim', s: `Bu kod ekrana ne yazar?`, k: `console.log("Günaydın");`, c: [`Günaydın`, `"Günaydın"`, `console.log`, `Hiçbir şey`], d: 0, a: `Tırnaklar yalnızca “bu bir yazı” demek içindir. Ekrana tırnaksız çıkar.` },
+  { t: 'bosluk', b: 'Boşlukları doldur', m: `Ekrana “Merhaba dünya” yazan kodu tamamla. Önce sarı boşluğa, sonra aşağıdaki parçaya dokun.`, k: `__("Merhaba dünya")__`, cev: ['console.log', ';'], sec: ['console.log', ';', 'yaz', ':', 'print'] },
+  { t: 'diz', b: 'Satırları sırala', m: `Bilgisayar satırları yukarıdan aşağı okur. Sabah programını doğru sıraya diz: önce uyan, en son okula git.`, satir: ['console.log("Uyan");', 'console.log("Dişlerini fırçala");', 'console.log("Kahvaltı yap");', 'console.log("Okula git");'], cikti: 'Uyan\nDişlerini fırçala\nKahvaltı yap\nOkula git' },
+  { t: 'secim', s: `Bu kod neden hata verir?`, k: `console.log(Merhaba);`, c: [`Merhaba tırnak içinde değil`, `Noktalı virgül yanlış yerde`, `console yanlış yazılmış`], d: 0, a: `Tırnak olmayınca bilgisayar Merhaba'yı yazı değil, bilmediği bir isim sanır ve hata verir.` },
+  { t: 'cikti', b: 'Kendi kodunu yaz', m: `Şimdi sıra sende! Tırnakların arasına kendi adını yaz ve Çalıştır'a bas. Ekranda adını görmelisin.`, bas: `console.log("");`, ip: `İmleci iki tırnağın arasına koy ve adını yaz. Örnek: console.log("Ali");`, bekle: log => log.length > 0 && log[0].trim().length > 0, yan: `Ekrana bir şey çıkmadı. Tırnakların arasına adını yazdın mı?`, a: `İlk programını yazdın ve çalıştırdın!` }
+]},
+{ id: 'k2b', ad: 'Sayılar ve işlemler', oz: 'Bilgisayarla hesap yap', adim: [
+  { t: 'bilgi', b: 'Bilgisayar hesap makinesidir', m: `Sayılar <b>tırnaksız</b> yazılır. Dört işlem işaretleri:<div class="parca"><div><code>+</code><span>toplama</span></div><div><code>-</code><span>çıkarma</span></div><div><code>*</code><span>çarpma (× yerine yıldız)</span></div><div><code>/</code><span>bölme (÷ yerine eğik çizgi)</span></div></div>`, k: `console.log(3 + 4);    // 7\nconsole.log(10 * 2);   // 20\nconsole.log(9 / 3);    // 3`, m2: `<code>//</code> işaretinden sonrası <b>not</b>tur. Bilgisayar onu okumaz, insanlar için yazılır.` },
+  { t: 'esle', b: 'İşaretleri eşleştir', m: `Her işaretin hangi işlem olduğunu bul.`, cift: [[`<code>*</code>`, `Çarpma`], [`<code>/</code>`, `Bölme`], [`<code>+</code>`, `Toplama`], [`<code>-</code>`, `Çıkarma`]] },
+  { t: 'secim', s: `Bu kod ekrana ne yazar?`, k: `console.log(6 * 7);`, c: [`42`, `13`, `6 * 7`, `67`], d: 0, a: `* çarpmadır: 6 × 7 = 42.` },
+  { t: 'secim', s: `Bu kod ekrana ne yazar? Dikkat: tırnak var!`, k: `console.log("6 * 7");`, c: [`6 * 7`, `42`, `Hata`], d: 0, a: `Tırnak içindeki her şey yazıdır. Bilgisayar hesap yapmaz, olduğu gibi yazar.` },
+  { t: 'secim', s: `Bu kod ekrana ne yazar?`, k: `console.log(2 + 3 * 4);`, c: [`14`, `20`, `24`, `9`], d: 0, a: `Matematikteki gibi önce çarpma yapılır: 3 × 4 = 12, sonra 2 + 12 = 14. Önce toplamak istersen parantez kullan: (2 + 3) * 4 = 20.`, ip: `Matematik dersindeki işlem önceliğini hatırla: çarpma ve bölme önce.` },
+  { t: 'bosluk', b: 'Doğru işareti seç', m: `Kod ekrana <b>3</b> yazsın. Boşluğa hangi işaret gelmeli?`, k: `console.log(12 __ 4);`, cev: ['/'], sec: ['+', '-', '*', '/'] },
+  { t: 'cikti', b: 'Bir saatte kaç saniye?', m: `Bir saatte 60 dakika, bir dakikada 60 saniye var. Bilgisayara 60 × 60 işlemini yaptır. Parantezin içine işlemi yaz.`, bas: `console.log( );`, ip: `Parantezin içine 60 * 60 yaz. Çarpma için * kullanılır.`, bekle: log => log.some(x => x.trim() === '3600'), yan: `Ekranda 3600 görmeliydim. Parantezin içine 60 * 60 yazdın mı?`, a: `3600 saniye! Bilgisayar hesabı senin yerine yaptı.` }
 ]},
 { id: 'k3', ad: 'Değişkenler', oz: 'İlk JavaScript satırların', adim: [
-  { t: 'bilgi', b: 'Gerçek koda geçiyoruz', m: `Dilimiz <b>JavaScript</b>. Web sitelerinin ve uygulamaların dilidir. Bu oyun da JavaScript ile yazıldı.<br><br><b>Değişken</b>, içine değer koyduğun etiketli bir kutudur:`, k: `let yas = 14;\nlet ad = "Can";\nconsole.log(ad);   // ekrana Can yazar`, m2: `<code>console.log</code> ekrana bir şey yazdırır. <code>//</code> ile başlayan yazılar nottur, çalışmaz.` },
+  { t: 'bilgi', b: 'Değişken: etiketli kutu', m: `Bir değeri sonra kullanmak için saklamak isteriz. <b>Değişken</b>, içine değer koyduğun <b>etiketli bir kutu</b>dur.`, k: `let yas = 14;\nconsole.log(yas);   // ekrana 14 yazar`, m2: `Parça parça:<div class="parca"><div><code>let</code><span>“Yeni bir kutu aç” demek.</span></div><div><code>yas</code><span>Kutunun etiketi (adı). Türkçe harf (ş, ğ, ü) ve boşluk kullanma.</span></div><div><code>=</code><span>“İçine koy” demek. Matematikteki eşittir değil!</span></div><div><code>14</code><span>Kutuya konan değer.</span></div></div>Sonra kutunun adını yazınca içindeki değer kullanılır. <code>console.log(yas)</code> ekrana 14 yazar. Tırnak yok, çünkü “yas” yazısını değil, kutunun içini istiyoruz.` },
+  { t: 'esle', b: 'Parçaları eşleştir', m: `<code>let yas = 14;</code> satırının parçaları ne anlama geliyor?`, cift: [[`<code>let</code>`, `Yeni kutu aç`], [`<code>yas</code>`, `Kutunun adı`], [`<code>=</code>`, `İçine koy`], [`<code>14</code>`, `Konan değer`]] },
+  { t: 'secim', s: `Bu kod ekrana ne yazar?`, k: `let renk = "mavi";\nconsole.log(renk);`, c: [`mavi`, `renk`, `"mavi"`], d: 0, a: `renk kutusunun içinde “mavi” var. Kutunun adını yazınca içi kullanılır.` },
+  { t: 'secim', s: `Bu kod ekrana ne yazar?`, k: `let renk = "mavi";\nconsole.log("renk");`, c: [`renk`, `mavi`], d: 0, a: `Bu sefer tırnak var! Tırnak içindeki her şey düz yazıdır, kutuyla ilgisi yok.` },
   { t: 'secim', s: `Ekrana ne yazılır?`, k: `let a = 3;\na = a + 2;\nconsole.log(a);`, c: [`5`, `3`, `a + 2`, `32`], d: 0, a: `a önce 3, sonra 3 + 2 = 5 olur. Buradaki = işareti “eşittir” değil, “kutuya koy” demektir.` },
   { t: 'secim', s: `Ekrana ne yazılır?`, k: `let ad = "Ece";\nconsole.log("Merhaba " + ad);`, c: [`Merhaba Ece`, `Merhaba ad`, `"Merhaba " + ad`, `MerhabaEce`], d: 0, a: `Tırnak içindeki yazılara metin (string) denir. + ile metinler birleşir.` },
   { t: 'secim', s: `Ekrana ne yazılır?`, k: `let x = 10;\nlet y = x;\nx = 4;\nconsole.log(y);`, c: [`10`, `4`, `14`, `x`], d: 0, a: `y, x'in o anki değerini (10) aldı. Sonra x değişse de y değişmez.` },
   { t: 'secim', s: `Ekrana ne yazılır?`, k: `console.log("5" + 3);`, c: [`53`, `8`, `Hata`, `"5"3`], d: 0, a: `Tırnak içindeki 5 bir metindir. Metin + sayı yan yana yazılır. Bu, JavaScript'te sık görülen bir tuzaktır!` },
-  { t: 'kod', b: 'İlk fonksiyonun', m: `Aşağıdaki kutu bir <b>fonksiyon</b>: x diye bir sayı alıyor. <code>return</code> ile x'in iki katını geri ver.<br>Örnek: <code>ikiKati(3)</code> → 6`, bas: `function ikiKati(x) {\n  return \n}`, fn: 'ikiKati', test: [[[3], 6], [[10], 20], [[-4], -8], [[0], 0]], ip: `return kelimesinden sonra x * 2 yaz. * işareti çarpmadır.`, coz: `function ikiKati(x) {\n  return x * 2;\n}` }
+  { t: 'bosluk', b: 'Kutu aç', m: `Kod ekrana 15 yazsın. Boşluklara doğru parçaları yerleştir.`, k: `__ yas = 15;\nconsole.log(__);`, cev: ['let', 'yas'], sec: ['let', 'yas', '"yas"', '15', 'console'] },
+  { t: 'cikti', b: 'Kendi kutunu yap', m: `<code>sehir</code> adında bir kutu aç, içine yaşadığın şehri koy ve ekrana yazdır.`, bas: `let sehir = "";\nconsole.log(sehir);`, ip: `İlk satırdaki tırnakların arasına şehrinin adını yaz. Örnek: let sehir = "Ankara";`, bekle: (log, kod) => log.length > 0 && log[0].trim().length > 0 && /let\s+sehir/.test(kod), yan: `Ekrana bir şehir adı çıkmadı. İlk satırdaki tırnakların arasını doldurdun mu?`, a: `Değişkeni kendin oluşturdun ve kullandın!` }
+]},
+{ id: 'k3f', ad: 'Fonksiyon nedir?', oz: 'Girdi al, sonuç ver', adim: [
+  { t: 'bilgi', b: 'Fonksiyon bir makinedir', m: `Meyve sıkacağını düşün: içine portakal koyarsın, portakal suyu çıkar. <b>Fonksiyon</b> da böyle bir makinedir: içine bir <b>girdi</b> verirsin, sana bir <b>sonuç</b> geri verir.<br><br>Bir kez yazarsın, istediğin kadar kullanırsın.`, k: `function ikiKati(x) {\n  return x * 2;\n}\n\nconsole.log(ikiKati(5));   // 10\nconsole.log(ikiKati(8));   // 16`, m2: `Parça parça:<div class="parca"><div><code>function</code><span>“Yeni bir makine tanımlıyorum.”</span></div><div><code>ikiKati</code><span>Makinenin adı.</span></div><div><code>(x)</code><span>Girdi. İçine ne verilirse x o olur.</span></div><div><code>{ }</code><span>Süslü parantezlerin içi makinenin içidir.</span></div><div><code>return</code><span>“Bu sonucu geri ver.”</span></div></div><code>ikiKati(5)</code> yazınca x = 5 olur ve 5 * 2 = 10 geri gelir.` },
+  { t: 'esle', b: 'Parçaları eşleştir', m: `Fonksiyonun parçalarını görevleriyle eşleştir.`, cift: [[`<code>function</code>`, `Makine tanımla`], [`<code>ikiKati</code>`, `Makinenin adı`], [`<code>x</code>`, `Girdi`], [`<code>return</code>`, `Sonucu geri ver`]] },
+  { t: 'secim', s: `Bu kod ekrana ne yazar?`, k: `function ucKati(x) {\n  return x * 3;\n}\nconsole.log(ucKati(4));`, c: [`12`, `7`, `43`, `x * 3`], d: 0, a: `ucKati(4) çağrılınca x = 4 olur. 4 * 3 = 12 geri döner.`, ip: `x yerine 4 koy ve hesapla.` },
+  { t: 'diz', b: 'Fonksiyonu kur', m: `Satırları doğru sıraya diz: önce makineyi tanımla, sonra kullan.`, satir: ['function selam(isim) {', '  return "Selam " + isim;', '}', 'console.log(selam("Ada"));'], cikti: 'Selam Ada' },
+  { t: 'bosluk', b: 'Toplama makinesi', m: `İki sayıyı toplayıp sonucu geri veren fonksiyonu tamamla.`, k: `function topla(a, b) {\n  __ a + b;\n}`, cev: ['return'], sec: ['return', 'console.log', 'let', 'function'] },
+  { t: 'kod', b: 'İlk fonksiyonun', m: `Şimdi klavyeyle yaz! <code>return</code> kelimesinin yanına x'in iki katını yaz.<br>Örnek: <code>ikiKati(3)</code> → 6<br><br>Bilgisayar fonksiyonunu farklı sayılarla deneyecek. Hepsi doğruysa geçersin.`, bas: `function ikiKati(x) {\n  return \n}`, fn: 'ikiKati', test: [[[3], 6], [[10], 20], [[-4], -8], [[0], 0]], ip: `return kelimesinden sonra x * 2 yaz. * işareti çarpmadır.`, coz: `function ikiKati(x) {\n  return x * 2;\n}` },
+  { t: 'kod', b: 'Bir fazlası', m: `<code>birFazla(x)</code>, x'in bir fazlasını geri versin. birFazla(9) → 10`, bas: `function birFazla(x) {\n  return \n}`, fn: 'birFazla', test: [[[9], 10], [[0], 1], [[-1], 0]], ip: `return x + 1;`, coz: `function birFazla(x) {\n  return x + 1;\n}` }
 ]},
 { id: 'k4', ad: 'Koşullar: if', oz: 'Programa karar verdir', adim: [
   { t: 'bilgi', b: 'Eğer… değilse…', m: `Program karar verebilir. <code>if</code> (eğer) bir şart doğruysa içindeki kodu çalıştırır. Değilse <code>else</code> (değilse) kısmı çalışır.`, k: `let not = 75;\nif (not >= 50) {\n  console.log("Geçti");\n} else {\n  console.log("Kaldı");\n}`, m2: `Karşılaştırmalar: <code>&gt;</code> büyük, <code>&lt;</code> küçük, <code>&gt;=</code> büyük ya da eşit, <code>===</code> eşit mi, <code>!==</code> eşit değil mi.` },
   { t: 'secim', s: `Ekrana ne yazılır?`, k: `let sicaklik = 30;\nif (sicaklik > 25) {\n  console.log("Sıcak");\n} else {\n  console.log("Serin");\n}`, c: [`Sıcak`, `Serin`, `İkisi de`, `Hiçbiri`], d: 0, a: `30 > 25 doğrudur. Bu yüzden ilk kısım çalışır.` },
   { t: 'secim', s: `Hangisi “x, 10'a eşit mi?” diye sorar?`, c: [`x === 10`, `x = 10`, `x => 10`, `x == = 10`], d: 0, a: `Tek = değer koyar, === karşılaştırır. Bu ikisini karıştırmak çok yaygın bir hatadır.` },
+  { t: 'bosluk', b: 'Şartı tamamla', m: `18 yaş ve üstü ehliyet alabilir. Boşluğa “büyük ya da eşit” işaretini koy.`, k: `let yas = 20;\nif (yas __ 18) {\n  console.log("Ehliyet alabilir");\n}`, cev: ['>='], sec: ['>=', '=', '<', '+'] },
   { t: 'bilgi', b: 'Kalan işareti: %', m: `<code>%</code> işareti bölümden <b>kalanı</b> verir. <code>7 % 2</code> = 1 ve <code>8 % 2</code> = 0 olur.<br><br>Bir sayı 2'ye bölününce kalan 0 ise o sayı <b>çifttir</b>.` },
   { t: 'kod', b: 'Çift mi?', m: `<code>ciftMi(n)</code>, n çiftse <code>true</code> (doğru), tekse <code>false</code> (yanlış) döndürsün. Boşlukları doldur.`, bas: `function ciftMi(n) {\n  if (n % 2 === 0) {\n    return \n  } else {\n    return \n  }\n}`, fn: 'ciftMi', test: [[[4], true], [[7], false], [[0], true], [[13], false]], ip: `İlk return'den sonra true, ikincisinden sonra false yaz.`, coz: `function ciftMi(n) {\n  if (n % 2 === 0) {\n    return true;\n  } else {\n    return false;\n  }\n}` },
   { t: 'kod', b: 'Harf notu', m: `<code>harf(puan)</code>: puan 85 ve üstüyse "A", 50 ve üstüyse "B", değilse "C" döndürsün. Parantezin içini doldur.`, bas: `function harf(puan) {\n  if (puan >= 85) {\n    return "A";\n  } else if ( ) {\n    return "B";\n  } else {\n    return "C";\n  }\n}`, fn: 'harf', test: [[[90], 'A'], [[85], 'A'], [[60], 'B'], [[50], 'B'], [[49], 'C']], ip: `Boş parantezin içine puan >= 50 yaz.`, coz: `function harf(puan) {\n  if (puan >= 85) {\n    return "A";\n  } else if (puan >= 50) {\n    return "B";\n  } else {\n    return "C";\n  }\n}` }
@@ -513,6 +599,7 @@ const KOD = [
   { t: 'bilgi', b: 'for döngüsü', m: `Robotla yaptığın “Tekrarla”nın koddaki karşılığı <code>for</code> döngüsüdür:`, k: `for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}\n// 1, 2, 3 yazar`, m2: `Üç parçası vardır: <b>başla</b> (<code>let i = 1</code>), <b>şart</b> (<code>i &lt;= 3</code> doğru oldukça devam et), <b>adım</b> (<code>i++</code>, yani i'yi 1 artır).` },
   { t: 'secim', s: `Ekrana ne yazılır?`, k: `for (let i = 0; i < 3; i++) {\n  console.log(i);\n}`, c: [`0 1 2`, `1 2 3`, `0 1 2 3`, `3`], d: 0, a: `i 0'dan başlar. i 3 olunca i < 3 yanlış olur ve döngü biter.` },
   { t: 'secim', s: `Ekrana ne yazılır?`, k: `let t = 0;\nfor (let i = 1; i <= 4; i++) {\n  t = t + i;\n}\nconsole.log(t);`, c: [`10`, `4`, `24`, `5`], d: 0, a: `1 + 2 + 3 + 4 = 10.` },
+  { t: 'bosluk', b: 'Döngüyü tamamla', m: `Kod 1'den 5'e kadar saysın. Her turda i bir artmalı.`, k: `for (let i = 1; i <= 5; __) {\n  console.log(i);\n}`, cev: ['i++'], sec: ['i++', 'i--', 'i = 5', '5'] },
   { t: 'kod', b: '1’den n’e topla', m: `<code>toplam(n)</code>, 1 + 2 + … + n sonucunu döndürsün. Örnek: toplam(4) → 10`, bas: `function toplam(n) {\n  let t = 0;\n  for (let i = 1; i <= n; i++) {\n    \n  }\n  return t;\n}`, fn: 'toplam', test: [[[4], 10], [[1], 1], [[10], 55], [[100], 5050]], ip: `Döngünün içine t = t + i; yaz.`, coz: `function toplam(n) {\n  let t = 0;\n  for (let i = 1; i <= n; i++) {\n    t = t + i;\n  }\n  return t;\n}` },
   { t: 'kod', b: 'Faktöriyel', m: `<code>faktoriyel(n)</code> = 1 × 2 × … × n. Örnek: faktoriyel(4) → 24. Döngüyü bu kez kendin yaz.`, bas: `function faktoriyel(n) {\n  let s = 1;\n  \n  return s;\n}`, fn: 'faktoriyel', test: [[[4], 24], [[1], 1], [[5], 120], [[0], 1]], ip: `Bir önceki görevin döngüsünü kullan, ama toplamak yerine s = s * i; ile çarp.`, coz: `function faktoriyel(n) {\n  let s = 1;\n  for (let i = 1; i <= n; i++) {\n    s = s * i;\n  }\n  return s;\n}` }
 ]},
@@ -554,7 +641,7 @@ const KOD = [
 ]},
 { id: 'k11', ad: 'İlk web sayfan', oz: 'HTML ile site yap', adim: [
   { t: 'bilgi', b: 'Sitenin üç dili', m: `Web sayfaları üç dilden oluşur:<ul><li><b>HTML</b>: içerik ve yapı (başlık, yazı, düğme)</li><li><b>CSS</b>: görünüm (renk, boyut)</li><li><b>JavaScript</b>: davranış (tıklayınca ne olacağı)</li></ul>HTML etiketlerle yazılır. Her etiket açılır ve kapanır:`, k: `<h1>Benim sitem</h1>\n<p>Merhaba dünya!</p>\n<button>Tıkla</button>` },
-  { t: 'html', b: 'Sayfanı yap', m: `İçinde yazı olan bir <code>&lt;h1&gt;</code> başlığı ve bir <code>&lt;button&gt;</code> düğmesi olan bir sayfa yap. Önizleme sen yazdıkça değişir.`, bas: `<h1>Benim sitem</h1>\n<p>Buraya bir şey yaz.</p>\n` },
+  { t: 'html', b: 'Sayfanı yap', m: `İçinde yazı olan bir <code>&lt;h1&gt;</code> başlığı ve bir <code>&lt;button&gt;</code> düğmesi olan bir sayfa yap. Önizleme sen yazdıkça değişir.`, bas: `<h1>Benim sitem</h1>\n<p>Buraya bir şey yaz.</p>\n`, ip: `En alta şu satırı ekle: <button>Bas</button>` },
   { t: 'bilgi', b: 'Renk ve davranış', m: `<code>style</code> ile renk verirsin. <code>onclick</code> ile tıklayınca bir fonksiyon çalıştırırsın:`, k: `<h1 id="baslik" style="color: tomato">Merhaba</h1>\n<button onclick="degistir()">Bas</button>\n\n<script>\nfunction degistir() {\n  document.getElementById("baslik").textContent = "Bastın!";\n}\n<\/script>` },
   { t: 'html', b: 'Düğme çalışsın', m: `Düğmeye basınca başlığın yazısı değişsin. <code>degistir</code> fonksiyonunun içini doldur. Önizlemedeki düğmeye basıp deneyebilirsin.`, bas: `<h1 id="baslik">Merhaba</h1>\n<button onclick="degistir()">Bas</button>\n\n<script>\nfunction degistir() {\n  \n}\n<\/script>`, tikla: true, ip: `Fonksiyonun içine: document.getElementById("baslik").textContent = "Bastın!";` },
   { t: 'bilgi', b: 'Artık bir geliştiricisin', m: `Robot komutlarından başladın ve kendi web sayfana kadar geldin:<div class="zincir"><span>Algoritma</span><span>Döngü</span><span>Değişken</span><span>Koşul</span><span>Fonksiyon</span><span>Dizi</span><span>Web sayfası</span></div>Sıradaki bölümlerde while döngüsünü, nesneleri ve özyinelemeyi öğrenecek, sayfanı CSS ile güzelleştirip ilk uygulamanı yapacaksın.` }
@@ -625,7 +712,7 @@ const DUNYA = {
   k: { ad: 'Kod Dünyası', kisa: 'Kod', ac: 'Robot komutlarından ilk web sayfana: döngü, koşul, fonksiyon.', lv: KOD }
 };
 ELEK.forEach(l => l.d = 'e'); KOD.forEach(l => l.d = 'k');
-const acikMi = (lv, i) => i === 0 || !!P.yildiz[lv[i - 1].id];
+const acikMi = (lv, i) => i === 0 || !!P.yildiz[lv[i - 1].id] || !!P.yildiz[lv[i].id];
 
 /* ---------- tekrar kartları (aralıklı tekrar) ---------- */
 const GUN = [0, 1, 3, 7, 16, 35];
@@ -714,12 +801,12 @@ function ana() {
 }
 
 /* ---------- bölüm oynatıcı ---------- */
-let L, ix, hata, govde, alt, geri, ab;
+let L, ix, hata, govde, alt, geri, ab, ipb, adimHata = 0;
 function bolumAc(l) {
   L = l; ix = 0; hata = 0;
   document.body.className = 'd-' + l.d;
-  app.innerHTML = '<div class="oyun"><div class="obar"><button class="kapat" aria-label="Bölümden çık">×</button><div class="ilerle"><i></i></div></div><main class="adim"></main><div class="alt"><div class="geri" aria-live="polite"></div><button class="ab"></button></div></div>';
-  govde = $('.adim'); alt = $('.alt'); geri = $('.geri'); ab = $('.ab');
+  app.innerHTML = '<div class="oyun"><div class="obar"><button class="kapat" aria-label="Bölümden çık">×</button><div class="ilerle"><i></i></div></div><main class="adim"></main><div class="alt"><div class="ipb" aria-live="polite" hidden></div><div class="geri" aria-live="polite"></div><button class="ab"></button></div></div>';
+  govde = $('.adim'); alt = $('.alt'); geri = $('.geri'); ab = $('.ab'); ipb = $('.ipb');
   $('.kapat').onclick = () => { ana(); scrollTo(0, 0); };
   goster();
 }
@@ -728,21 +815,69 @@ function goster() {
   $('.ilerle i').style.width = (ix / L.adim.length * 100) + '%';
   if (L.tekrar) document.body.className = 'd-' + s.lv;
   govde.innerHTML = ''; fbGizle(); scrollTo(0, 0);
+  adimHata = 0; ipb.hidden = true; ipb.innerHTML = '';
   T[s.t](govde, s);
 }
 function fbGizle() { alt.classList.remove('ok', 'no'); geri.innerHTML = ''; }
 function ileri() { ix++; if (ix >= L.adim.length) bitir(); else goster(); }
 const api = {
   btn(etiket, acik, fn) { ab.textContent = etiket; ab.disabled = !acik; ab.onclick = fn || null; },
-  hataEkle() { hata++; },
+  hataEkle() { api.yanlis(); },
+  yanlis() { hata++; adimHata++; if (adimHata >= 2) ipucuGoster(); },
   sonuc(ok, msg, tekrar) {
     alt.classList.add(ok ? 'ok' : 'no');
     geri.innerHTML = '<span class="bas">' + (ok ? 'Doğru!' : 'Olmadı') + '</span>' + (msg || '');
     ses(ok ? 'ok' : 'no');
     if (ok) api.btn('Devam', true, ileri);
-    else { hata++; api.btn('Tekrar dene', true, () => { fbGizle(); tekrar && tekrar(); }); }
+    else { api.yanlis(); api.btn('Tekrar dene', true, () => { fbGizle(); tekrar && tekrar(); }); }
   }
 };
+const IPUCU = {
+  secim(s) {
+    const bs = $$('.sec button', govde).filter(b => +b.dataset.i !== s.d && !b.disabled);
+    const kalan = bs.find(b => !b.classList.contains('yanlis'));
+    bs.forEach(b => { if (b !== kalan) b.disabled = true; });
+    return (s.ip ? esc(s.ip) + ' ' : '') + (bs.length > 1 ? 'Bazı yanlış seçenekleri kapattım.' : '');
+  },
+  ohm(s) {
+    const mid = (s.min + s.max) / 2, v = s.V - (s.led ? s.vf : 0), R = v / (mid / 1000);
+    return 'Formül: R = ' + (s.led ? '(V<sub>pil</sub> − V<sub>LED</sub>)' : 'V') + ' ÷ I. Hedefin ortası ' + virgul(mid) + ' mA = ' + virgul(mid / 1000, 4) + ' A. ' + (s.led ? '(' + s.V + ' − ' + s.vf + ')' : s.V) + ' ÷ ' + virgul(mid / 1000, 4) + ' ≈ <b>' + Math.round(R) + ' Ω</b>. Kaydırıcıda buna en yakın değeri seç.';
+  },
+  direnc(s) {
+    const n = s.tepsi.length; let bul = null;
+    const dene = (bas, sec) => { if (bul) return; if (sec.length === s.n) { const r = sec.map(i => s.tepsi[i]); const v = s.tur === 'seri' ? r.reduce((a, b) => a + b, 0) : 1 / r.reduce((a, b) => a + 1 / b, 0); if (Math.abs(v - s.hedef) < 0.5) bul = r; return; } for (let i = bas; i < n; i++) dene(i + 1, [...sec, i]); };
+    dene(0, []);
+    return bul ? 'Seçmen gereken dirençlerden biri: <b>' + ohmYaz(bul[0]) + '</b>. ' + (s.tur === 'seri' ? 'Seri bağlamada değerler toplanır.' : 'Paralelde iki eşit direnç yarıya iner.') : '';
+  },
+  tablo(s) {
+    const n = s.n || 2, ad = n === 1 ? ['A'] : ['A', 'B'], cik = s.cik || ['Çıkış'];
+    return cik.map((c, q) => {
+      const r = [...Array(2 ** n)].map((_, k) => ad.map((_, j) => (k >> (n - 1 - j)) & 1)).filter(g => { const v = s.f(...g); return Number(Array.isArray(v) ? v[q] : v) === 1; });
+      return c + ' yalnızca şu satırlarda 1: ' + (r.length ? r.map(g => g.map((x, j) => ad[j] + '=' + x).join(', ')).join(' · ') : 'hiçbirinde') + '.';
+    }).join('<br>') + ' Diğerleri 0.';
+  },
+  ikili(s) { const p = []; for (let k = s.n - 1; k >= 0; k--) if (s.hedef & (1 << k)) p.push(1 << k); return s.hedef + ' = ' + p.join(' + ') + '. Bu basamakları 1 yap, diğerlerini 0 bırak.'; },
+  bul() { return 'Her seferinde kalan aralığın tam ortasını söyle: (en küçük + en büyük) ÷ 2. Örneğin 1–100 için 50.'; },
+  bolucu(s) { const mid = (s.min + s.max) / 2, k = (s.V - mid) / mid; return 'R1, R2’nin yaklaşık <b>' + virgul(k, 1) + ' katı</b> olmalı. Örnek: R2 = 1 kΩ ise R1 ≈ ' + ohmYaz(Math.round(k * 1000)) + '. Listede en yakın değeri seç.'; },
+  rc(s) { const mid = (s.min + s.max) / 2, R = mid / (s.C * 1e-6), en = DEG.reduce((a, b) => Math.abs(b - R) < Math.abs(a - R) ? b : a); return 'R = τ ÷ C = ' + virgul(mid, 2) + ' s ÷ ' + s.C + ' µF. Listedeki en yakın değer <b>' + ohmYaz(en) + '</b>.'; },
+  sirala() { return 'Soldan başla: yan yana iki sayıdan soldaki büyükse ⇄ ile yer değiştir. Böylece en büyük sayı en sağa kayar. Sonra baştan tekrarla.'; },
+  tran() { return 'Transistörün tabanına (B) küçük bir akım gelince büyük akım yolunu açar. Tabandaki anahtarı kapat.'; },
+  topla(s) { return 'Önce normal toplama yap: ' + s.A + ' + ' + s.B + ' = ' + (s.A + s.B) + '. Sonra bunu ikiliye çevir: 16, 8, 4, 2, 1 basamaklarından hangilerinin toplamı ' + (s.A + s.B) + ' ediyor?'; },
+  diz(s) { return 'İlk satır: <code>' + esc(s.satir[0]) + '</code>' + (s.satir[1] ? '<br>İkinci satır: <code>' + esc(s.satir[1]) + '</code>' : ''); },
+  bosluk(s) { return 'İlk boşluğa <code>' + esc(s.cev[0]) + '</code> gelir.' + (s.cev[1] ? ' İkinciye <code>' + esc(s.cev[1]) + '</code>.' : ''); },
+  esle() {
+    const sol = $$('.es[data-y=l]:not(:disabled)', govde)[0]; if (!sol) return '';
+    const sag = $$('.es[data-y=r]', govde).find(b => b.dataset.i === sol.dataset.i);
+    $$('.es', govde).forEach(b => b.classList.remove('ipv')); sol.classList.add('ipv'); sag && sag.classList.add('ipv');
+    return 'Sarıyla işaretlediğim ikisi birbirinin eşi.';
+  }
+};
+function ipucuGoster() {
+  const s = L.adim[ix]; let h = '';
+  try { h = s.t === 'secim' ? IPUCU.secim(s) : s.ip ? esc(s.ip) : IPUCU[s.t] ? IPUCU[s.t](s) : ''; } catch (e) {}
+  if (!h) return;
+  ipb.innerHTML = '<b>İpucu</b>' + h; ipb.hidden = false;
+}
 function bitir() {
   if (L.tekrar) {
     const dogru = L.adim.length - Math.min(hata, L.adim.length), kazan = dogru * 3;
@@ -990,6 +1125,96 @@ T.robot = (el, s) => {
   }
   const ro = new ResizeObserver(() => yerles()); ro.observe($('.izg', el));
   basla(); ciz();
+};
+
+T.esle = (el, s) => {
+  const n = s.cift.length, sol = karistir([...Array(n).keys()]); let sag = karistir([...Array(n).keys()]);
+  let secSol = null, biten = 0;
+  el.innerHTML = '<h2>' + s.b + '</h2><p class="metin">' + s.m + '</p><div class="esl"><div>' + sol.map(i => '<button class="es" data-y="l" data-i="' + i + '">' + s.cift[i][0] + '</button>').join('') + '</div><div>' + sag.map(i => '<button class="es" data-y="r" data-i="' + i + '">' + s.cift[i][1] + '</button>').join('') + '</div></div>';
+  const bs = $$('.es', el);
+  bs.forEach(b => b.onclick = () => {
+    if (b.disabled) return;
+    if (b.dataset.y === 'l') { secSol = b; bs.forEach(x => x.classList.toggle('s', x === b)); return; }
+    if (!secSol) { geri.innerHTML = ''; b.classList.add('yanlis'); setTimeout(() => b.classList.remove('yanlis'), 300); return; }
+    if (secSol.dataset.i === b.dataset.i) {
+      [secSol, b].forEach(x => { x.classList.remove('s', 'ipv'); x.classList.add('dogru'); x.disabled = true; });
+      secSol = null; biten++;
+      if (biten === n) api.sonuc(true, s.a || 'Hepsini doğru eşleştirdin!'); else ses('ok');
+    } else { b.classList.add('yanlis'); setTimeout(() => b.classList.remove('yanlis'), 500); ses('no'); api.yanlis(); }
+  });
+  api.btn('Hepsini eşleştir', false);
+};
+
+T.diz = (el, s) => {
+  let havuz = karistir(s.satir.map((_, i) => i));
+  for (let t = 0; t < 5 && havuz.every((v, i) => v === i); t++) havuz = karistir(havuz);
+  let prg = [];
+  el.innerHTML = '<h2>' + s.b + '</h2><p class="metin">' + s.m + '</p><p class="not">Programın (çıkarmak için satıra dokun):</p><div class="dzp" id="dP"></div><p class="not">Satırlar (sırayla dokun):</p><div id="dH"></div>' + (s.cikti ? '<div class="cikti" id="dO" hidden></div>' : '');
+  const ciz = () => {
+    $('#dP', el).innerHTML = prg.length ? prg.map((i, k) => '<button class="sat" data-k="' + k + '"><span class="no">' + (k + 1) + '</span><code>' + esc(s.satir[i]) + '</code></button>').join('') : '<span class="not">Henüz satır yok.</span>';
+    $('#dH', el).innerHTML = havuz.map((i, k) => '<button class="sat" data-h="' + k + '"><code>' + esc(s.satir[i]) + '</code></button>').join('');
+    $$('[data-k]', el).forEach(b => b.onclick = () => { const k = +b.dataset.k; havuz.push(prg[k]); prg.splice(k, 1); ciz(); });
+    $$('[data-h]', el).forEach(b => b.onclick = () => { const k = +b.dataset.h; prg.push(havuz[k]); havuz.splice(k, 1); ciz(); });
+    api.btn(havuz.length ? 'Bütün satırları yerleştir' : 'Kontrol et', !havuz.length, kontrol);
+  };
+  function kontrol() {
+    if (prg.every((v, i) => v === i)) {
+      if (s.cikti) { const o = $('#dO', el); o.hidden = false; o.textContent = 'Ekran çıktısı:\n' + s.cikti; }
+      api.sonuc(true, s.a || 'Sıra doğru. Bilgisayar satırları yukarıdan aşağı çalıştırır.');
+    } else {
+      const ilk = prg.findIndex((v, i) => v !== i);
+      api.sonuc(false, (ilk + 1) + '. satır yanlış yerde. Yanlış satırlara dokunup geri al.', () => ciz());
+    }
+  }
+  ciz();
+};
+
+T.bosluk = (el, s) => {
+  const parca = s.k.split('__'), n = parca.length - 1, jet = karistir(s.sec);
+  let dol = Array(n).fill(null), aktif = 0;
+  el.innerHTML = '<h2>' + s.b + '</h2><p class="metin">' + s.m + '</p><pre class="kod bsl" id="bK"></pre><p class="not">Parçalar (dokun, seçili boşluğa yerleşsin):</p><div class="jet" id="bJ"></div>';
+  const ciz = () => {
+    $('#bK', el).innerHTML = parca.map((p, i) => renkle(p) + (i < n ? '<button class="bsk' + (i === aktif ? ' akt' : '') + (dol[i] !== null ? ' dolu' : '') + '" data-i="' + i + '" aria-label="' + (i + 1) + '. boşluk">' + (dol[i] !== null ? esc(dol[i]) : '?') + '</button>' : '')).join('');
+    $('#bJ', el).innerHTML = jet.map((t, j) => '<button class="jt" data-j="' + j + '">' + esc(t) + '</button>').join('');
+    $$('.bsk', el).forEach(b => b.onclick = () => { const i = +b.dataset.i; dol[i] = null; aktif = i; ciz(); });
+    $$('.jt', el).forEach(b => b.onclick = () => {
+      let i = dol[aktif] === null ? aktif : dol.indexOf(null); if (i < 0) i = aktif;
+      dol[i] = jet[+b.dataset.j]; const sn = dol.indexOf(null); aktif = sn < 0 ? i : sn; ciz();
+    });
+    api.btn('Kontrol et', dol.every(x => x !== null), kontrol);
+  };
+  function kontrol() {
+    const yanlis = dol.map((x, i) => x !== s.cev[i]);
+    if (!yanlis.some(Boolean)) api.sonuc(true, s.a || 'Kod tamam! Satırın tamamı: <code>' + esc(parca.map((p, i) => p + (i < n ? dol[i] : '')).join('')) + '</code>');
+    else api.sonuc(false, yanlis.filter(Boolean).length + ' boşluk yanlış. Yanlış olanları boşalttım, yeniden seç.', () => { dol = dol.map((x, i) => yanlis[i] ? null : x); aktif = Math.max(0, dol.indexOf(null)); ciz(); });
+  }
+  ciz();
+};
+
+function defCalistir(kod) {
+  return new Promise(res => {
+    let w;
+    try { defURL = defURL || URL.createObjectURL(new Blob([DEF_ISCI], { type: 'text/javascript' })); w = new Worker(defURL); }
+    catch (e) { res({ log: [], hata: 'Bu tarayıcı kodu çalıştıramadı.' }); return; }
+    const t = setTimeout(() => { w.terminate(); res({ log: [], hata: 'Kod 3 saniyede bitmedi. Sonsuz döngü olabilir.' }); }, 3000);
+    w.onmessage = e => { clearTimeout(t); w.terminate(); res(e.data); };
+    w.onerror = e => { clearTimeout(t); w.terminate(); e.preventDefault(); res({ log: [], hata: e.message || 'Hata' }); };
+    w.postMessage(kod);
+  });
+}
+T.cikti = (el, s) => {
+  el.innerHTML = '<h2>' + s.b + '</h2><div class="metin">' + s.m + '</div><textarea class="ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Kod"></textarea><div class="smb"></div><p class="not">Ekran çıktısı:</p><div class="cikti" id="cO" aria-live="polite">Henüz çalıştırılmadı.</div>';
+  const ta = editorKur(el, s.bas, JS_SMB);
+  async function calis() {
+    api.btn('Çalışıyor…', false);
+    const kod = duzelt(ta.value), r = await defCalistir(kod);
+    if (!el.isConnected) return;
+    $('#cO', el).innerHTML = (r.log.length ? esc(r.log.join('\n')) : r.hata ? '' : '<span style="opacity:.6">(ekrana hiçbir şey yazılmadı)</span>') + (r.hata ? (r.log.length ? '\n' : '') + '<span class="h">' + esc(r.hata) + '</span>' : '');
+    let ok = false; try { ok = !r.hata && s.bekle(r.log, kod); } catch (e) {}
+    if (ok) api.sonuc(true, s.a || 'Kodun çalıştı!');
+    else api.sonuc(false, r.hata ? 'Kod hata verdi. Tırnakları ve parantezleri kontrol et: her açılan kapanmalı.' : (s.yan || 'Çıktı istenen gibi değil.'), () => api.btn('Çalıştır', true, calis));
+  }
+  api.btn('Çalıştır', true, calis);
 };
 
 function bolucuSVG(r1, r2, vo, vi) {
