@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Devre ve Kod</title>
-<meta name="claude:search" content="Elektrik-elektronik ve yazılımı sıfırdan öğreten, bölümlere ayrılmış bir öğrenme oyunu. Oyuncu direnç seçip LED yakar, anahtar ve mantık kapısı tabloları doldurur, ikili sayı kurar, robota komut dizisi yazar ve JavaScript fonksiyonlarını testlerle çalıştırır. Duolingo benzeri yıldız, XP ve günlük seri; telefona kurulup internetsiz çalışır.">
+<meta name="claude:search" content="Elektrik-elektronik ve yazılımı sıfırdan öğreten, bölümlere ayrılmış bir öğrenme oyunu. Oyuncu direnç seçip LED yakar, anahtar ve mantık kapısı tabloları doldurur, ikili sayı kurar, robota komut dizisi yazar ve JavaScript fonksiyonlarını testlerle çalıştırır. Serbest devre laboratuvarı, kod defteri ve aralıklı tekrar kartları da var. Duolingo benzeri yıldız, XP ve günlük seri; telefona kurulup internetsiz çalışır.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -184,7 +184,60 @@ iframe.onz{width:100%;height:200px;border:2px solid var(--line);border-radius:12
 .son svg.m{width:130px;height:130px;margin:0 auto}
 .son h2{font-size:34px;line-height:1.1;margin:0}
 .yldz{font-size:54px;letter-spacing:6px;color:var(--line)}.yldz .on{color:var(--gold)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* araçlar */
+.arc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 4px}
+.arac{border:0;border-radius:18px;background:var(--card);padding:12px 8px;display:grid;justify-items:center;gap:4px;text-align:center;min-height:104px;line-height:1.2;position:relative}
+.arac svg{width:34px;height:34px}
+.arac b{font-size:15px}.arac small{color:var(--mut);font-size:13px}
+.arac.var{background:var(--dc);color:#fff}.arac.var small{color:#fff;opacity:.9}
+.arac .rk{position:absolute;top:8px;right:10px;background:#ffd23f;color:#222;border-radius:99px;font-size:13px;font-weight:800;padding:0 7px}
+/* harita: metro hattı */
+.harita{position:relative;gap:14px}
+.harita::before{content:"";position:absolute;left:23px;top:30px;bottom:44px;width:6px;border-radius:3px;background:linear-gradient(var(--dc) 0 var(--ilr),var(--line) var(--ilr) 100%)}
+.dg{background:transparent;padding:0;min-height:0;width:100%;margin:0;gap:12px;position:relative}
+.dg .no{width:52px;height:52px;font-size:20px;border:5px solid var(--bg);box-shadow:0 3px 0 rgba(0,0,0,.18);position:relative;z-index:1}
+.dg .kt{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:10px 12px;min-height:62px}
+.dg.simdi .no{animation:nabiz 1.6s ease-out infinite}
+.dg.simdi .kt{background:var(--sel);box-shadow:inset 0 0 0 2px var(--dc)}
+.dg .sir{font-size:12px;font-weight:800;color:var(--dc);display:block}
+@keyframes nabiz{0%{box-shadow:0 0 0 0 var(--dc),0 3px 0 rgba(0,0,0,.18)}100%{box-shadow:0 0 0 14px transparent,0 3px 0 rgba(0,0,0,.18)}}
+.kah{background-image:radial-gradient(rgba(255,255,255,.14) 1.5px,transparent 1.6px);background-size:22px 22px}
+.kah svg{filter:drop-shadow(0 6px 0 rgba(0,0,0,.12))}
+/* geçişler */
+.adim>*{animation:gel .28s ease-out both}
+.adim>*:nth-child(2){animation-delay:.04s}.adim>*:nth-child(3){animation-delay:.08s}.adim>*:nth-child(n+4){animation-delay:.12s}
+@keyframes gel{from{opacity:0;transform:translateY(10px)}}
+.alt.ok,.alt.no{animation:cik .22s ease-out}
+@keyframes cik{from{transform:translateY(16px)}}
+.ilerle i{background-image:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0) 60%)}
+.son svg.m{animation:zipla 1.2s ease-in-out infinite}
+@keyframes zipla{50%{transform:translateY(-8px)}}
+.yldz span{display:inline-block}.yldz .on{animation:yild .5s cubic-bezier(.2,1.6,.4,1) both}
+.yldz .on:nth-child(2){animation-delay:.15s}.yldz .on:nth-child(3){animation-delay:.3s}
+@keyframes yild{from{transform:scale(0) rotate(-40deg)}}
+.konfeti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.konfeti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:dus linear forwards}
+@keyframes dus{to{transform:translateY(110vh) rotate(720deg)}}
+/* laboratuvar */
+.lab .tahta{padding:6px;touch-action:manipulation}
+.lab .tahta svg{max-height:none}
+.hit{stroke:transparent;stroke-width:26;stroke-linecap:round;cursor:pointer}
+.yol{stroke:var(--line);stroke-width:2;stroke-dasharray:3 6}
+.dugum{fill:var(--mut)}
+.sl{stroke:var(--dc);stroke-width:20;stroke-linecap:round;opacity:.22}
+.ps{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.lblt{fill:currentColor;font:700 12px -apple-system,Segoe UI,sans-serif}
+.tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0}
+.tb button{min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-weight:700;font-size:15px;padding:0 4px}
+.tb button.on{border-color:var(--dc);background:var(--dc);color:#fff}
+.durum{background:var(--card);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:16px}
+.durum.uyari{background:var(--no2)}
+.pnl{background:var(--sel);border-radius:12px;padding:10px 12px;margin:6px 0}
+.pnl .dz{margin:6px 0 0}
+.pnl button{min-height:44px}
+.cikti{background:#161a23;color:#e6e9ef;border-radius:12px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:80px;max-height:45vh;overflow:auto;margin:8px 0}
+.cikti .h{color:#ff8f6b}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.konfeti{display:none}}
 </style>
 </head>
 <body class="d-e">
@@ -461,6 +514,40 @@ const DUNYA = {
 ELEK.forEach(l => l.d = 'e'); KOD.forEach(l => l.d = 'k');
 const acikMi = (lv, i) => i === 0 || !!P.yildiz[lv[i - 1].id];
 
+/* ---------- tekrar kartları (aralıklı tekrar) ---------- */
+const GUN = [0, 1, 3, 7, 16, 35];
+const TKS = {};
+[...ELEK, ...KOD].forEach(l => l.adim.forEach((s, i) => { if (s.t === 'secim') { s.key = l.id + '.' + i; s.lv = l.d; TKS[s.key] = s; } }));
+P.tk = P.tk || {};
+const gunEkle = n => { const d = new Date(); d.setDate(d.getDate() + n); return tarih(d); };
+const vadesi = () => { const b = tarih(new Date()); return Object.keys(P.tk).filter(k => TKS[k] && P.tk[k].z <= b); };
+function tkKaydet(s, ok) {
+  if (!s.key || (ok && !(L && L.tekrar))) return;
+  const k = P.tk[s.key] || { k: 0, z: '' };
+  if (L && L.tekrar) {
+    if (ok) { k.k = Math.min(GUN.length - 1, k.k + 1); k.z = gunEkle(GUN[k.k]); } else { k.k = 0; k.z = gunEkle(0); }
+  } else if (!ok) { k.k = 0; k.z = gunEkle(0); }
+  P.tk[s.key] = k; kaydet();
+}
+function tekrarAc() {
+  const liste = karistir(vadesi()).slice(0, 12).map(k => TKS[k]);
+  if (!liste.length) return;
+  bolumAc({ id: 'tekrar', d: liste[0].lv, ad: 'Tekrar', tekrar: true, adim: liste });
+}
+
+/* ---------- küçük çizimler ---------- */
+const IK = {
+  tk: '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M27 12a11 11 0 0 0-19-2M7 22a11 11 0 0 0 19 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M6 4v7h7M28 30v-7h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  lab: '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M2 17h6l3-7 5 14 5-14 4 7h7" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="2.5" cy="17" r="2.5" fill="currentColor"/><circle cx="31.5" cy="17" r="2.5" fill="currentColor"/></svg>',
+  def: '<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="4" width="30" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M11 13l-4 4 4 4M23 13l4 4-4 4M19 11l-4 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+function konfeti() {
+  const k = document.createElement('div'); k.className = 'konfeti';
+  const renk = ['#e2502f', '#3160e8', '#ffd23f', '#14935a', '#ff8fd0', '#6ee7ff'];
+  k.innerHTML = [...Array(60)].map(() => '<i style="left:' + (Math.random() * 100) + '%;background:' + renk[Math.floor(Math.random() * renk.length)] + ';animation-duration:' + (1.6 + Math.random() * 1.8) + 's;animation-delay:' + (Math.random() * 0.5) + 's;transform:rotate(' + Math.floor(Math.random() * 360) + 'deg)"></i>').join('');
+  document.body.appendChild(k); setTimeout(() => k.remove(), 4200);
+}
+
 /* ---------- ana sayfa ---------- */
 let swHazir = false;
 function ana() {
@@ -468,17 +555,18 @@ function ana() {
   document.body.className = 'd-' + P.dunya;
   const biten = lv.filter(l => P.yildiz[l.id]).length;
   const sira = lv.findIndex((l, i) => acikMi(lv, i) && !P.yildiz[l.id]);
-  const ofs = [0, 22, 44, 22];
+  const vade = vadesi().length;
   const kurulu = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
   app.innerHTML =
     '<header class="ust"><div class="marka">' + LOGO + '<span>Devre ve Kod</span></div><div class="rozet"><span class="s">' + seriGoster() + ' gün seri</span><span>' + P.xp + ' XP</span></div></header>' +
     '<section class="kah"><div class="w">' + HERO[P.dunya] + '<h1>' + D.ad + '</h1><p>' + D.ac + '</p>' +
     (sira >= 0 ? '<button class="devam" id="devam">' + (biten ? 'Devam et: ' : 'Başla: ') + esc(lv[sira].ad) + '</button>' : '<button class="devam" id="devam">Hepsi bitti! Tekrar oyna</button>') + '</div></section>' +
-    '<div class="w"><div class="sekme" role="tablist">' + Object.keys(DUNYA).map(k => '<button role="tab" data-d="' + k + '" class="' + (k === P.dunya ? 'on' : '') + '" aria-selected="' + (k === P.dunya) + '">' + DUNYA[k].kisa + ' (' + DUNYA[k].lv.filter(l => P.yildiz[l.id]).length + '/' + DUNYA[k].lv.length + ')</button>').join('') + '</div>' +
+    '<div class="w"><div class="arc"><button class="arac' + (vade ? ' var' : '') + '" id="aTk">' + (vade ? '<span class="rk">' + vade + '</span>' : '') + IK.tk + '<b>Tekrar</b><small>' + (vade ? vade + ' kart hazır' : 'Bugünlük bitti') + '</small></button><button class="arac" id="aLab">' + IK.lab + '<b>Devre lab</b><small>Kendi devreni kur</small></button><button class="arac" id="aDef">' + IK.def + '<b>Kod defteri</b><small>Serbest kod yaz</small></button></div>' +
+    '<div class="sekme" role="tablist">' + Object.keys(DUNYA).map(k => '<button role="tab" data-d="' + k + '" class="' + (k === P.dunya ? 'on' : '') + '" aria-selected="' + (k === P.dunya) + '">' + DUNYA[k].kisa + ' (' + DUNYA[k].lv.filter(l => P.yildiz[l.id]).length + '/' + DUNYA[k].lv.length + ')</button>').join('') + '</div>' +
     '<div class="ilr"><div><i style="width:' + (biten / lv.length * 100) + '%"></i></div><span>' + biten + ' / ' + lv.length + ' bölüm</span></div>' +
-    '<div class="harita">' + lv.map((l, i) => {
+    '<div class="harita" style="--ilr:' + (lv.length > 1 ? Math.min(100, Math.max(0, (sira < 0 ? lv.length - 1 : sira)) / (lv.length - 1) * 100) : 0) + '%">' + lv.map((l, i) => {
       const ac = acikMi(lv, i), y = P.yildiz[l.id] || 0;
-      return '<button class="dg ' + (!ac ? 'kilit' : y ? 'bitti' : '') + '" style="--o:' + ofs[i % 4] + '" data-i="' + i + '"' + (ac ? '' : ' aria-disabled="true"') + '><span class="no">' + (ac ? i + 1 : '–') + '</span><span><span class="ad">' + esc(l.ad) + '</span><small>' + (ac ? esc(l.oz) : 'Önceki bölümü bitir') + '</small></span>' + (y ? '<span class="yz">' + [1, 2, 3].map(k => '<span class="' + (k <= y ? '' : 's0') + '">★</span>').join('') + '</span>' : '') + '</button>';
+      return '<button class="dg ' + (!ac ? 'kilit' : y ? 'bitti' : '') + (i === sira ? ' simdi' : '') + '" data-i="' + i + '"' + (ac ? '' : ' aria-disabled="true"') + '><span class="no">' + (!ac ? '–' : y ? '✓' : i + 1) + '</span><span class="kt"><span>' + (i === sira ? '<span class="sir">SIRADAKİ</span>' : '') + '<span class="ad">' + esc(l.ad) + '</span><small>' + (ac ? esc(l.oz) : 'Önceki bölümü bitir') + '</small></span>' + (y ? '<span class="yz">' + [1, 2, 3].map(k => '<span class="' + (k <= y ? '' : 's0') + '">★</span>').join('') + '</span>' : '') + '</span></button>';
     }).join('') + '</div>' +
     (swHazir && !kurulu ? '<div class="kur"><b>Telefona kur, internetsiz oyna:</b> Safari’de alttaki <b>Paylaş</b> düğmesine bas, sonra <b>Ana Ekrana Ekle</b>’yi seç. Simgeden açınca internet olmadan da çalışır.</div>' : '') +
     '<div class="kart"><h3>Sonra ne öğrenmeli?</h3><b>Elektrik-elektronik</b><ul><li><a href="https://www.tinkercad.com/circuits">Tinkercad Circuits</a>: tarayıcıda ücretsiz devre ve Arduino simülatörü.</li><li><a href="https://www.falstad.com/circuit/">Falstad devre simülatörü</a>: akımı canlı izle.</li><li>Bir Arduino başlangıç seti al: LED, direnç, buton ve sensörlerle gerçek devre kur.</li></ul><b>Yazılım</b><ul><li><a href="https://www.btkakademi.gov.tr">BTK Akademi</a>: Türkçe ve ücretsiz programlama dersleri.</li><li><a href="https://www.freecodecamp.org">freeCodeCamp</a>: HTML, CSS ve JavaScript ile adım adım site yapımı.</li><li><a href="https://cs50.harvard.edu/x/">Harvard CS50</a>: bilgisayar biliminin en sevilen giriş dersi.</li></ul></div>' +
@@ -488,6 +576,9 @@ function ana() {
   $$('.sekme button').forEach(b => b.onclick = () => { P.dunya = b.dataset.d; kaydet(); ana(); scrollTo(0, 0); });
   $$('.dg').forEach(b => b.onclick = () => { const i = +b.dataset.i; if (acikMi(lv, i)) bolumAc(lv[i]); });
   $('#devam').onclick = () => bolumAc(lv[sira >= 0 ? sira : 0]);
+  $('#aTk').onclick = () => { if (vade) tekrarAc(); else { $('#aTk small').textContent = 'Yarın yeni kartlar gelir'; } };
+  $('#aLab').onclick = lab;
+  $('#aDef').onclick = defter;
   const not = t => $('#yNot').textContent = t;
   $('#yKop').onclick = async () => {
     const kod = btoa(unescape(encodeURIComponent(JSON.stringify(P))));
@@ -498,14 +589,14 @@ function ana() {
     try {
       const v = JSON.parse(decodeURIComponent(escape(atob($('#yAlan').value.trim()))));
       if (typeof v !== 'object' || !v || typeof v.yildiz !== 'object') throw 0;
-      P = Object.assign({ xp: 0, yildiz: {}, seri: 0, son: '', dunya: 'e', ses: true }, v); kaydet(); ana();
+      P = Object.assign({ xp: 0, yildiz: {}, seri: 0, son: '', dunya: 'e', ses: true, tk: {} }, v); kaydet(); ana();
     } catch (e) { not('Bu kod okunamadı. Tamamını yapıştırdığından emin ol.'); }
   };
   $('#sesB').onclick = () => { P.ses = !P.ses; kaydet(); $('#sesB').textContent = 'Ses: ' + (P.ses ? 'açık' : 'kapalı'); };
   let sifirOnay = false;
   $('#sifir').onclick = () => {
     if (!sifirOnay) { sifirOnay = true; $('#sifir').textContent = 'Emin misin? Tekrar bas'; return; }
-    P = { xp: 0, yildiz: {}, seri: 0, son: '', dunya: P.dunya, ses: P.ses }; kaydet(); ana();
+    P = { xp: 0, yildiz: {}, seri: 0, son: '', dunya: P.dunya, ses: P.ses, tk: {} }; kaydet(); ana();
   };
 }
 
@@ -522,6 +613,7 @@ function bolumAc(l) {
 function goster() {
   const s = L.adim[ix];
   $('.ilerle i').style.width = (ix / L.adim.length * 100) + '%';
+  if (L.tekrar) document.body.className = 'd-' + s.lv;
   govde.innerHTML = ''; fbGizle(); scrollTo(0, 0);
   T[s.t](govde, s);
 }
@@ -539,12 +631,23 @@ const api = {
   }
 };
 function bitir() {
+  if (L.tekrar) {
+    const dogru = L.adim.length - Math.min(hata, L.adim.length), kazan = dogru * 3;
+    P.xp += kazan; seriGuncelle(); kaydet(); ses('bitti'); if (!hata) konfeti();
+    const kalan = vadesi().length;
+    app.innerHTML = '<div class="son">' + MASKOT + '<h2>Tekrar bitti!</h2><p>' + L.adim.length + ' kart · ' + (hata ? hata + ' yanlış' : 'hepsi doğru') + ' · +' + kazan + ' XP</p><p class="not">Doğru bildiğin kartlar daha uzun aralıkla geri gelecek: 1, 3, 7, 16, 35 gün. Yanlışlar bugün yeniden sorulur.</p>' + (kalan ? '<button class="ab" id="snr">Kalan ' + kalan + ' kartı tekrarla</button>' : '') + '<button class="ikincil" id="hrt">Ana sayfaya dön</button></div>';
+    if (kalan) $('#snr').onclick = tekrarAc;
+    $('#hrt').onclick = () => { ana(); scrollTo(0, 0); };
+    return;
+  }
+  let yeni = 0;
+  L.adim.forEach(s => { if (s.key && !P.tk[s.key]) { P.tk[s.key] = { k: 1, z: gunEkle(1) }; yeni++; } });
   const y = hata === 0 ? 3 : hata <= 2 ? 2 : 1, once = P.yildiz[L.id] || 0;
   const kazan = once ? Math.max(0, y - once) * 10 + 5 : L.adim.length * 10 + y * 10;
   P.yildiz[L.id] = Math.max(once, y); P.xp += kazan; seriGuncelle(); kaydet();
-  ses('bitti');
+  ses('bitti'); konfeti();
   const lv = DUNYA[L.d].lv, sonraki = lv[lv.indexOf(L) + 1];
-  app.innerHTML = '<div class="son">' + MASKOT + '<h2>Bölüm bitti!</h2><div class="yldz" aria-label="' + y + ' yıldız">' + [1, 2, 3].map(k => '<span class="' + (k <= y ? 'on' : '') + '">★</span>').join('') + '</div><p>+' + kazan + ' XP · ' + (hata ? hata + ' hata' : 'hatasız') + ' · ' + seriGoster() + ' gün seri</p>' + (y < 3 ? '<p class="not">Hatasız bitirirsen 3 yıldız alırsın.</p>' : '') + (sonraki ? '<button class="ab" id="snr">Sonraki: ' + esc(sonraki.ad) + '</button>' : '<p><b>Bu dünyanın tüm bölümlerini bitirdin!</b></p>') + '<button class="ikincil" id="hrt">Haritaya dön</button></div>';
+  app.innerHTML = '<div class="son">' + MASKOT + '<h2>Bölüm bitti!</h2><div class="yldz" aria-label="' + y + ' yıldız">' + [1, 2, 3].map(k => '<span class="' + (k <= y ? 'on' : '') + '">★</span>').join('') + '</div><p>+' + kazan + ' XP · ' + (hata ? hata + ' hata' : 'hatasız') + ' · ' + seriGoster() + ' gün seri</p>' + (y < 3 ? '<p class="not">Hatasız bitirirsen 3 yıldız alırsın.</p>' : '') + (yeni ? '<p class="not">Bu bölümün ' + yeni + ' sorusu tekrar kartlarına eklendi. Yarın karşına çıkacak.</p>' : '') + (sonraki ? '<button class="ab" id="snr">Sonraki: ' + esc(sonraki.ad) + '</button>' : '<p><b>Bu dünyanın tüm bölümlerini bitirdin!</b></p>') + '<button class="ikincil" id="hrt">Haritaya dön</button></div>';
   if (sonraki) $('#snr').onclick = () => bolumAc(sonraki);
   $('#hrt').onclick = () => { ana(); scrollTo(0, 0); };
 }
@@ -560,13 +663,14 @@ T.bilgi = (el, s) => {
 T.secim = (el, s) => {
   const sira = karistir(s.c.map((x, i) => i));
   el.innerHTML = '<h2>' + s.s + '</h2>' + (s.k ? kodBlok(s.k) : '') + '<div class="sec">' + sira.map(i => '<button data-i="' + i + '">' + esc(s.c[i]) + '</button>').join('') + '</div>';
-  let sec = null, kilit = false;
+  let sec = null, kilit = false, ilk = true;
   const bs = $$('.sec button', el);
   const hazir = () => api.btn('Kontrol et', sec !== null, kontrol);
   bs.forEach(b => b.onclick = () => { if (kilit) return; sec = +b.dataset.i; bs.forEach(x => x.classList.toggle('s', x === b)); hazir(); });
   function kontrol() {
     kilit = true;
     const b = bs.find(x => +x.dataset.i === sec);
+    if (ilk) { ilk = false; tkKaydet(s, sec === s.d); }
     if (sec === s.d) { b.classList.add('dogru'); api.sonuc(true, s.a); }
     else {
       b.classList.add('yanlis');
@@ -919,6 +1023,217 @@ T.html = (el, s) => {
   }
   api.btn('Kontrol et', true, kontrol);
 };
+
+/* ---------- devre laboratuvarı ---------- */
+const NC = 6, NR = 5, AR = 60, KN = 30;
+const nx = c => KN + c * AR, ny = r => KN + r * AR;
+const nidx = p => p[1] * NC + p[0];
+const ekey = (a, b) => nidx(a) < nidx(b) ? a + '-' + b : b + '-' + a;
+const LAB_AD = { tel: 'Tel', direnc: 'Direnç', pil: 'Pil', led: 'LED', lamba: 'Lamba', anahtar: 'Anahtar' };
+const R_DEG = [10, 47, 100, 220, 330, 470, 1000, 4700, 10000];
+const V_DEG = [1.5, 3, 5, 9, 12];
+const yap = (t, a, b, x) => Object.assign({ t, a, b }, x || {});
+const ORNEK = {
+  led: { ad: 'LED devresi', p: [yap('pil', [0, 1], [0, 2], { v: 9 }), yap('tel', [0, 1], [1, 1]), yap('direnc', [1, 1], [2, 1], { v: 330 }), yap('tel', [2, 1], [3, 1]), yap('led', [3, 1], [3, 2]), yap('tel', [3, 2], [2, 2]), yap('tel', [2, 2], [1, 2]), yap('tel', [1, 2], [0, 2])] },
+  seri: { ad: 'Seri lambalar', p: [yap('pil', [0, 1], [0, 2], { v: 9 }), yap('tel', [0, 1], [1, 1]), yap('lamba', [1, 1], [2, 1]), yap('lamba', [2, 1], [3, 1]), yap('tel', [3, 1], [3, 2]), yap('tel', [3, 2], [2, 2]), yap('tel', [2, 2], [1, 2]), yap('tel', [1, 2], [0, 2])] },
+  paralel: { ad: 'Paralel lambalar', p: [yap('pil', [0, 1], [0, 2], { v: 9 }), yap('tel', [0, 1], [1, 1]), yap('tel', [1, 1], [2, 1]), yap('tel', [2, 1], [3, 1]), yap('lamba', [2, 1], [2, 2]), yap('lamba', [3, 1], [3, 2]), yap('tel', [3, 2], [2, 2]), yap('tel', [2, 2], [1, 2]), yap('tel', [1, 2], [0, 2])] },
+  ve: { ad: 'VE kapısı', p: [yap('pil', [0, 1], [0, 2], { v: 9 }), yap('anahtar', [0, 1], [1, 1], { k: false }), yap('anahtar', [1, 1], [2, 1], { k: false }), yap('direnc', [2, 1], [3, 1], { v: 330 }), yap('led', [3, 1], [3, 2]), yap('tel', [3, 2], [2, 2]), yap('tel', [2, 2], [1, 2]), yap('tel', [1, 2], [0, 2])] },
+  bos: { ad: 'Boş tahta', p: [] }
+};
+const kopya = o => JSON.parse(JSON.stringify(o));
+function gauss(A, b) {
+  const n = b.length;
+  for (let c = 0; c < n; c++) {
+    let m = c; for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[m][c])) m = r;
+    [A[c], A[m]] = [A[m], A[c]]; [b[c], b[m]] = [b[m], b[c]];
+    const p = A[c][c]; if (Math.abs(p) < 1e-30) continue;
+    for (let r = c + 1; r < n; r++) { const f = A[r][c] / p; if (!f) continue; for (let k = c; k < n; k++) A[r][k] -= f * A[c][k]; b[r] -= f * b[c]; }
+  }
+  const x = new Float64Array(n);
+  for (let r = n - 1; r >= 0; r--) { let t = b[r]; for (let k = r + 1; k < n; k++) t -= A[r][k] * x[k]; x[r] = Math.abs(A[r][r]) < 1e-30 ? 0 : t / A[r][r]; }
+  return x;
+}
+function labCoz(pr) {
+  const N = NC * NR, pil = pr.find(p => p.t === 'pil'), gnd = pil ? nidx(pil.b) : 0;
+  const on = pr.map(p => p.t === 'led' && !p.yan);
+  let v = new Float64Array(N), I = [];
+  for (let it = 0; it < 25; it++) {
+    const G = Array.from({ length: N }, () => new Float64Array(N)), B = new Float64Array(N);
+    const el = pr.map((p, k) => {
+      let g = 1e-9, e = 0;
+      if (p.t === 'tel') g = 1e3;
+      else if (p.t === 'direnc') g = 1 / p.v;
+      else if (p.t === 'lamba') g = 1 / 60;
+      else if (p.t === 'anahtar') g = p.k ? 1e3 : 1e-9;
+      else if (p.t === 'pil') { g = 5; e = p.v; }
+      else if (p.t === 'led' && on[k]) { g = 0.1; e = 2; }
+      return { a: nidx(p.a), b: nidx(p.b), g, e };
+    });
+    el.forEach(({ a, b, g, e }) => { G[a][a] += g; G[b][b] += g; G[a][b] -= g; G[b][a] -= g; B[a] += g * e; B[b] -= g * e; });
+    for (let i = 0; i < N; i++) G[i][i] += 1e-9;
+    G[gnd].fill(0); G[gnd][gnd] = 1; B[gnd] = 0;
+    v = gauss(G, B);
+    I = el.map(({ a, b, g, e }) => g * (v[a] - v[b] - e));
+    let degisti = false;
+    pr.forEach((p, k) => {
+      if (p.t !== 'led' || p.yan) return;
+      if (on[k] && I[k] < -1e-7) { on[k] = false; degisti = true; }
+      else if (!on[k] && v[nidx(p.a)] - v[nidx(p.b)] > 2.0001) { on[k] = true; degisti = true; }
+    });
+    if (!degisti) break;
+  }
+  return { v, I };
+}
+const amp = i => { i = Math.abs(i); return i >= 1 ? virgul(i, 2) + ' A' : virgul(i * 1000, i * 1000 >= 100 ? 0 : 1) + ' mA'; };
+function parcaSVG(p, i, sec) {
+  const x1 = nx(p.a[0]), y1 = ny(p.a[1]), x2 = nx(p.b[0]), y2 = ny(p.b[1]);
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, aci = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI, dik = x1 === x2;
+  const ia = Math.abs(i);
+  let g = '';
+  const uc = (a, b) => '<path class="ps" d="M-30 0H' + a + 'M' + b + ' 0H30"/>';
+  if (p.t === 'tel') g = '<path class="ps" d="M-30 0H30"/>';
+  else if (p.t === 'direnc') g = uc(-16, 16) + '<polyline class="ps" points="-16,0 -12,-7 -6,7 0,-7 6,7 12,-7 16,0"/>';
+  else if (p.t === 'pil') g = uc(-4, 4) + '<line x1="-4" y1="-13" x2="-4" y2="13" stroke="currentColor" stroke-width="3"/><line x1="4" y1="-7" x2="4" y2="7" stroke="currentColor" stroke-width="7"/><text class="lblt" x="-16" y="-8" text-anchor="middle">+</text>';
+  else if (p.t === 'led') {
+    const par = p.yan ? 0 : Math.min(1, ia / 0.02);
+    g = uc(-9, 9) + (par > 0.02 ? '<circle r="20" fill="#ff5a3c" opacity="' + (par * 0.55).toFixed(2) + '"/>' : '') + '<path d="M-9 -10V10L9 0Z" fill="' + (p.yan ? '#555' : '#ff5a3c') + '" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><line x1="9" y1="-10" x2="9" y2="10" stroke="currentColor" stroke-width="3"/>' + (p.yan ? '<path d="M-12-12 12 12M12-12-12 12" stroke="#d23434" stroke-width="3"/>' : '');
+  } else if (p.t === 'lamba') {
+    const par = Math.min(1, i * i * 60 / 1.0);
+    g = uc(-13, 13) + (par > 0.03 ? '<circle r="22" fill="#ffd23f" opacity="' + (par * 0.5).toFixed(2) + '"/>' : '') + '<circle r="13" fill="' + (par > 0.03 ? '#ffd23f' : 'var(--card)') + '" stroke="currentColor" stroke-width="2.5"/><path d="M-9-9 9 9M9-9-9 9" stroke="currentColor" stroke-width="2"/>';
+  } else if (p.t === 'anahtar') g = uc(-14, 14) + '<circle cx="-14" r="3.5" fill="currentColor"/><circle cx="14" r="3.5" fill="currentColor"/><line x1="-14" y1="0" x2="' + (p.k ? 14 : 9) + '" y2="' + (p.k ? 0 : -14) + '" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>';
+  let lbl = p.t === 'direnc' ? ohmYaz(p.v) : p.t === 'pil' ? virgul(p.v, p.v % 1 ? 1 : 0) + ' V' : '';
+  const akis = ia > 1e-4 ? '<path class="akim" style="--hiz:' + Math.max(0.25, Math.min(3, 1.3 - 0.4 * Math.log10(ia * 1000))).toFixed(2) + 's" d="M' + (i > 0 ? x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 : x2 + ' ' + y2 + 'L' + x1 + ' ' + y1) + '"/>' : '';
+  return (sec ? '<line class="sl" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>' : '') + '<g transform="translate(' + mx + ' ' + my + ') rotate(' + aci + ')">' + g + '</g>' + akis + (lbl ? '<text class="lblt" x="' + (dik ? mx + 15 : mx) + '" y="' + (dik ? my + 4 : my - 15) + '" text-anchor="' + (dik ? 'start' : 'middle') + '">' + lbl + '</text>' : '');
+}
+function lab() {
+  document.body.className = 'd-e';
+  if (!Array.isArray(P.lab)) P.lab = kopya(ORNEK.led.p);
+  let arac = 'sec', secili = -1, son = { v: [], I: [] }, mesaj = '';
+  const ARAC = [['sec', 'Seç'], ['tel', 'Tel'], ['direnc', 'Direnç'], ['pil', 'Pil'], ['led', 'LED'], ['lamba', 'Lamba'], ['anahtar', 'Anahtar'], ['sil', 'Sil']];
+  app.innerHTML = '<div class="oyun"><div class="obar"><button class="kapat" aria-label="Laboratuvardan çık">×</button><b style="flex:1;font-size:19px">Devre laboratuvarı</b></div><main class="adim lab">' +
+    '<div class="tb" role="toolbar">' + ARAC.map(a => '<button data-a="' + a[0] + '">' + a[1] + '</button>').join('') + '</div>' +
+    '<div class="cizim tahta"><svg id="lS" viewBox="0 0 ' + (KN * 2 + AR * (NC - 1)) + ' ' + (KN * 2 + AR * (NR - 1)) + '" role="img" aria-label="Devre tahtası"></svg></div>' +
+    '<div class="durum" id="lD" aria-live="polite"></div><div id="lP"></div>' +
+    '<p class="not">Bir parça seç, sonra iki nokta arasındaki boşluğa dokun. Seç modunda bir parçaya dokunursan akımını ve gerilimini görürsün. Anahtara dokununca açılıp kapanır.</p>' +
+    '<p class="not" style="margin-bottom:4px"><b>Hazır devreler:</b></p><div class="dz">' + Object.keys(ORNEK).map(k => '<button class="ikincil" data-o="' + k + '">' + ORNEK[k].ad + '</button>').join('') + '</div></main></div>';
+  $('.kapat').onclick = () => { ana(); scrollTo(0, 0); };
+  const svg = $('#lS');
+  const kur = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(P)); } catch (e) {} };
+  function hesapla() {
+    mesaj = '';
+    for (let t = 0; t < 4; t++) {
+      son = labCoz(P.lab);
+      const yanan = P.lab.findIndex((p, k) => p.t === 'led' && !p.yan && son.I[k] > 0.035);
+      if (yanan < 0) break;
+      P.lab[yanan].yan = true; mesaj = 'LED yandı! Akım çok yüksekti. Önüne bir direnç koy, sonra LED’e dokunup Onar’a bas.';
+    }
+  }
+  function ciz() {
+    hesapla();
+    let h = '';
+    for (let r = 0; r < NR; r++) for (let c = 0; c < NC; c++) {
+      if (c < NC - 1) h += '<line class="yol" x1="' + nx(c) + '" y1="' + ny(r) + '" x2="' + nx(c + 1) + '" y2="' + ny(r) + '"/>';
+      if (r < NR - 1) h += '<line class="yol" x1="' + nx(c) + '" y1="' + ny(r) + '" x2="' + nx(c) + '" y2="' + ny(r + 1) + '"/>';
+    }
+    h += P.lab.map((p, k) => parcaSVG(p, son.I[k] || 0, k === secili)).join('');
+    for (let r = 0; r < NR; r++) for (let c = 0; c < NC; c++) {
+      if (c < NC - 1) h += '<line class="hit" data-a="' + c + ',' + r + '" data-b="' + (c + 1) + ',' + r + '" x1="' + nx(c) + '" y1="' + ny(r) + '" x2="' + nx(c + 1) + '" y2="' + ny(r) + '"/>';
+      if (r < NR - 1) h += '<line class="hit" data-a="' + c + ',' + r + '" data-b="' + c + ',' + (r + 1) + '" x1="' + nx(c) + '" y1="' + ny(r) + '" x2="' + nx(c) + '" y2="' + ny(r + 1) + '"/>';
+    }
+    for (let r = 0; r < NR; r++) for (let c = 0; c < NC; c++) h += '<circle class="dugum" cx="' + nx(c) + '" cy="' + ny(r) + '" r="4" pointer-events="none"/>';
+    svg.innerHTML = h;
+    $$('.tb button').forEach(b => b.classList.toggle('on', b.dataset.a === arac));
+    // durum
+    const d = $('#lD'), piller = P.lab.filter(p => p.t === 'pil');
+    let yazi, uyari = false;
+    const pilAkim = Math.max(0, ...P.lab.map((p, k) => p.t === 'pil' ? Math.abs(son.I[k]) : 0));
+    if (mesaj) { yazi = mesaj; uyari = true; }
+    else if (!piller.length) yazi = 'Önce bir pil ekle. Pil olmadan akım olmaz.';
+    else if (pilAkim > 2) { yazi = 'Kısa devre! Pilden ' + amp(pilAkim) + ' çekiliyor. Gerçekte pil ısınır ve tel yanabilir. Araya direnç ya da lamba koy.'; uyari = true; }
+    else if (pilAkim < 1e-4) yazi = 'Devre açık: akım dolaşmıyor. Pilin iki ucunu bir döngüyle birleştir' + (P.lab.some(p => p.t === 'anahtar' && !p.k) ? ' ya da anahtarı kapat.' : '.') + (P.lab.some(p => p.t === 'led') ? ' LED ters de olabilir.' : '');
+    else {
+      const ledler = P.lab.map((p, k) => p.t === 'led' && !p.yan && son.I[k] > 1e-3 ? k : -1).filter(k => k >= 0);
+      yazi = 'Pilden ' + amp(pilAkim) + ' akım çekiliyor.' + (ledler.length ? ' ' + ledler.length + ' LED yanıyor.' : '');
+    }
+    d.textContent = yazi; d.classList.toggle('uyari', uyari);
+    panel();
+  }
+  function panel() {
+    const pn = $('#lP');
+    if (secili < 0 || !P.lab[secili]) { pn.innerHTML = ''; return; }
+    const p = P.lab[secili], i = son.I[secili] || 0, gv = (son.v[nidx(p.a)] || 0) - (son.v[nidx(p.b)] || 0);
+    const bt = [];
+    if (p.t === 'direnc') bt.push(['r-', '− küçült'], ['r+', 'büyüt +']);
+    if (p.t === 'pil') bt.push(['v-', '− volt'], ['v+', 'volt +'], ['cev', 'Yönünü çevir']);
+    if (p.t === 'led') bt.push(['cev', 'Yönünü çevir']);
+    if (p.t === 'led' && p.yan) bt.push(['onar', 'Onar']);
+    if (p.t === 'anahtar') bt.push(['k', p.k ? 'Aç' : 'Kapat']);
+    bt.push(['sil', 'Sil']);
+    pn.innerHTML = '<div class="pnl"><b>' + LAB_AD[p.t] + (p.t === 'direnc' ? ' ' + ohmYaz(p.v) : p.t === 'pil' ? ' ' + virgul(p.v, p.v % 1 ? 1 : 0) + ' V' : '') + '</b> · akım ' + amp(i) + ' · üzerindeki gerilim ' + virgul(Math.abs(gv), 2) + ' V' + (p.t === 'led' ? (p.yan ? ' · yanmış' : i > 1e-3 ? ' · yanıyor' : ' · sönük') : '') + '<div class="dz">' + bt.map(b => '<button class="ikincil" data-p="' + b[0] + '">' + b[1] + '</button>').join('') + '</div></div>';
+    $$('button', pn).forEach(b => b.onclick = () => {
+      const k = b.dataset.p;
+      if (k === 'r-' || k === 'r+') { const j = R_DEG.indexOf(p.v); p.v = R_DEG[Math.max(0, Math.min(R_DEG.length - 1, (j < 0 ? 4 : j) + (k === 'r+' ? 1 : -1)))]; }
+      else if (k === 'v-' || k === 'v+') { const j = V_DEG.indexOf(p.v); p.v = V_DEG[Math.max(0, Math.min(V_DEG.length - 1, (j < 0 ? 3 : j) + (k === 'v+' ? 1 : -1)))]; }
+      else if (k === 'cev') { [p.a, p.b] = [p.b, p.a]; }
+      else if (k === 'onar') { p.yan = false; }
+      else if (k === 'k') { p.k = !p.k; }
+      else if (k === 'sil') { P.lab.splice(secili, 1); secili = -1; }
+      kur(); ciz();
+    });
+  }
+  svg.addEventListener('click', e => {
+    const h = e.target.closest('.hit'); if (!h) return;
+    const a = h.dataset.a.split(',').map(Number), b = h.dataset.b.split(',').map(Number), key = ekey(a, b);
+    const k = P.lab.findIndex(p => ekey(p.a, p.b) === key);
+    if (arac === 'sec') {
+      if (k < 0) { secili = -1; }
+      else { if (P.lab[k].t === 'anahtar' && secili === k) P.lab[k].k = !P.lab[k].k; else if (P.lab[k].t === 'anahtar') { P.lab[k].k = !P.lab[k].k; } secili = k; }
+    } else if (arac === 'sil') { if (k >= 0) { P.lab.splice(k, 1); secili = -1; } }
+    else {
+      const yeni = { t: arac, a, b };
+      if (arac === 'direnc') yeni.v = 330; if (arac === 'pil') yeni.v = 9; if (arac === 'anahtar') yeni.k = true;
+      if (k >= 0) P.lab[k] = yeni; else P.lab.push(yeni);
+      secili = k >= 0 ? k : P.lab.length - 1;
+    }
+    kur(); ciz();
+  });
+  $$('.tb button').forEach(b => b.onclick = () => { arac = b.dataset.a; if (arac !== 'sec') secili = -1; ciz(); });
+  $$('[data-o]').forEach(b => b.onclick = () => { P.lab = kopya(ORNEK[b.dataset.o].p); secili = -1; kur(); ciz(); });
+  ciz();
+}
+
+/* ---------- kod defteri ---------- */
+const DEF_ISCI = 'onmessage=function(e){var log=[];function y(x){return typeof x==="string"?x:JSON.stringify(x)}var cs={log:function(){if(log.length<500)log.push([].map.call(arguments,y).join(" "))}};cs.error=cs.log;cs.warn=cs.log;try{new Function("console",e.data)(cs);postMessage({log:log})}catch(er){postMessage({log:log,hata:er.name+": "+er.message})}}';
+let defURL = null;
+const DEF_ORNEK = [
+  ['Merhaba', `console.log("Merhaba dünya!");\nlet ad = "Can";\nconsole.log("Selam " + ad);`],
+  ['Çarpım tablosu', `let sayi = 7;\nfor (let i = 1; i <= 10; i++) {\n  console.log(sayi + " x " + i + " = " + sayi * i);\n}`],
+  ['Ohm hesabı', `// LED için ön direnç hesabı\nlet pil = 9;     // volt\nlet led = 2;     // LED'in harcadığı gerilim\nlet akim = 0.02; // 20 mA\nlet R = (pil - led) / akim;\nconsole.log("Gereken direnç: " + R + " ohm");`],
+  ['Fibonacci', `let a = 0, b = 1;\nfor (let i = 0; i < 15; i++) {\n  console.log(a);\n  let c = a + b;\n  a = b;\n  b = c;\n}`],
+  ['Asal sayılar', `function asalMi(n) {\n  if (n < 2) return false;\n  for (let i = 2; i * i <= n; i++) {\n    if (n % i === 0) return false;\n  }\n  return true;\n}\nlet liste = [];\nfor (let n = 1; n <= 50; n++) {\n  if (asalMi(n)) liste.push(n);\n}\nconsole.log(liste);`],
+  ['Yıldız üçgeni', `for (let i = 1; i <= 6; i++) {\n  console.log("*".repeat(i));\n}`],
+  ['İkiliye çevir', `let sayi = 200;\nconsole.log(sayi + " ikili sistemde: " + sayi.toString(2));\nconsole.log("1011 onluk sistemde: " + parseInt("1011", 2));`]
+];
+function defter() {
+  document.body.className = 'd-k';
+  app.innerHTML = '<div class="oyun"><div class="obar"><button class="kapat" aria-label="Defterden çık">×</button><b style="flex:1;font-size:19px">Kod defteri</b></div><main class="adim"><p class="metin">İstediğin JavaScript kodunu yaz ve çalıştır. <code>console.log</code> ile yazdırdıkların aşağıda görünür. Kodun bu cihazda saklanır.</p><textarea class="ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Kod"></textarea><div class="smb"></div><div class="cikti" id="dC" aria-live="polite">Çıktı burada görünecek.</div><p class="not" style="margin-bottom:4px"><b>Örnek kodlar:</b></p><div class="dz">' + DEF_ORNEK.map((o, i) => '<button class="ikincil" data-i="' + i + '">' + o[0] + '</button>').join('') + '</div></main><div class="alt"><button class="ab" id="dRun">Çalıştır</button></div></div>';
+  $('.kapat').onclick = () => { ana(); scrollTo(0, 0); };
+  const ta = editorKur(app, P.defter || DEF_ORNEK[0][1], JS_SMB);
+  ta.rows = 10;
+  let zm; ta.addEventListener('input', () => { clearTimeout(zm); zm = setTimeout(() => { P.defter = ta.value; kaydet(); }, 400); });
+  $$('[data-i]', $('.dz', app).parentNode).forEach(b => { if (b.closest('.smb')) return; b.onclick = () => { ta.value = DEF_ORNEK[+b.dataset.i][1]; P.defter = ta.value; kaydet(); }; });
+  const out = $('#dC');
+  $('#dRun').onclick = () => {
+    const btn = $('#dRun'); btn.disabled = true; btn.textContent = 'Çalışıyor…';
+    let w; const bitti = r => { btn.disabled = false; btn.textContent = 'Çalıştır'; out.innerHTML = (r.log.length ? esc(r.log.join('\n')) : r.hata ? '' : '<span style="opacity:.6">(çıktı yok: console.log ile bir şey yazdır)</span>') + (r.hata ? '\n<span class="h">' + esc(r.hata) + '</span>' : ''); };
+    try { defURL = defURL || URL.createObjectURL(new Blob([DEF_ISCI], { type: 'text/javascript' })); w = new Worker(defURL); }
+    catch (e) { bitti({ log: [], hata: 'Bu tarayıcı kodu çalıştıramadı.' }); return; }
+    const sure = setTimeout(() => { w.terminate(); bitti({ log: [], hata: 'Kod 3 saniyede bitmedi. Sonsuz döngü olabilir.' }); }, 3000);
+    w.onmessage = e => { clearTimeout(sure); w.terminate(); bitti(e.data); };
+    w.onerror = e => { clearTimeout(sure); w.terminate(); e.preventDefault(); bitti({ log: [], hata: e.message || 'Hata' }); };
+    w.postMessage(duzelt(ta.value));
+  };
+}
 
 /* ---------- başlat ---------- */
 ana();

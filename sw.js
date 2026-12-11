@@ -1,5 +1,5 @@
 // Devre ve Kod — çevrimdışı önbellek
-const ONBELLEK = 'devrekod-v1';
+const ONBELLEK = 'devrekod-v2';
 const DOSYALAR = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
