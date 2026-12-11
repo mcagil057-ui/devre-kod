@@ -237,6 +237,19 @@ iframe.onz{width:100%;height:200px;border:2px solid var(--line);border-radius:12
 .pnl button{min-height:44px}
 .cikti{background:#161a23;color:#e6e9ef;border-radius:12px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:80px;max-height:45vh;overflow:auto;margin:8px 0}
 .cikti .h{color:#ff8f6b}
+.grv{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.grv li{background:var(--card);border-radius:12px;padding:10px 12px 10px 42px;position:relative}
+.grv li::before{content:"";position:absolute;left:12px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:2px solid var(--line)}
+.grv li.ok{background:var(--ok2)}.grv li.ok::before{content:"✓";border-color:var(--ok);background:var(--ok);color:#fff;font:800 13px/16px sans-serif;text-align:center}
+.mdl{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;background:var(--card);border-radius:16px;padding:14px}
+.uyr{color:var(--no);font-weight:700;text-align:center;min-height:1.5em;margin:6px 0}
+.tpl{display:grid;grid-template-columns:76px repeat(5,minmax(0,1fr));gap:6px;align-items:center;max-width:420px;margin:12px auto}
+.tpl .e{font-weight:700;color:var(--mut);font-size:15px}
+.tpl .s{height:52px;border-radius:12px;display:grid;place-items:center;font-size:22px;font-weight:800;background:var(--card)}
+.tpl .s.bos{background:transparent}
+.tpl .cz{grid-column:1/-1;height:3px;background:var(--ink);border-radius:2px}
+.tpl button.s{border:2px solid var(--line);background:var(--bg)}
+.tpl button.s.v1{background:#ffd23f;border-color:#ffd23f;color:#222}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.konfeti{display:none}}
 </style>
 </head>
@@ -420,7 +433,48 @@ const ELEK = [
   { t: 'bilgi', b: 'Devre toplama yapabilir', m: `Şimdi öğrendiklerini birleştirelim! İki biti toplayan devreye <b>yarım toplayıcı</b> denir.<br><br>1 + 1 = 2 eder. İkili sistemde 2, <code>10</code> diye yazılır. Yani sonuç 0 olur ve bir üst basamağa <b>elde 1</b> gider.<ul><li><b>Toplam</b> = A XOR B</li><li><b>Elde</b> = A VE B</li></ul>` },
   { t: 'tablo', b: 'Yarım toplayıcı', m: `İki çıkışı var: Toplam ve Elde. Dene, sonra tabloyu doldur.`, f: (a, b) => [a ^ b, a & b], cik: ['Toplam', 'Elde'] },
   { t: 'secim', s: `Yarım toplayıcıda A = 1 ve B = 1. Çıkış ne olur?`, c: [`Toplam 0, Elde 1`, `Toplam 1, Elde 1`, `Toplam 1, Elde 0`], d: 0, a: `1 + 1 = 10 (ikili). Toplam basamağı 0, elde 1.` },
-  { t: 'bilgi', b: 'Büyük resim', m: `Tebrikler! Şu yolu yürüdün:<div class="zincir"><span>Elektron</span><span>Akım</span><span>Anahtar</span><span>Transistör</span><span>Mantık kapısı</span><span>Toplayıcı</span><span>İşlemci</span></div>Bir işlemci bu toplayıcılardan ve kapılardan milyarlarcasını bir araya getirir. Yazılım da bu donanıma ne yapacağını söyler. Şimdi Kod Dünyası'na geç!` }
+  { t: 'bilgi', b: 'Büyük resim', m: `Tebrikler! Şu yolu yürüdün:<div class="zincir"><span>Elektron</span><span>Akım</span><span>Anahtar</span><span>Transistör</span><span>Mantık kapısı</span><span>Toplayıcı</span><span>İşlemci</span></div>Bir işlemci bu toplayıcılardan ve kapılardan milyarlarcasını bir araya getirir. Sıradaki bölümlerde gerilimi bölecek, kondansatör dolduracak, devreye hafıza ekleyecek ve 4 bitlik sayılar toplayacaksın.` }
+]},
+{ id: 'e11', ad: 'Gerilim bölücü', oz: 'İki dirençle istediğin gerilim', adim: [
+  { t: 'bilgi', b: 'Gerilimi paylaştır', m: `Seri bağlı iki direnç, pilin gerilimini aralarında paylaşır. Ortadaki noktadan istediğin kadar gerilim alabilirsin. Buna <b>gerilim bölücü</b> denir:<div class="formul">V<sub>çıkış</sub> = V<sub>giriş</sub> × R2 ÷ (R1 + R2)</div>İki direnç eşitse gerilim tam ikiye bölünür: 9 V → 4,5 V.<br><br>Sensörler, ses ayar düğmeleri ve pil göstergeleri hep bu fikirle çalışır.` },
+  { t: 'secim', s: `12 V girişte R1 = R2 = 1 kΩ. Çıkış kaç volt?`, c: [`6 V`, `12 V`, `3 V`, `24 V`], d: 0, a: `Eşit dirençler gerilimi ikiye böler: 12 × 1000 ÷ 2000 = 6 V.` },
+  { t: 'bolucu', b: '9 V’tan 3 V çıkar', m: `R1 ve R2'yi ayarla. Çıkış 2,8 ile 3,2 V arasında olsun. İpucu: R1, R2'nin yaklaşık iki katı olmalı.`, V: 9, min: 2.8, max: 3.2 },
+  { t: 'secim', s: `R1 aynı kalırken R2 büyütülürse çıkış gerilimi ne olur?`, c: [`Artar`, `Azalır`, `Değişmez`], d: 0, a: `Gerilimin daha büyük payı R2'nin üstüne düşer, çıkış artar.` },
+  { t: 'bolucu', b: '12 V’tan 5 V çıkar', m: `Bu kez giriş 12 V. Çıkış 4,7 ile 5,3 V arasında olsun.`, V: 12, min: 4.7, max: 5.3 },
+  { t: 'secim', s: `Ses ayar düğmesi (potansiyometre) aslında nedir?`, c: [`Ayarlanabilir bir gerilim bölücü`, `Küçük bir pil`, `Bir LED`, `Bir kondansatör`], d: 0, a: `Düğmeyi çevirince R1 ile R2'nin oranı değişir, çıkış gerilimi de değişir.` }
+]},
+{ id: 'e12', ad: 'Kirchhoff yasaları', oz: 'Akım ve gerilimin kuralları', adim: [
+  { t: 'bilgi', g: 'paralel', b: 'Akım kaybolmaz', m: `<b>Kirchhoff'un akım yasası:</b> bir noktaya giren akımların toplamı, o noktadan çıkan akımların toplamına eşittir.<br><br>Su borusu ikiye ayrılınca su kaybolmaz, iki kola paylaşılır. Elektrik de öyledir.` },
+  { t: 'secim', s: `Bir noktaya 5 A giriyor. Bir koldan 2 A çıkıyor. Öbür koldan kaç amper çıkar?`, c: [`3 A`, `7 A`, `2 A`, `5 A`], d: 0, a: `Giren = çıkan: 5 = 2 + 3.` },
+  { t: 'secim', s: `Paralel iki lambadan 0,3 A ve 0,2 A geçiyor. Pilden kaç amper çekilir?`, c: [`0,5 A`, `0,1 A`, `0,3 A`, `0,06 A`], d: 0, a: `Pilden çıkan akım iki kola bölünür: 0,3 + 0,2 = 0,5 A.` },
+  { t: 'bilgi', b: 'Gerilim de paylaşılır', m: `<b>Kirchhoff'un gerilim yasası:</b> bir döngüyü baştan sona dolaşınca gerilimlerin toplamı sıfır olur. Yani pilin verdiği gerilim, döngüdeki parçalarda tam olarak harcanır.<br><br>9 V'luk pil, LED ve direnç: LED 2 V harcarsa direnç 7 V harcar.` },
+  { t: 'secim', s: `12 V pile üç eşit direnç seri bağlı. Her birinin üzerinde kaç volt vardır?`, c: [`4 V`, `12 V`, `36 V`, `3 V`], d: 0, a: `12 V üç eşit parçaya bölünür: 12 ÷ 3 = 4 V.` },
+  { t: 'secim', s: `9 V pil, bir LED (2 V) ve bir lamba seri bağlı. Lambanın üzerinde kaç volt vardır?`, c: [`7 V`, `9 V`, `2 V`, `11 V`], d: 0, a: `Pilin 9 V'u paylaşılır: 9 − 2 = 7 V lambada kalır.` },
+  { t: 'bilgi', b: 'Laboratuvarda gör', m: `Ana sayfadaki <b>Devre lab</b>'ı aç, “Paralel lambalar” devresini yükle. Seç modunda her lambaya ve pile dokun: lamba akımlarının toplamı pil akımına eşit çıkacak.` }
+]},
+{ id: 'e13', ad: 'Kondansatör dolarken', oz: 'Zaman sabiti: τ = R × C', adim: [
+  { t: 'bilgi', b: 'Kova yavaş dolar', m: `Kondansatör bir dirençle beslenince bir anda dolmaz. Dolma hızı <b>zaman sabiti</b> ile ölçülür:<div class="formul">τ = R × C</div><ul><li>1 τ sonra kondansatör <b>%63</b> dolar.</li><li>5 τ sonra neredeyse tamamen dolar.</li></ul>Örnek: 10 kΩ ve 100 µF (mikrofarad) → 10 000 × 0,0001 = <b>1 saniye</b>.` },
+  { t: 'rc', b: '1 saniyede %63', m: `Kondansatör 100 µF. Direnci öyle seç ki zaman sabiti yaklaşık 1 saniye olsun.`, C: 100, min: 0.9, max: 1.1, bas: 10 },
+  { t: 'secim', s: `Zaman sabiti 2 saniye. Kondansatör yaklaşık ne zaman tamamen dolar?`, c: [`10 saniyede`, `2 saniyede`, `1 saniyede`, `Hiç dolmaz`], d: 0, a: `5 τ = 5 × 2 = 10 saniye.` },
+  { t: 'rc', b: 'Daha büyük kondansatör', m: `Şimdi kondansatör 470 µF. Zaman sabiti 0,4 ile 0,55 saniye arasında olsun.`, C: 470, min: 0.4, max: 0.55, bas: 15 },
+  { t: 'secim', s: `Direnç aynıyken kondansatör büyütülürse ne olur?`, c: [`Daha yavaş dolar`, `Daha hızlı dolar`, `Hiç fark etmez`], d: 0, a: `Kova büyüdü, musluk aynı: dolması daha uzun sürer.` },
+  { t: 'secim', s: `Arabanın kapısı kapanınca iç lambanın yavaşça sönmesi neye örnektir?`, c: [`RC zaman gecikmesine`, `Kısa devreye`, `Seri lambalara`], d: 0, a: `Kondansatör direnç üzerinden yavaşça boşalır, lamba da yavaşça söner.` }
+]},
+{ id: 'e14', ad: 'Hafıza: mandal', oz: 'Bir biti hatırlayan devre', adim: [
+  { t: 'bilgi', b: 'Kapılar unutkandır', m: `Şimdiye kadarki kapılar unutkandı: giriş değişince çıkış hemen değişiyordu.<br><br>İki NOR kapısını birbirine çapraz bağlarsan bir biti <b>hatırlayan</b> devre olur. Buna <b>SR mandalı (latch)</b> denir:<ul><li><b>S (kur):</b> Q'yu 1 yapar.</li><li><b>R (sıfırla):</b> Q'yu 0 yapar.</li><li>İkisi de 0 iken Q <b>son değerini hatırlar</b>.</li></ul>` },
+  { t: 'mandal', b: 'Mandalı dene', m: `S ve R anahtarlarıyla oyna. Görevleri sırayla tamamla.` },
+  { t: 'secim', s: `S = 0 ve R = 0 iken Q ne olur?`, c: [`Son değerini korur`, `Her zaman 0 olur`, `Her zaman 1 olur`], d: 0, a: `Hafıza budur: girişler sustuğunda devre son durumu hatırlar.` },
+  { t: 'secim', s: `S ve R aynı anda 1 yapılırsa ne olur?`, c: [`Yasak durum: Q ve Q̄ aynı olur, sonuç belirsizleşir`, `Q 1 olur`, `Devre yanar`], d: 0, a: `Bu yüzden gerçek devrelerde S ve R'nin aynı anda 1 olması engellenir.` },
+  { t: 'secim', s: `Bilgisayarın RAM belleği neyden oluşur?`, c: [`Bit hatırlayan milyarlarca küçük hücreden`, `Pillerden`, `Lambalardan`], d: 0, a: `Her hücre bir bit saklar. 8 GB RAM'de yaklaşık 64 milyar bit vardır.` }
+]},
+{ id: 'e15', ad: '4 bitlik toplayıcı', oz: 'İşlemcinin kalbi', adim: [
+  { t: 'bilgi', b: 'Elde ile zincir', m: `Yarım toplayıcıya bir de önceki basamaktan gelen <b>elde girişi</b> eklenirse <b>tam toplayıcı</b> olur. Dört tam toplayıcıyı zincirlersen 4 bitlik sayıları toplarsın.<br><br>İkili toplama kuralları:<ul><li>0 + 0 = 0</li><li>0 + 1 = 1</li><li>1 + 1 = 10 (yaz 0, elde 1)</li><li>1 + 1 + 1 = 11 (yaz 1, elde 1)</li></ul>Sağdan sola, tıpkı okulda öğrendiğin toplama gibi.` },
+  { t: 'topla', b: '5 + 3', m: `Sonuç satırındaki kutulara dokunarak toplamı yaz. Sağdan başla, eldeyi unutma.`, A: 5, B: 3 },
+  { t: 'secim', s: `<code>0110 + 0011</code> kaçtır?`, c: [`1001`, `0101`, `1111`, `0111`], d: 0, a: `6 + 3 = 9 = 1001.` },
+  { t: 'topla', b: '7 + 6', m: `Bu kez birkaç basamakta elde var.`, A: 7, B: 6 },
+  { t: 'topla', b: '11 + 6', m: `Sonuç 4 bite sığmayacak. En soldaki kutu en son eldeyi tutar.`, A: 11, B: 6 },
+  { t: 'secim', s: `4 bitlik toplayıcıda 15 + 1 yapılırsa ve beşinci bit yoksa sonuç ne görünür?`, c: [`0000 (taşma olur)`, `1111`, `16`, `0001`], d: 0, a: `15 + 1 = 10000. Beşinci bit yoksa geriye 0000 kalır. Buna <b>taşma (overflow)</b> denir. Eski oyunlarda puanın birden sıfırlanması bundandır.` },
+  { t: 'bilgi', b: 'İşlemciye vardın', m: `İşlemcinin hesap yapan kısmına <b>ALU</b> denir. İçinde senin kurduğun toplayıcılar, kapılar ve mandallar vardır. Bugünkü işlemciler 64 bitlik sayıları saniyede milyarlarca kez toplar.<div class="zincir"><span>Gerilim bölücü</span><span>Kirchhoff</span><span>RC</span><span>Mandal</span><span>Toplayıcı</span><span>ALU</span></div>` }
 ]}
 ];
 
@@ -503,7 +557,66 @@ const KOD = [
   { t: 'html', b: 'Sayfanı yap', m: `İçinde yazı olan bir <code>&lt;h1&gt;</code> başlığı ve bir <code>&lt;button&gt;</code> düğmesi olan bir sayfa yap. Önizleme sen yazdıkça değişir.`, bas: `<h1>Benim sitem</h1>\n<p>Buraya bir şey yaz.</p>\n` },
   { t: 'bilgi', b: 'Renk ve davranış', m: `<code>style</code> ile renk verirsin. <code>onclick</code> ile tıklayınca bir fonksiyon çalıştırırsın:`, k: `<h1 id="baslik" style="color: tomato">Merhaba</h1>\n<button onclick="degistir()">Bas</button>\n\n<script>\nfunction degistir() {\n  document.getElementById("baslik").textContent = "Bastın!";\n}\n<\/script>` },
   { t: 'html', b: 'Düğme çalışsın', m: `Düğmeye basınca başlığın yazısı değişsin. <code>degistir</code> fonksiyonunun içini doldur. Önizlemedeki düğmeye basıp deneyebilirsin.`, bas: `<h1 id="baslik">Merhaba</h1>\n<button onclick="degistir()">Bas</button>\n\n<script>\nfunction degistir() {\n  \n}\n<\/script>`, tikla: true, ip: `Fonksiyonun içine: document.getElementById("baslik").textContent = "Bastın!";` },
-  { t: 'bilgi', b: 'Artık bir geliştiricisin', m: `Robot komutlarından başladın ve kendi web sayfana kadar geldin:<div class="zincir"><span>Algoritma</span><span>Döngü</span><span>Değişken</span><span>Koşul</span><span>Fonksiyon</span><span>Dizi</span><span>Web sayfası</span></div>Bundan sonra gerçek projeler yapma zamanı. Ana sayfanın altındaki “Sonra ne öğrenmeli?” kısmına bak.` }
+  { t: 'bilgi', b: 'Artık bir geliştiricisin', m: `Robot komutlarından başladın ve kendi web sayfana kadar geldin:<div class="zincir"><span>Algoritma</span><span>Döngü</span><span>Değişken</span><span>Koşul</span><span>Fonksiyon</span><span>Dizi</span><span>Web sayfası</span></div>Sıradaki bölümlerde while döngüsünü, nesneleri ve özyinelemeyi öğrenecek, sayfanı CSS ile güzelleştirip ilk uygulamanı yapacaksın.` }
+]},
+{ id: 'k12', ad: 'while döngüsü', oz: 'Ne zaman biteceği belli değilse', adim: [
+  { t: 'bilgi', b: 'Şart doğru oldukça', m: `<code>for</code> kaç kez döneceğini bildiğinde iyidir. Bilmiyorsan <code>while</code> (iken) kullanılır: şart doğru oldukça döner.`, k: `let sayac = 3;\nwhile (sayac > 0) {\n  console.log(sayac);\n  sayac--;\n}\nconsole.log("Kalkış!");`, m2: `<code>sayac--</code> sayacı 1 azaltır. Bunu unutursan döngü hiç bitmez!` },
+  { t: 'secim', s: `Ekrana ne yazılır?`, k: `let n = 1;\nwhile (n < 20) {\n  n = n * 2;\n}\nconsole.log(n);`, c: [`32`, `16`, `20`, `64`], d: 0, a: `n: 1 → 2 → 4 → 8 → 16 → 32. 32 < 20 yanlış olunca döngü durur.` },
+  { t: 'kod', b: 'Basamak say', m: `<code>basamak(n)</code> sayının kaç basamaklı olduğunu döndürsün. Fikir: sayı 10 ve üstü oldukça 10'a böl (tam kısmını al) ve say.`, bas: `function basamak(n) {\n  let s = 1;\n  while (n >= 10) {\n    n = Math.floor(n / 10);\n    \n  }\n  return s;\n}`, fn: 'basamak', test: [[[7], 1], [[45], 2], [[1000], 4], [[0], 1], [[98765], 5]], ip: `Boş satıra s++; yaz.`, coz: `function basamak(n) {\n  let s = 1;\n  while (n >= 10) {\n    n = Math.floor(n / 10);\n    s++;\n  }\n  return s;\n}` },
+  { t: 'kod', b: 'Kaç kez yarıya?', m: `<code>yariya(n)</code>: n, 1'e inene kadar kaç kez 2'ye bölünür (tam kısmı alınarak)? İkili aramadaki tahmin sayısı da budur. Örnek: yariya(8) → 3`, bas: `function yariya(n) {\n  let kez = 0;\n  \n  return kez;\n}`, fn: 'yariya', test: [[[8], 3], [[1], 0], [[2], 1], [[100], 6]], ip: `while (n > 1) { n = Math.floor(n / 2); kez++; }`, coz: `function yariya(n) {\n  let kez = 0;\n  while (n > 1) {\n    n = Math.floor(n / 2);\n    kez++;\n  }\n  return kez;\n}` },
+  { t: 'secim', s: `Hangisinde while daha uygundur?`, c: [`Kullanıcı doğru şifreyi girene kadar sormak`, `1'den 10'a kadar saymak`, `Dizinin her elemanını yazdırmak`], d: 0, a: `Kaç denemede doğru gireceği belli değil. Diğer ikisinde tekrar sayısı bellidir, for daha uygundur.` }
+]},
+{ id: 'k13', ad: 'Nesneler', oz: 'Özellikleri olan kutular', adim: [
+  { t: 'bilgi', b: 'Bir şeyi tarif et', m: `<b>Nesne</b>, bir şeyin özelliklerini bir arada tutar. Her özelliğin bir adı ve değeri vardır:`, k: `let led = {\n  renk: "kırmızı",\n  volt: 2,\n  yaniyor: false\n};\n\nconsole.log(led.renk);   // "kırmızı"\nled.yaniyor = true;      // özelliği değiştir\nled.parlaklik = 80;      // yeni özellik ekle`, m2: `Özelliğe nokta ile ulaşırsın: <code>led.volt</code>. Diziler ve nesneler birlikte de kullanılır: bir oyundaki her oyuncu bir nesnedir, oyuncu listesi bir dizidir.` },
+  { t: 'secim', s: `Ekrana ne yazılır?`, k: `let p = { ad: "Direnç", ohm: 220 };\nconsole.log(p.ohm + 10);`, c: [`230`, `22010`, `p.ohm10`, `Hata`], d: 0, a: `p.ohm bir sayıdır (220). 220 + 10 = 230.` },
+  { t: 'kod', b: 'Kendini tanıt', m: `<code>tanit(kisi)</code>, kişinin adını ve yaşını şöyle döndürsün: "Ada 14 yaşında"`, bas: `function tanit(kisi) {\n  return \n}`, fn: 'tanit', test: [[[{ ad: 'Ada', yas: 14 }], 'Ada 14 yaşında'], [[{ ad: 'Mert', yas: 20 }], 'Mert 20 yaşında']], ip: `return kisi.ad + " " + kisi.yas + " yaşında";`, coz: `function tanit(kisi) {\n  return kisi.ad + " " + kisi.yas + " yaşında";\n}` },
+  { t: 'kod', b: 'Cihazın gücü', m: `<code>guc(cihaz)</code>: cihaz nesnesinde <code>volt</code> ve <code>akim</code> var. Gücü (P = V × I) döndür.`, bas: `function guc(cihaz) {\n  \n}`, fn: 'guc', test: [[[{ volt: 12, akim: 2 }], 24], [[{ volt: 5, akim: 0.5 }], 2.5], [[{ volt: 220, akim: 0 }], 0]], ip: `return cihaz.volt * cihaz.akim;`, coz: `function guc(cihaz) {\n  return cihaz.volt * cihaz.akim;\n}` },
+  { t: 'kod', b: 'En pahalı ürün', m: `<code>enPahali(urunler)</code>: her ürün <code>{ ad, fiyat }</code> şeklinde. En pahalı ürünün <b>adını</b> döndür.`, bas: `function enPahali(urunler) {\n  let en = urunler[0];\n  for (let i = 1; i < urunler.length; i++) {\n    \n  }\n  return en.ad;\n}`, fn: 'enPahali', test: [[[[{ ad: 'LED', fiyat: 2 }, { ad: 'Arduino', fiyat: 400 }, { ad: 'Kablo', fiyat: 15 }]], 'Arduino'], [[[{ ad: 'Pil', fiyat: 30 }]], 'Pil'], [[[{ ad: 'A', fiyat: 5 }, { ad: 'B', fiyat: 3 }]], 'A']], ip: `if (urunler[i].fiyat > en.fiyat) { en = urunler[i]; }`, coz: `function enPahali(urunler) {\n  let en = urunler[0];\n  for (let i = 1; i < urunler.length; i++) {\n    if (urunler[i].fiyat > en.fiyat) {\n      en = urunler[i];\n    }\n  }\n  return en.ad;\n}` }
+]},
+{ id: 'k14', ad: 'Özyineleme', oz: 'Kendini çağıran fonksiyon', adim: [
+  { t: 'bilgi', b: 'Kendi kendini çağır', m: `Bir fonksiyon kendini çağırabilir. Buna <b>özyineleme (recursion)</b> denir. Büyük bir problemi aynı türden daha küçük bir probleme çevirir.<br><br>Her özyinelemede bir <b>durma şartı</b> olmalıdır, yoksa sonsuza kadar çağırır.`, k: `function faktoriyel(n) {\n  if (n === 0) return 1;          // durma şartı\n  return n * faktoriyel(n - 1);   // kendini çağır\n}\n// faktoriyel(3) = 3 × 2 × 1 × 1 = 6` },
+  { t: 'secim', s: `<code>f(3)</code> kaç döndürür?`, k: `function f(n) {\n  if (n === 0) return 0;\n  return n + f(n - 1);\n}`, c: [`6`, `3`, `0`, `9`], d: 0, a: `f(3) = 3 + f(2) = 3 + 2 + f(1) = 3 + 2 + 1 + f(0) = 6.` },
+  { t: 'secim', s: `Durma şartı unutulursa ne olur?`, c: [`Fonksiyon kendini durmadan çağırır ve program hata verir`, `Fonksiyon 0 döndürür`, `Hiçbir şey olmaz`], d: 0, a: `Buna “yığın taşması” (stack overflow) denir. Ünlü yazılımcı sitesi Stack Overflow adını buradan alır.` },
+  { t: 'kod', b: 'Üs alma', m: `<code>us(taban, kuvvet)</code> özyinelemeyle tabanın kuvvetini hesaplasın. us(2, 3) → 8. İpucu: us(t, k) = t × us(t, k − 1) ve us(t, 0) = 1.`, bas: `function us(taban, kuvvet) {\n  if (kuvvet === 0) return 1;\n  return \n}`, fn: 'us', test: [[[2, 3], 8], [[5, 0], 1], [[3, 4], 81], [[10, 2], 100]], ip: `return taban * us(taban, kuvvet - 1);`, coz: `function us(taban, kuvvet) {\n  if (kuvvet === 0) return 1;\n  return taban * us(taban, kuvvet - 1);\n}` },
+  { t: 'kod', b: 'Fibonacci', m: `<code>fib(n)</code>: fib(0) = 0, fib(1) = 1, sonrası önceki ikisinin toplamı. Dizi: 0, 1, 1, 2, 3, 5, 8, 13…`, bas: `function fib(n) {\n  if (n < 2) return n;\n  \n}`, fn: 'fib', test: [[[0], 0], [[1], 1], [[7], 13], [[10], 55]], ip: `return fib(n - 1) + fib(n - 2);`, coz: `function fib(n) {\n  if (n < 2) return n;\n  return fib(n - 1) + fib(n - 2);\n}` }
+]},
+{ id: 'k15', ad: 'CSS ile tasarım', oz: 'Sayfanı renklendir', adim: [
+  { t: 'bilgi', b: 'Görünümü CSS belirler', m: `CSS, HTML'in nasıl görüneceğini söyler. <code>&lt;style&gt;</code> içine önce hangi etiketi seçtiğini, sonra süslemeleri yazarsın:`, k: `<style>\n  h1 {\n    color: tomato;          /* yazı rengi */\n    font-size: 40px;        /* yazı boyutu */\n  }\n  button {\n    background: royalblue;  /* arka plan */\n    color: white;\n    border-radius: 12px;    /* yuvarlak köşe */\n    padding: 10px 20px;     /* iç boşluk */\n  }\n</style>`, m2: `Renk adları İngilizcedir: red, blue, green, orange, purple, tomato, gold… İstersen <code>#ff6347</code> gibi kodlar da yazabilirsin.` },
+  { t: 'secim', s: `Düğmenin köşelerini yuvarlatan CSS özelliği hangisidir?`, c: [`border-radius`, `color`, `font-size`, `padding`], d: 0, a: `border-radius köşelerin ne kadar yuvarlak olacağını belirler.` },
+  { t: 'html', b: 'Sayfanı süsle', m: `Boş bırakılan değerleri doldur: başlığa bir renk, düğmeye bir arka plan rengi ve yuvarlak köşe ver. Önizleme hemen değişir.`, bas: `<style>\n  h1 {\n    color: ;\n  }\n  button {\n    background: ;\n    color: white;\n    border-radius: ;\n    padding: 10px 20px;\n    border: none;\n  }\n</style>\n\n<h1>Benim sitem</h1>\n<button>Bas</button>`, ip: `Örnek: color: tomato;  background: royalblue;  border-radius: 12px;`,
+    denetle: async d => {
+      const kur = [...d.styleSheets].flatMap(ss => { try { return [...ss.cssRules]; } catch (e) { return []; } });
+      const sec = x => kur.filter(r => r.selectorText && r.selectorText.split(',').map(y => y.trim()).includes(x));
+      if (!sec('h1').some(r => r.style.color)) return [false, 'Başlığın (h1) geçerli bir rengi yok. Örnek: color: tomato;'];
+      if (!sec('button').some(r => r.style.backgroundColor || r.style.backgroundImage && r.style.backgroundImage !== 'initial')) return [false, 'Düğmenin arka plan rengi yok. Örnek: background: royalblue;'];
+      if (!sec('button').some(r => r.style.borderRadius && parseFloat(r.style.borderRadius) > 0)) return [false, 'Düğmenin köşeleri yuvarlak değil. Örnek: border-radius: 12px;'];
+      return [true, 'Sayfan artık renkli! Aynı HTML, farklı CSS ile bambaşka görünebilir.'];
+    } },
+  { t: 'secim', s: `Bir sitenin içeriği HTML'de, görünümü nerede tanımlanır?`, c: [`CSS'te`, `JavaScript'te`, `Veritabanında`], d: 0, a: `HTML iskelet, CSS kıyafet, JavaScript hareket gibidir.` }
+]},
+{ id: 'k16', ad: 'İlk uygulaman', oz: 'Yapılacaklar listesi', adim: [
+  { t: 'bilgi', b: 'Sayfayı kodla değiştir', m: `JavaScript sayfaya yeni şeyler ekleyebilir:<ul><li><code>document.getElementById("x")</code> id'si x olan etiketi bulur.</li><li><code>kutu.value</code> giriş kutusuna yazılanı verir.</li><li><code>document.createElement("li")</code> yeni bir liste satırı yaratır.</li><li><code>liste.appendChild(li)</code> onu listeye ekler.</li></ul>Bunlarla bir <b>yapılacaklar listesi</b> uygulaması yapacağız.` },
+  { t: 'html', b: 'Ekle düğmesi', m: `<code>ekle</code> fonksiyonundaki boşluğu doldur: yeni satırın yazısı, kutuya yazılan metin olsun. Önizlemede bir şey yazıp Ekle'ye basarak dene.`, bas: `<h1>Yapılacaklar</h1>\n<input id="giris" placeholder="Yeni iş">\n<button onclick="ekle()">Ekle</button>\n<ul id="liste"></ul>\n\n<script>\nfunction ekle() {\n  let yazi = document.getElementById("giris").value;\n  let li = document.createElement("li");\n  li.textContent = ;\n  document.getElementById("liste").appendChild(li);\n}\n<\/script>`, ip: `li.textContent = yazi;`,
+    denetle: async (d, w, bekle) => {
+      const g = d.getElementById('giris'), l = d.getElementById('liste'), b = d.querySelector('button');
+      if (!g || !l || !b) return [false, 'giris, liste ya da düğme bulunamadı. id’leri değiştirme.'];
+      g.value = 'Ekmek al'; b.click(); await bekle(60);
+      if (![...l.querySelectorAll('li')].some(x => x.textContent.trim() === 'Ekmek al')) return [false, 'Kutuya “Ekmek al” yazıp Ekle’ye bastım ama listede görünmedi.'];
+      return [true, '“Ekmek al” listeye eklendi. Bu, gerçek bir uygulamanın temeli!'];
+    } },
+  { t: 'html', b: 'Uygulamayı iyileştir', m: `İki iyileştirme yap:<ul><li>Kutu boşsa hiçbir şey ekleme.</li><li>Ekledikten sonra kutuyu temizle.</li></ul>`, bas: `<h1>Yapılacaklar</h1>\n<input id="giris" placeholder="Yeni iş">\n<button onclick="ekle()">Ekle</button>\n<ul id="liste"></ul>\n\n<script>\nfunction ekle() {\n  let kutu = document.getElementById("giris");\n  let yazi = kutu.value;\n  // 1) kutu boşsa burada dur\n\n  let li = document.createElement("li");\n  li.textContent = yazi;\n  document.getElementById("liste").appendChild(li);\n  // 2) kutuyu temizle\n\n}\n<\/script>`, ip: `1) if (yazi === "") return;   2) kutu.value = "";`,
+    denetle: async (d, w, bekle) => {
+      const g = d.getElementById('giris'), l = d.getElementById('liste'), b = d.querySelector('button');
+      if (!g || !l || !b) return [false, 'giris, liste ya da düğme bulunamadı. id’leri değiştirme.'];
+      g.value = 'Süt al'; b.click(); await bekle(60);
+      const n = l.querySelectorAll('li').length;
+      if (!n) return [false, 'Kutuya yazıp Ekle’ye bastım ama hiçbir şey eklenmedi.'];
+      if (g.value !== '') return [false, 'Ekledikten sonra kutu temizlenmedi. kutu.value = ""; ekle.'];
+      b.click(); await bekle(60);
+      if (l.querySelectorAll('li').length !== n) return [false, 'Kutu boşken Ekle’ye bastım ve boş bir satır eklendi. if (yazi === "") return; ekle.'];
+      return [true, 'Boş iş eklenmiyor ve kutu temizleniyor. Kullanıcılar böyle küçük ayrıntıları çok sever!'];
+    } },
+  { t: 'bilgi', b: 'Gerçek bir uygulama', m: `Sıfırdan başlayıp çalışan bir uygulama yaptın!<div class="zincir"><span>while</span><span>Nesne</span><span>Özyineleme</span><span>CSS</span><span>Uygulama</span></div>Sonraki adımlar: listeyi <code>localStorage</code> ile telefonda saklamak, tamamlanan işin üstünü çizmek, işleri silmek. Bunları <b>Kod defteri</b>nde ya da bilgisayarda bir .html dosyasında deneyebilirsin.` }
 ]}
 ];
 
@@ -879,6 +992,94 @@ T.robot = (el, s) => {
   basla(); ciz();
 };
 
+function bolucuSVG(r1, r2, vo, vi) {
+  const zz = (y0, y1) => { let p = '160,' + y0; const n = 6, h = (y1 - y0) / n; for (let i = 1; i < n; i++) p += ' ' + (160 + (i % 2 ? 9 : -9)) + ',' + (y0 + i * h); return p + ' 160,' + y1; };
+  return '<svg viewBox="0 0 320 230"><path class="tel" d="M40 104V24H160V42M160 98V128M160 184V206H40V126"/><polyline class="tel" points="' + zz(42, 98) + '"/><polyline class="tel" points="' + zz(128, 184) + '"/><line x1="22" y1="104" x2="58" y2="104" stroke="currentColor" stroke-width="3"/><line x1="30" y1="126" x2="50" y2="126" stroke="currentColor" stroke-width="7"/><text class="sy b" x="66" y="120">' + virgul(vi, 0) + ' V</text><text class="sy b" x="176" y="74">R1 ' + ohmYaz(r1) + '</text><text class="sy b" x="176" y="160">R2 ' + ohmYaz(r2) + '</text><circle cx="160" cy="113" r="5" fill="currentColor"/><path class="tel" d="M160 113H240"/><circle cx="244" cy="113" r="5" fill="none" stroke="currentColor" stroke-width="3"/><text class="sy b" x="252" y="100">Çıkış</text><text class="sy b" x="252" y="134" style="font-size:18px;fill:var(--dc)">' + virgul(vo, 2) + ' V</text><path class="akim" style="--hiz:2.5s" d="M40 104V24H160V206H40V126"/></svg>';
+}
+T.bolucu = (el, s) => {
+  el.innerHTML = '<h2>' + s.b + '</h2><p class="metin">' + s.m + '</p><div class="cizim" id="bC"></div>' +
+    '<label class="kay"><span>R1 (üstteki)</span><input type="range" min="0" max="' + (DEG.length - 1) + '" value="9" id="b1"></label>' +
+    '<label class="kay"><span>R2 (alttaki)</span><input type="range" min="0" max="' + (DEG.length - 1) + '" value="9" id="b2"></label>' +
+    '<p class="hedef">Hedef çıkış: ' + virgul(s.min) + ' – ' + virgul(s.max) + ' V</p>';
+  const r = () => [DEG[+$('#b1', el).value], DEG[+$('#b2', el).value]];
+  const vo = () => { const [a, b] = r(); return s.V * b / (a + b); };
+  const up = () => { const [a, b] = r(); $('#bC', el).innerHTML = bolucuSVG(a, b, vo(), s.V); };
+  $('#b1', el).oninput = up; $('#b2', el).oninput = up; up();
+  const kontrol = () => {
+    const v = vo(), [a, b] = r();
+    if (v >= s.min && v <= s.max) api.sonuc(true, s.V + ' × ' + b + ' ÷ (' + a + ' + ' + b + ') = ' + virgul(v, 2) + ' V.');
+    else api.sonuc(false, 'Çıkış ' + virgul(v, 2) + ' V. ' + (v > s.max ? 'Fazla: R1’i büyüt ya da R2’yi küçült.' : 'Az: R2’yi büyüt ya da R1’i küçült.'), () => api.btn('Kontrol et', true, kontrol));
+  };
+  api.btn('Kontrol et', true, kontrol);
+};
+
+T.rc = (el, s) => {
+  el.innerHTML = '<h2>' + s.b + '</h2><p class="metin">' + s.m + '</p><div class="cizim" id="rG"></div>' +
+    '<div class="olc"><div><small>Kondansatör</small><b>' + s.C + ' µF</b></div><div><small>Direnç</small><b id="rR"></b></div><div><small>τ = R × C</small><b id="rT"></b></div></div>' +
+    '<label class="kay"><span>Direnci seç</span><input type="range" min="0" max="' + (DEG.length - 1) + '" value="' + (s.bas ?? 8) + '" id="rS"></label>' +
+    '<p class="hedef">Hedef τ: ' + virgul(s.min, 2) + ' – ' + virgul(s.max, 2) + ' saniye</p>';
+  const tau = () => DEG[+$('#rS', el).value] * s.C * 1e-6;
+  const ciz = () => {
+    const t0 = tau(), X = x => 40 + x / 3 * 270, Y = y => 140 - y * 120;
+    let d = ''; for (let i = 0; i <= 90; i++) { const t = i / 30; d += (i ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(1 - Math.exp(-t / t0)).toFixed(1); }
+    const tx = Math.min(3, t0);
+    $('#rG', el).innerHTML = '<svg viewBox="0 0 320 170"><path d="M40 16V140H312" fill="none" stroke="currentColor" stroke-width="2"/>' + [0, 1, 2, 3].map(t => '<text class="sy" x="' + X(t) + '" y="158" text-anchor="middle">' + t + ' s</text>').join('') + '<text class="sy" x="34" y="24" text-anchor="end">%100</text><text class="sy" x="34" y="144" text-anchor="end">0</text><line x1="40" x2="312" y1="' + Y(0.63) + '" y2="' + Y(0.63) + '" stroke="var(--mut)" stroke-dasharray="4 4"/><text class="sy" x="34" y="' + (Y(0.63) + 4) + '" text-anchor="end">%63</text><path d="' + d + '" fill="none" stroke="var(--dc)" stroke-width="4" stroke-linecap="round"/>' + (t0 <= 3 ? '<line x1="' + X(tx) + '" x2="' + X(tx) + '" y1="' + Y(0.63) + '" y2="140" stroke="var(--dc)" stroke-dasharray="3 3"/><circle cx="' + X(tx) + '" cy="' + Y(0.63) + '" r="6" fill="var(--dc)"/><text class="sy b" x="' + Math.min(X(tx) + 8, 280) + '" y="' + (Y(0.63) - 8) + '">τ</text>' : '') + '</svg>';
+    $('#rR', el).textContent = ohmYaz(DEG[+$('#rS', el).value]);
+    $('#rT', el).textContent = virgul(t0, t0 < 0.1 ? 3 : 2) + ' s';
+  };
+  $('#rS', el).oninput = ciz; ciz();
+  const kontrol = () => {
+    const t0 = tau();
+    if (t0 >= s.min - 1e-9 && t0 <= s.max + 1e-9) api.sonuc(true, ohmYaz(DEG[+$('#rS', el).value]) + ' × ' + s.C + ' µF = ' + virgul(t0, 2) + ' s. Kondansatör bu sürede %63 doluyor.');
+    else api.sonuc(false, 'τ = ' + virgul(t0, 3) + ' s. ' + (t0 > s.max ? 'Çok yavaş: direnci küçült.' : 'Çok hızlı: direnci büyüt.'), () => api.btn('Kontrol et', true, kontrol));
+  };
+  api.btn('Kontrol et', true, kontrol);
+};
+
+T.mandal = (el, s) => {
+  let S = 0, R = 0, Q = 0, adim = 0;
+  const G = ['Q’yu 1 yap (S’yi aç)', 'S’yi kapat: Q hâlâ 1 mi? Hafıza!', 'Q’yu 0 yap (R’yi aç)', 'R’yi de kapat: Q 0 olarak kaldı mı?'];
+  el.innerHTML = '<h2>' + s.b + '</h2><p class="metin">' + s.m + '</p><div class="mdl"><button class="an" id="mS"><span>S (kur)</span><b>0</b></button><button class="an" id="mR"><span>R (sıfırla)</span><b>0</b></button><span aria-hidden="true" style="font-size:24px;color:var(--mut)">→</span><div class="lamba" id="mQ"><i></i>Q</div><div class="lamba" id="mQb"><i></i>Q̄</div></div><p class="uyr" id="mU" aria-live="polite"></p><ol class="grv">' + G.map(g => '<li>' + g + '</li>').join('') + '</ol>';
+  const ciz = () => {
+    if (S && !R) Q = 1; else if (R && !S) Q = 0;
+    const yasak = S && R, Qb = yasak ? 0 : 1 - Q, Qg = yasak ? 0 : Q;
+    $('#mS', el).classList.toggle('on', !!S); $('b', $('#mS', el)).textContent = S;
+    $('#mR', el).classList.toggle('on', !!R); $('b', $('#mR', el)).textContent = R;
+    $('#mQ', el).classList.toggle('on', !!Qg); $('#mQb', el).classList.toggle('on', !!Qb);
+    $('#mU', el).textContent = yasak ? 'Yasak durum! Q ve Q̄ ikisi de 0 oldu. Birini kapat.' : '';
+    const kosul = [Q === 1 && S && !R, Q === 1 && !S && !R, Q === 0 && R && !S, Q === 0 && !S && !R];
+    if (!yasak && adim < 4 && kosul[adim]) { adim++; ses('ok'); }
+    $$('.grv li', el).forEach((li, i) => li.classList.toggle('ok', i < adim));
+    api.btn(adim >= 4 ? 'Devam' : 'Görevleri tamamla', adim >= 4, ileri);
+  };
+  $('#mS', el).onclick = () => { S ^= 1; ciz(); };
+  $('#mR', el).onclick = () => { R ^= 1; ciz(); };
+  ciz();
+};
+
+T.topla = (el, s) => {
+  const bit = (n, k) => [...Array(k)].map((_, i) => (n >> (k - 1 - i)) & 1);
+  const A = bit(s.A, 4), B = bit(s.B, 4), hedef = bit(s.A + s.B, 5);
+  let c = Array(5).fill(null);
+  el.innerHTML = '<h2>' + s.b + '</h2><p class="metin">' + s.m + '</p><div class="tpl">' +
+    '<span class="e">A = ' + s.A + '</span><span class="s bos"></span>' + A.map(x => '<span class="s">' + x + '</span>').join('') +
+    '<span class="e">B = ' + s.B + '</span><span class="s bos" style="font-size:26px">+</span>' + B.map(x => '<span class="s">' + x + '</span>').join('') +
+    '<span class="cz"></span><span class="e">Toplam</span>' + c.map((_, i) => '<button class="s" data-i="' + i + '" aria-label="' + (2 ** (4 - i)) + ' basamağı">?</button>').join('') + '</div><p class="ond">= <b id="tD">?</b></p>';
+  const bs = $$('button.s', el);
+  const up = () => {
+    bs.forEach((b, i) => { b.textContent = c[i] === null ? '?' : c[i]; b.className = 's' + (c[i] === 1 ? ' v1' : ''); });
+    $('#tD', el).textContent = c.every(x => x !== null) ? c.reduce((t, x, i) => t + x * 2 ** (4 - i), 0) : '?';
+    api.btn('Kontrol et', c.every(x => x !== null), kontrol);
+  };
+  bs.forEach((b, i) => b.onclick = () => { c[i] = c[i] === 1 ? 0 : 1; up(); });
+  function kontrol() {
+    const ok = c.every((x, i) => x === hedef[i]);
+    if (ok) api.sonuc(true, s.A + ' + ' + s.B + ' = ' + (s.A + s.B) + ' = ' + hedef.join('') + ' (ikili).');
+    else api.sonuc(false, 'Toplam ' + (s.A + s.B) + ' olmalı. Sağdan başla: her basamakta A + B + elde.', () => up());
+  }
+  up();
+};
+
 const ISCI = 'onmessage=function(e){var d=e.data,log=[];var cs={log:function(){log.push([].map.call(arguments,function(x){return typeof x==="string"?x:JSON.stringify(x)}).join(" "))}};' +
   'var F;try{F=new Function("console",d.kod+"\\n;return typeof "+d.fn+"===\\"function\\"?"+d.fn+":undefined;")(cs);}catch(er){postMessage({hata:(er.name==="SyntaxError"?"Yazım hatası: ":"Hata: ")+er.message,log:log});return}' +
   'if(!F){postMessage({hata:d.fn+" adlı fonksiyon bulunamadı. Adını değiştirmedin, değil mi?",log:log});return}' +
@@ -1007,6 +1208,14 @@ T.html = (el, s) => {
     const doc = new DOMParser().parseFromString(kod, 'text/html');
     const h1 = doc.querySelector('h1'), bt = doc.querySelector('button');
     const hata = m => api.sonuc(false, m, () => api.btn('Kontrol et', true, kontrol));
+    if (s.denetle) {
+      api.btn('Kontrol ediliyor…', false);
+      await yukle(); await bekle(100);
+      let d2 = null; try { d2 = fr.contentDocument; } catch (e) {}
+      if (!d2) return hata('Önizleme bu tarayıcıda denetlenemedi. Önizlemede kendin dene; çalışıyorsa çözüme bakıp devam edebilirsin.');
+      let r; try { r = await s.denetle(d2, fr.contentWindow, bekle); } catch (e) { r = [false, 'Kontrol sırasında hata: ' + esc(e.message)]; }
+      return r[0] ? api.sonuc(true, r[1]) : hata(r[1]);
+    }
     if (!h1 || !h1.textContent.trim()) return hata('İçinde yazı olan bir &lt;h1&gt; bulamadım. &lt;h1&gt;Başlık&lt;/h1&gt; gibi yaz.');
     if (!bt) return hata('Sayfada &lt;button&gt; yok. &lt;button&gt;Bas&lt;/button&gt; gibi ekle.');
     if (!s.tikla) return api.sonuc(true, 'İlk web sayfanı yaptın! Tarayıcı bu etiketleri okuyup önizlemedeki görüntüyü çiziyor.');
