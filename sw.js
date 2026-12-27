@@ -6,7 +6,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(ONBELLEK).then(c => c.addAll(DOSYALAR)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== ONBELLEK).map(x => caches.delete(x)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('devrekod-') && x !== ONBELLEK).map(x => caches.delete(x)))).then(() => self.clients.claim()));
 });
 // Önce önbellekten aç (internetsiz çalışsın), arkadan yenisini indir (güncelleme bir sonraki açılışta gelir).
 self.addEventListener('fetch', e => {
